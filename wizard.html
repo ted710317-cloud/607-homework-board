@@ -4,40 +4,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🧙‍♂️ 班級作業佈告欄・一鍵建立精靈 (教師分享版)</title>
+  <link rel="icon" type="image/jpeg" href="./assets/avatar-icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/teacher-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0b1120;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background-color: #FAF5E8;
+      color: #2A211C;
     }
     [v-cloak] { display: none; }
+    .hero-celadon {
+      background: linear-gradient(135deg, #132D32 0%, #114E52 55%, #184354 100%);
+    }
+    .author-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+      border-radius: 9999px;
+      background: #FFFDF9;
+      border: 1px solid #E2D5BA;
+      box-shadow: 0 1px 4px rgba(42, 33, 28, 0.06);
+    }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); }
-    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #F3EBD8; }
+    ::-webkit-scrollbar-thumb { background: rgba(15, 110, 102, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(15, 110, 102, 0.6); }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col antialiased">
+<body class="bg-[#FAF5E8] text-[#2A211C] min-h-screen flex flex-col antialiased">
 
 <div id="app" v-cloak class="flex-1 flex flex-col">
 
   <!-- 頂部導覽列 -->
-  <header class="bg-slate-900/90 border-b border-indigo-900/50 px-4 sm:px-6 py-3 sticky top-0 z-40 backdrop-blur shadow-xl">
+  <header class="bg-[#FFFDF9]/95 border-b border-[#E2D5BA] px-4 sm:px-6 py-2 sticky top-0 z-40 backdrop-blur shadow-[0_1px_4px_rgba(42,33,28,0.06)]">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg text-2xl">
-          🧙‍♂️
-        </div>
+      <div class="flex items-center gap-2.5">
+        <img src="./assets/avatar-icon.jpg" alt="新進國小 朕 老師 Q 版頭像" width="38" height="38"
+             onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/avatar-icon.jpg';"
+             class="w-9 h-9 rounded-full object-cover border-[1.5px] border-[#B7791F] shadow-sm flex-shrink-0" />
         <div>
-          <h1 class="text-lg sm:text-xl font-black text-white tracking-wide flex items-center gap-2">
-            <span>班級作業佈告欄・一鍵建立精靈</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
+          <h1 class="text-base sm:text-lg font-extrabold text-[#2A211C] tracking-wide flex items-center gap-2">
+            <span>🧙‍♂️ 班級作業佈告欄・一鍵建立精靈</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-bold">
               免費開源分享版
             </span>
           </h1>
-          <p class="text-xs text-slate-400">
+          <p class="text-[11px] text-[#706055]">
             免寫程式！3 步驟設定班級資料與（選填）自己的 Firebase，立即產出專屬作業清點看板
           </p>
         </div>
@@ -45,7 +64,7 @@
 
       <div class="flex items-center gap-2">
         <a href="board.html" target="_blank"
-           class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
+           class="px-3 py-1.5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] text-xs font-bold transition shadow-sm">
           👀 預覽空白示範版 ↗
         </a>
       </div>
@@ -53,7 +72,7 @@
   </header>
 
   <!-- Toast 通知 -->
-  <div v-if="toastMsg" class="fixed top-20 right-6 z-50 bg-emerald-500 text-slate-950 font-black px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 border border-emerald-300">
+  <div v-if="toastMsg" class="fixed top-20 right-6 z-50 bg-[#0F6E66] text-white font-black px-5 py-3 rounded-2xl shadow-[0_10px_26px_rgba(42,33,28,0.18)] flex items-center gap-2 border border-[#D4A64A]/60">
     <span>💡</span>
     <span>{{ toastMsg }}</span>
   </div>
@@ -62,76 +81,89 @@
   <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6">
 
     <!-- 特色總覽卡片 -->
-    <section class="bg-gradient-to-r from-indigo-950/70 via-slate-900 to-cyan-950/60 border border-indigo-500/35 rounded-3xl p-5 shadow-xl">
-      <div class="text-sm font-black text-cyan-300 mb-2 flex items-center gap-1.5">
-        <span>✨ 這套作業看板包含哪些功能？</span>
+    <section class="hero-celadon border-[1.5px] border-[#D4A64A]/65 rounded-2xl p-5 shadow-[0_10px_26px_rgba(42,33,28,0.12)] flex flex-col md:flex-row items-center gap-5">
+      <div class="flex flex-col items-center gap-2 flex-shrink-0">
+        <div class="p-1 rounded-2xl border-[1.5px] border-[#D4A64A] bg-white/10 shadow-lg">
+          <img src="./assets/teacher-avatar.jpg" alt="新進國小 朕 老師 Q 版全身頭像" width="88" height="88"
+               onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/teacher-avatar.jpg';"
+               class="w-[88px] h-[88px] rounded-[14px] object-cover" />
+        </div>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FDF3DC] text-[#7D5110] border border-[#D4A64A] font-black whitespace-nowrap">
+          新進國小・朕 老師
+        </span>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
-          <div class="font-black text-white mb-0.5">📋 同畫面全展開</div>
-          <div class="text-slate-400">當日所有作業卡片並排，免切換科目直接點未交</div>
+
+      <div class="flex-1 w-full">
+        <div class="text-sm font-black text-[#FDE68A] mb-2.5 flex items-center gap-1.5">
+          <span>✨ 這套作業看板包含哪些功能？</span>
         </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
-          <div class="font-black text-white mb-0.5">🔒 整日＆逐項鎖定</div>
-          <div class="text-slate-400">導師檢核完可單科鎖定，防學生誤觸或誤刪</div>
-        </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
-          <div class="font-black text-white mb-0.5">👑 每週組長簽到</div>
-          <div class="text-slate-400">可設多組組長座號簽到並累計次數，方便加扣分</div>
-        </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
-          <div class="font-black text-white mb-0.5">📈 統計與匯出 Excel</div>
-          <div class="text-slate-400">含家長 LINE 通知卡、Padlet 順延同步、CSV 報表</div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-white/10 border border-white/20 rounded-xl p-2.5 text-white backdrop-blur-sm">
+            <div class="font-black text-white mb-0.5">📋 同畫面全展開</div>
+            <div class="text-white/80">當日所有作業卡片並排，免切換科目直接點未交</div>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-xl p-2.5 text-white backdrop-blur-sm">
+            <div class="font-black text-white mb-0.5">🔒 整日＆逐項鎖定</div>
+            <div class="text-white/80">導師檢核完可單科鎖定，防學生誤觸或誤刪</div>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-xl p-2.5 text-white backdrop-blur-sm">
+            <div class="font-black text-white mb-0.5">👑 每週組長簽到</div>
+            <div class="text-white/80">可設多組組長座號簽到並累計次數，方便加扣分</div>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-xl p-2.5 text-white backdrop-blur-sm">
+            <div class="font-black text-white mb-0.5">📈 統計與匯出 Excel</div>
+            <div class="text-white/80">含家長 LINE 通知卡、Padlet 順延同步、CSV 報表</div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================= STEP 1：班級與學生設定 ================= -->
-    <section class="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col gap-4">
-      <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
-        <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-          <span class="w-7 h-7 rounded-xl bg-indigo-600 text-white text-sm flex items-center justify-center font-black">1</span>
+    <section class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-5 sm:p-6 shadow-[0_1px_4px_rgba(42,33,28,0.06)] flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h2 class="text-lg sm:text-xl font-black text-[#2A211C] flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-[#0F6E66] text-white text-sm flex items-center justify-center font-black">1</span>
           <span>🏫 班級基本資料與學生座號設定</span>
         </h2>
-        <span class="text-xs text-slate-400">設定完成後可隨時匯出</span>
+        <span class="text-xs text-[#706055] font-medium">設定完成後可隨時匯出</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">班級簡稱（顯示於報表與統計標題）*</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">班級簡稱（顯示於報表與統計標題）*</label>
           <input v-model="form.className" type="text" placeholder="例如：502 陽光班"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-bold" />
+                 class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2.5 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-bold" />
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">看板主標題（顯示於網頁最上方）*</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">看板主標題（顯示於網頁最上方）*</label>
           <input v-model="form.boardTitle" type="text" placeholder="例如：502 陽光班 作業佈告欄"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-bold" />
+                 class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2.5 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-bold" />
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">全班最大座號（1 ~ 45 號）</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">全班最大座號（1 ~ 45 號）</label>
           <div class="flex items-center gap-2">
-            <input v-model.number="form.studentCount" type="range" min="1" max="45" class="flex-1 accent-indigo-500" />
+            <input v-model.number="form.studentCount" type="range" min="1" max="45" class="flex-1 accent-[#0F6E66]" />
             <input v-model.number="form.studentCount" type="number" min="1" max="45"
-                   class="w-16 bg-slate-950 border border-slate-700 rounded-xl px-2 py-2 text-center text-sm font-black text-cyan-300 font-mono" />
+                   class="w-16 bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-2 py-2 text-center text-sm font-black text-[#0F6E66] font-mono focus:outline-none focus:border-[#0F6E66]" />
           </div>
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">轉出／空號跳號（選填，逗號分隔）</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">轉出／空號跳號（選填，逗號分隔）</label>
           <input v-model="form.skipSeatsText" type="text" placeholder="例如：4, 15（無空號請留空）"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono" />
-          <div class="text-[11px] text-emerald-400 mt-1 font-bold">
+                 class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3 py-2 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono" />
+          <div class="text-[11px] text-[#0F6E66] mt-1 font-bold">
             目前實際清點人數：{{ effectiveSeatCount }} 人
           </div>
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">每週組長簽到欄組數（0 = 不顯示）</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">每週組長簽到欄組數（0 = 不顯示）</label>
           <select v-model.number="form.leaderGroupCount"
-                  class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-indigo-500">
+                  class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3 py-2 text-sm text-[#2A211C] font-bold focus:outline-none focus:border-[#0F6E66]">
             <option :value="0">0 組（不顯示組長簽到欄）</option>
             <option v-for="n in 10" :key="n" :value="n">分成 {{ n }} 組（顯示 {{ n }} 個組長簽到格）</option>
           </select>
@@ -140,22 +172,22 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label class="text-xs font-bold text-amber-300 block mb-1">🔐 教師專屬鎖定／解鎖認證碼 *</label>
+          <label class="text-xs font-bold text-[#7D5110] block mb-1">🔐 教師專屬鎖定／解鎖認證碼 *</label>
           <div class="relative">
             <input v-model="form.authCode" :type="showAuthCode ? 'text' : 'password'" maxlength="12" placeholder="請自訂 4~10 碼密碼"
-                   class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3.5 py-2 text-sm text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-400" />
+                   class="w-full bg-[#FAF5E8] border border-[#B7791F]/45 rounded-xl px-3.5 py-2 text-sm text-[#7D5110] font-mono font-bold placeholder-[#A69A89] focus:outline-none focus:border-[#B7791F]" />
             <button @click="showAuthCode = !showAuthCode" type="button"
-                    class="absolute right-3 top-2 text-slate-400 hover:text-white text-sm">
+                    class="absolute right-3 top-2 text-[#706055] hover:text-[#2A211C] text-sm">
               {{ showAuthCode ? '👁️' : '👁️‍🗨️' }}
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1">請設定只有老師知道的密碼（勿與座號相同）</p>
+          <p class="text-[11px] text-[#706055] mt-1">請設定只有老師知道的密碼（勿與座號相同）</p>
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">班級圖示與主題配色</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">班級圖示與主題配色</label>
           <div class="flex items-center gap-2">
-            <select v-model="form.icon" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-base">
+            <select v-model="form.icon" class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-2.5 py-2 text-base">
               <option value="🫧">🫧</option>
               <option value="📚">📚</option>
               <option value="🌻">🌻</option>
@@ -164,69 +196,69 @@
               <option value="🌈">🌈</option>
               <option value="⭐">⭐</option>
             </select>
-            <select v-model="form.themeColor" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold">
-              <option value="indigo">💙 汽泡深藍</option>
-              <option value="emerald">💚 黑板墨綠</option>
-              <option value="purple">💜 星空夢幻紫</option>
-              <option value="amber">🧡 溫暖活力橘</option>
+            <select v-model="form.themeColor" class="flex-1 bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3 py-2 text-sm text-[#2A211C] font-bold">
+              <option value="indigo">💙 群青書院藍</option>
+              <option value="emerald">💚 青瓷書院綠</option>
+              <option value="purple">💜 紫檀書院紫</option>
+              <option value="amber">🧡 鎏金暖硃色</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">班級資料隔離代碼 (Room ID)</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">班級資料隔離代碼 (Room ID)</label>
           <div class="flex gap-1.5">
             <input v-model="form.roomId" type="text"
-                   class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-cyan-300 font-mono focus:outline-none focus:border-indigo-500" />
+                   class="flex-1 bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3 py-2 text-xs text-[#2C5E8A] font-mono font-bold focus:outline-none focus:border-[#0F6E66]" />
             <button @click="regenerateRoomId" type="button"
-                    class="px-2.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white transition" title="產生隨機代碼">
+                    class="px-2.5 py-2 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] border border-[#E2D5BA] text-xs font-bold text-[#2A211C] transition" title="產生隨機代碼">
               🎲
             </button>
           </div>
-          <p class="text-[11px] text-slate-500 mt-1">用於隔離本機與 Firebase 資料路徑，避免撞名</p>
+          <p class="text-[11px] text-[#706055] mt-1">用於隔離本機與 Firebase 資料路徑，避免撞名</p>
         </div>
       </div>
 
       <!-- 選填學生姓名摺疊區 -->
-      <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-3.5">
+      <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-2xl p-3.5">
         <button @click="showNamesPanel = !showNamesPanel" type="button"
-                class="w-full flex items-center justify-between text-xs font-bold text-indigo-300 hover:text-indigo-200 cursor-pointer">
+                class="w-full flex items-center justify-between text-xs font-bold text-[#2C5E8A] hover:text-[#0F6E66] cursor-pointer">
           <span>👥 進階選填：設定座號對應學生姓名（不填則只顯示座號，目前填寫 {{ parsedNamesCount }} 位）</span>
           <span>{{ showNamesPanel ? '▲ 收起' : '▼ 展開填寫' }}</span>
         </button>
         <div v-if="showNamesPanel" class="mt-3 flex flex-col gap-2">
-          <p class="text-[11px] text-slate-400">
-            支援兩種貼上格式：① 每一行寫「<code>座號 姓名</code>」（例如：<code>1 王小明</code>） ② 直接依序每行貼一個姓名（第1行=1號、第2行=2號...）。
+          <p class="text-[11px] text-[#4D3F36]">
+            支援兩種貼上格式：① 每一行寫「<code class="px-1 py-0.5 rounded bg-[#F3EBD8] text-[#2A211C]">座號 姓名</code>」（例如：<code class="px-1 py-0.5 rounded bg-[#F3EBD8] text-[#2A211C]">1 王小明</code>） ② 直接依序每行貼一個姓名（第1行=1號、第2行=2號...）。
           </p>
           <textarea v-model="form.studentNamesRaw" rows="4"
                     placeholder="範例：&#10;1 王小明&#10;2 李小華&#10;3 張大偉"
-                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono"></textarea>
+                    class="w-full bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl p-3 text-xs text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono"></textarea>
         </div>
       </div>
     </section>
 
     <!-- ================= STEP 2：作業來源與教室工具（選填） ================= -->
-    <section class="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col gap-4">
-      <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
-        <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-          <span class="w-7 h-7 rounded-xl bg-cyan-600 text-white text-sm flex items-center justify-center font-black">2</span>
+    <section class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-5 sm:p-6 shadow-[0_1px_4px_rgba(42,33,28,0.06)] flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h2 class="text-lg sm:text-xl font-black text-[#2A211C] flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-[#2C5E8A] text-white text-sm flex items-center justify-center font-black">2</span>
           <span>📌 作業項目來源與常用教室工具（選填）</span>
         </h2>
-        <span class="text-xs text-slate-400">沒用 Padlet 也可跳過，看板內支援直接新增與貼上</span>
+        <span class="text-xs text-[#706055] font-medium">沒用 Padlet 也可跳過，看板內支援直接新增與貼上</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">每日第 1 項固定必收作業名稱</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">每日第 1 項固定必收作業名稱</label>
           <input v-model="form.fixedHwTitle" type="text" placeholder="聯絡簿"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+                 class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-bold" />
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">Padlet 自動順延規則</label>
-          <label class="flex items-center gap-2.5 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 cursor-pointer">
-            <input type="checkbox" v-model="form.padletAutoShift" class="w-4 h-4 accent-cyan-500 cursor-pointer" />
-            <span class="text-xs text-slate-200 font-bold">
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">Padlet 自動順延規則</label>
+          <label class="flex items-center gap-2.5 bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2 cursor-pointer">
+            <input type="checkbox" v-model="form.padletAutoShift" class="w-4 h-4 accent-[#0F6E66] cursor-pointer" />
+            <span class="text-xs text-[#2A211C] font-bold">
               前一天出的作業，自動順延到下個上課日收件（週五 ➔ 下週一）
             </span>
           </label>
@@ -235,46 +267,46 @@
 
       <div>
         <div class="flex items-center justify-between mb-1">
-          <label class="text-xs font-bold text-slate-300">Padlet 聯絡簿 RSS 訂閱網址（選填）</label>
-          <button @click="showPadletGuide = !showPadletGuide" type="button" class="text-xs text-cyan-400 hover:underline font-bold">
+          <label class="text-xs font-bold text-[#4D3F36]">Padlet 聯絡簿 RSS 訂閱網址（選填）</label>
+          <button @click="showPadletGuide = !showPadletGuide" type="button" class="text-xs text-[#2C5E8A] hover:underline font-bold">
             {{ showPadletGuide ? '收起教學 ▲' : '📖 如何取得自己 Padlet 的 RSS 網址？ ▼' }}
           </button>
         </div>
         <input v-model="form.padletRssUrl" type="url"
                placeholder="例如：https://padlet.com/padlets/xxxx/exports/feed.xml?token=xxxx（沒使用可留空）"
-               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-emerald-300 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono" />
+               class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2 text-xs text-[#0B554F] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono" />
 
-        <div v-if="showPadletGuide" class="mt-2 bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
-          <div class="font-black text-cyan-300 mb-1">如何取得 Padlet RSS 網址（3 步驟）：</div>
+        <div v-if="showPadletGuide" class="mt-2 bg-[#E9F1F8] border border-[#2C5E8A]/30 rounded-2xl p-3.5 text-xs text-[#2A211C] space-y-1">
+          <div class="font-black text-[#1F4568] mb-1">如何取得 Padlet RSS 網址（3 步驟）：</div>
           <div>1. 打開您自己的 Padlet 班級聯絡簿網頁。</div>
           <div>2. 點擊右上角 <strong>「分享 (Share)」</strong> → 往下找到 <strong>「匯出 (Export)」</strong> 區塊 → 點選 <strong>「RSS」</strong>。</div>
-          <div>3. 複製瀏覽器新開啟分頁的網址列（含 <code>feed.xml?token=...</code>），貼進上方輸入框即可自動每日同步！</div>
-          <div class="text-amber-300/90 pt-1">💡 提醒：Padlet 貼文標題建議用 4 碼或斜線日期（例如 <code>1126</code> 或 <code>11/26</code>），系統才能準確辨識日期。</div>
+          <div>3. 複製瀏覽器新開啟分頁的網址列（含 <code class="px-1 rounded bg-white/80 font-mono">feed.xml?token=...</code>），貼進上方輸入框即可自動每日同步！</div>
+          <div class="text-[#7D5110] font-bold pt-1">💡 提醒：Padlet 貼文標題建議用 4 碼或斜線日期（例如 <code class="px-1 rounded bg-white/80 font-mono">1126</code> 或 <code class="px-1 rounded bg-white/80 font-mono">11/26</code>），系統才能準確辨識日期。</div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">頂部「🏫 教室工具」按鈕顯示名稱（選填）</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">頂部「🏫 教室工具」按鈕顯示名稱（選填）</label>
           <input v-model="form.teachingToolName" type="text" placeholder="例如：教室計時器 / 均一教育平台"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-purple-500" />
+                 class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#6B4C8C]" />
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-300 block mb-1">教室工具直達網址 URL（選填）</label>
+          <label class="text-xs font-bold text-[#4D3F36] block mb-1">教室工具直達網址 URL（選填）</label>
           <input v-model="form.teachingToolUrl" type="url" placeholder="https://...（留空則點擊開啟推薦平台選單）"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-purple-300 placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono" />
+                 class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-3.5 py-2 text-xs text-[#6B4C8C] placeholder-[#A69A89] focus:outline-none focus:border-[#6B4C8C] font-mono" />
         </div>
       </div>
     </section>
 
     <!-- ================= STEP 3：跨電腦雲端同步設定（預設單機 ＋ 免費申請自己的 Firebase 5 步驟手把手教學） ================= -->
-    <section class="bg-slate-800/80 border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3">
-        <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-          <span class="w-7 h-7 rounded-xl bg-amber-500 text-slate-950 text-sm flex items-center justify-center font-black">3</span>
+    <section class="bg-[#FFFDF9] border border-[#B7791F]/40 rounded-2xl p-5 sm:p-6 shadow-[0_1px_4px_rgba(42,33,28,0.06)] flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D5BA] pb-3">
+        <h2 class="text-lg sm:text-xl font-black text-[#2A211C] flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-[#B7791F] text-white text-sm flex items-center justify-center font-black">3</span>
           <span>☁️ 資料儲存與跨電腦同步設定（含免費 Firebase 申請教學）</span>
         </h2>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+        <span class="text-xs px-2.5 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-bold">
           🛡️ 資料完全存於您自己的帳號，獨立不外洩
         </span>
       </div>
@@ -282,25 +314,25 @@
       <!-- 模式選擇卡片 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <button @click="form.syncMode = 'local'" type="button"
-                :class="form.syncMode === 'local' ? 'bg-indigo-950/70 border-cyan-400 ring-2 ring-cyan-400/30' : 'bg-slate-900/60 border-slate-700 hover:bg-slate-900'"
+                :class="form.syncMode === 'local' ? 'bg-[#E9F1F8] border-[#2C5E8A] ring-2 ring-[#2C5E8A]/25' : 'bg-[#FAF5E8] border-[#E2D5BA] hover:bg-[#F3EBD8]'"
                 class="p-4 rounded-2xl border text-left transition cursor-pointer flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-black text-white">💻 模式一：教室電腦單機即用（預設）</span>
-            <span v-if="form.syncMode === 'local'" class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black">已選擇</span>
+            <span class="text-sm font-black text-[#2A211C]">💻 模式一：教室電腦單機即用（預設）</span>
+            <span v-if="form.syncMode === 'local'" class="text-[11px] px-2 py-0.5 rounded-full bg-[#2C5E8A] text-white font-black">已選擇</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <p class="text-xs text-[#4D3F36] leading-relaxed">
             <strong>免申請任何帳號！</strong>紀錄自動保存在教室講台電腦的瀏覽器裡，點完馬上存檔，適合只在單一台教室電腦使用的老師。
           </p>
         </button>
 
         <button @click="form.syncMode = 'firebase'" type="button"
-                :class="form.syncMode === 'firebase' ? 'bg-emerald-950/50 border-emerald-400 ring-2 ring-emerald-400/30' : 'bg-slate-900/60 border-slate-700 hover:bg-slate-900'"
+                :class="form.syncMode === 'firebase' ? 'bg-[#E5F3F0] border-[#0F6E66] ring-2 ring-[#0F6E66]/25' : 'bg-[#FAF5E8] border-[#E2D5BA] hover:bg-[#F3EBD8]'"
                 class="p-4 rounded-2xl border text-left transition cursor-pointer flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-black text-white">☁️ 模式二：連接自己的 Firebase（跨裝置即時同步）</span>
-            <span v-if="form.syncMode === 'firebase'" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black">已選擇</span>
+            <span class="text-sm font-black text-[#2A211C]">☁️ 模式二：連接自己的 Firebase（跨裝置即時同步）</span>
+            <span v-if="form.syncMode === 'firebase'" class="text-[11px] px-2 py-0.5 rounded-full bg-[#0F6E66] text-white font-black">已選擇</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <p class="text-xs text-[#4D3F36] leading-relaxed">
             依下方 <strong>5 步驟教學（約 3 分鐘、完全免費）</strong>建立您自己的 Google Firebase 資料庫後，講台電腦、老師筆電與手機都能毫秒同步！
           </p>
         </button>
@@ -309,18 +341,18 @@
       <!-- 當選擇 Firebase 模式時（或可隨時展開教學），顯示完整的 5 步驟申請指南 -->
       <div v-if="form.syncMode === 'firebase'" class="flex flex-col gap-4 pt-2">
         
-        <div class="bg-slate-900/90 border border-indigo-500/40 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D5BA] pb-2.5">
             <div>
-              <h3 class="text-base font-black text-amber-300 flex items-center gap-1.5">
+              <h3 class="text-base font-black text-[#7D5110] flex items-center gap-1.5">
                 <span>📖 手把手教學：3 分鐘免費申請自己的 Firebase 即時資料庫</span>
               </h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">
+              <p class="text-[11px] text-[#706055] mt-0.5">
                 使用個人 Google 帳號即可免費使用 Firebase Spark 方案（免綁信用卡、無費用風險，1 班級使用綽綽有餘）。
               </p>
             </div>
             <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition shadow-md flex items-center gap-1 whitespace-nowrap">
+               class="px-3.5 py-2 rounded-xl bg-[#B7791F] hover:bg-[#9C6516] text-white font-black text-xs transition shadow-sm flex items-center gap-1 whitespace-nowrap">
               <span>🚀 前往 Firebase 主控台</span>
               <span>↗</span>
             </a>
@@ -330,35 +362,35 @@
           <div class="space-y-3 text-xs sm:text-sm">
             
             <!-- Step 1 -->
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex gap-3 items-start">
-              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl p-3 flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-lg bg-[#0F6E66] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
               <div class="space-y-1">
-                <div class="font-black text-white">登入並「建立專案 (Create a project)」</div>
-                <div class="text-xs text-slate-300 leading-relaxed">
-                  打開上方 Firebase 主控台 → 用您的 Google 帳號登入 → 點擊 <strong>「建立 Firebase 專案」</strong> → 輸入專案名稱（例如 <code>class-502-board</code>）→ Google Analytics 可選擇<strong>「不要啟用（關閉）」</strong>→ 點擊「建立專案」。
+                <div class="font-black text-[#2A211C]">登入並「建立專案 (Create a project)」</div>
+                <div class="text-xs text-[#4D3F36] leading-relaxed">
+                  打開上方 Firebase 主控台 → 用您的 Google 帳號登入 → 點擊 <strong>「建立 Firebase 專案」</strong> → 輸入專案名稱（例如 <code class="px-1 rounded bg-[#F3EBD8] text-[#2A211C]">class-502-board</code>）→ Google Analytics 可選擇<strong>「不要啟用（關閉）」</strong>→ 點擊「建立專案」。
                 </div>
               </div>
             </div>
 
             <!-- Step 2 -->
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex gap-3 items-start">
-              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl p-3 flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-lg bg-[#0F6E66] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
               <div class="space-y-1.5 flex-1">
-                <div class="font-black text-white">開啟「Realtime Database（即時資料庫）」與永久規則</div>
-                <div class="text-xs text-slate-300 leading-relaxed">
+                <div class="font-black text-[#2A211C]">開啟「Realtime Database（即時資料庫）」與永久規則</div>
+                <div class="text-xs text-[#4D3F36] leading-relaxed">
                   進入專案後，點選左側選單 <strong>「建構 (Build)」→「Realtime Database」</strong> → 點擊 <strong>「建立資料庫」</strong>：<br>
-                  • 位置請選離台灣最近的 <code class="text-cyan-300 font-bold">asia-southeast1</code>（新加坡）。<br>
+                  • 位置請選離台灣最近的 <code class="text-[#0F6E66] font-bold bg-[#E5F3F0] px-1 rounded">asia-southeast1</code>（新加坡）。<br>
                   • 安全規則先選 <strong>「以測試模式啟動 (Start in test mode)」</strong> → 按「啟用」。
                 </div>
-                <div class="bg-amber-950/40 border border-amber-500/30 rounded-lg p-2.5 text-[11px] text-amber-200 space-y-1.5">
+                <div class="bg-[#FDF3DC] border border-[#B7791F]/40 rounded-lg p-2.5 text-[11px] text-[#7D5110] space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="font-bold">⚠️ 重要必做（避免 30 天後過期斷線）：建好後點上方「規則 (Rules)」分頁，改貼以下規則並按「發佈」：</span>
                     <button @click="copyFirebaseRules" type="button"
-                            class="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition cursor-pointer">
+                            class="px-2 py-0.5 rounded bg-[#B7791F] hover:bg-[#9C6516] text-white font-black transition cursor-pointer">
                       📋 複製安全規則
                     </button>
                   </div>
-                  <pre class="bg-slate-950 text-emerald-300 p-2 rounded font-mono text-[11px] overflow-x-auto">{
+                  <pre class="bg-[#1D1916] text-[#F3EDE2] p-2.5 rounded-lg font-mono text-[11px] overflow-x-auto">{
   "rules": {
     "hw_boards": {
       ".read": true,
@@ -371,24 +403,24 @@
             </div>
 
             <!-- Step 3 -->
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex gap-3 items-start">
-              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl p-3 flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-lg bg-[#0F6E66] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
               <div class="space-y-1">
-                <div class="font-black text-white">新增網頁應用程式（點選 <code>&lt;/&gt;</code> 圖示）</div>
-                <div class="text-xs text-slate-300 leading-relaxed">
-                  點擊左上角「專案總覽 (Project Overview)」→ 點選頁面中央的網頁圓形圖示 <strong><code>&lt;/&gt;</code></strong>（新增應用程式）→ 應用程式暱稱填 <code>hw-board</code>（不需勾選 Firebase Hosting）→ 點擊「註冊應用程式」。
+                <div class="font-black text-[#2A211C]">新增網頁應用程式（點選 <code class="px-1 rounded bg-[#F3EBD8]">&lt;/&gt;</code> 圖示）</div>
+                <div class="text-xs text-[#4D3F36] leading-relaxed">
+                  點擊左上角「專案總覽 (Project Overview)」→ 點選頁面中央的網頁圓形圖示 <strong><code class="px-1 rounded bg-[#F3EBD8]">&lt;/&gt;</code></strong>（新增應用程式）→ 應用程式暱稱填 <code class="px-1 rounded bg-[#F3EBD8]">hw-board</code>（不需勾選 Firebase Hosting）→ 點擊「註冊應用程式」。
                 </div>
               </div>
             </div>
 
             <!-- Step 4 -->
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex gap-3 items-start">
-              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl p-3 flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-lg bg-[#0F6E66] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
               <div class="space-y-1">
-                <div class="font-black text-white">整段複製 <code>firebaseConfig</code> 貼入下方輸入框</div>
-                <div class="text-xs text-slate-300 leading-relaxed">
-                  畫面出現 <code>const firebaseConfig = { apiKey: "...", ... };</code> 後整段複製，直接貼進下方文字框！<br>
-                  <span class="text-rose-300 font-bold">💡 若該程式碼裡面沒有看到 <code>databaseURL</code> 欄位，請回到 Step 2 的 Realtime Database 頁面，把最上方顯示的 <code>https://xxx.firebasedatabase.app</code> 網址一起複製補進來，或先建好資料庫再註冊網頁應用！</span>
+                <div class="font-black text-[#2A211C]">整段複製 <code class="px-1 rounded bg-[#F3EBD8]">firebaseConfig</code> 貼入下方輸入框</div>
+                <div class="text-xs text-[#4D3F36] leading-relaxed">
+                  畫面出現 <code class="px-1 rounded bg-[#F3EBD8]">const firebaseConfig = { apiKey: "...", ... };</code> 後整段複製，直接貼進下方文字框！<br>
+                  <span class="text-[#B83B28] font-bold">💡 若該程式碼裡面沒有看到 <code class="px-1 rounded bg-[#FCECE8]">databaseURL</code> 欄位，請回到 Step 2 的 Realtime Database 頁面，把最上方顯示的 <code class="px-1 rounded bg-[#FCECE8]">https://xxx.firebasedatabase.app</code> 網址一起複製補進來，或先建好資料庫再註冊網頁應用！</span>
                 </div>
               </div>
             </div>
@@ -397,23 +429,23 @@
         </div>
 
         <!-- Firebase 設定貼上與即時驗證區 -->
-        <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4 flex flex-col gap-2.5">
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-2xl p-4 flex flex-col gap-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-xs font-black text-emerald-300">
+            <label class="text-xs font-black text-[#0B554F]">
               📋 步驟 5：貼上您的 Firebase 設定（支援直接貼入整段 const firebaseConfig = { ... }）：
             </label>
             <button @click="validateFirebaseInput" type="button"
-                    class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer">
+                    class="px-3 py-1 rounded-lg bg-[#0F6E66] hover:bg-[#0B554F] text-white text-xs font-black transition cursor-pointer">
               🔍 檢查與驗證格式
             </button>
           </div>
           <textarea v-model="form.firebaseRaw" rows="6"
                     placeholder='可直接貼上 Firebase 給的程式碼，例如：&#10;const firebaseConfig = {&#10;  apiKey: "AIzaSy...",&#10;  authDomain: "your-project.firebaseapp.com",&#10;  databaseURL: "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app",&#10;  projectId: "your-project"&#10;};'
-                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-emerald-300 placeholder-slate-600 focus:outline-none focus:border-emerald-500 font-mono"></textarea>
+                    class="w-full bg-[#1D1916] border border-[#E2D5BA] rounded-xl p-3 text-xs text-[#F3EDE2] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono"></textarea>
 
           <!-- 解析結果回饋 -->
           <div v-if="fbCheckResult"
-               :class="fbCheckResult.ok ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300' : 'bg-rose-950/50 border-rose-500/40 text-rose-300'"
+               :class="fbCheckResult.ok ? 'bg-[#E5F3F0] border-[#0F6E66]/40 text-[#0B554F]' : 'bg-[#FCECE8] border-[#B83B28]/40 text-[#B83B28]'"
                class="p-3 rounded-xl border text-xs font-bold">
             {{ fbCheckResult.message }}
           </div>
@@ -423,75 +455,75 @@
     </section>
 
     <!-- ================= STEP 4：✨ 一鍵生成您的班級看板 ================= -->
-    <section class="bg-gradient-to-br from-slate-800 via-indigo-950/50 to-slate-800 border-2 border-indigo-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-5">
+    <section class="bg-[#FFFDF9] border-2 border-[#0F6E66]/45 rounded-2xl p-5 sm:p-6 shadow-[0_10px_26px_rgba(42,33,28,0.10)] flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 text-base flex items-center justify-center font-black">4</span>
+          <h2 class="text-xl sm:text-2xl font-black text-[#2A211C] flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-[#0F6E66] text-white text-base flex items-center justify-center font-black">4</span>
             <span>✨ 一鍵生成專屬班級作業看板</span>
           </h2>
-          <p class="text-xs text-slate-300 mt-1">
+          <p class="text-xs text-[#4D3F36] mt-1">
             同時提供「免下載線上專屬網址 ＋ QR Code」以及「下載獨立單檔 HTML」，兩種方式皆可自由使用！
           </p>
         </div>
 
         <button @click="generateBoard"
-                class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-emerald-500/25 transition active:scale-95 cursor-pointer flex items-center gap-2">
+                class="px-6 py-3 rounded-2xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-black text-sm sm:text-base shadow-md transition active:scale-95 cursor-pointer flex items-center gap-2">
           <span>✨ 立即產生我的班級看板</span>
         </button>
       </div>
 
       <!-- 生成結果區 -->
-      <div v-if="generatedResult" class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2 border-t border-slate-700/80">
+      <div v-if="generatedResult" class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-4 border-t border-[#E2D5BA]">
         
         <!-- 產出 A：線上專屬網址 + 操作按鈕 -->
-        <div class="lg:col-span-2 bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3">
+        <div class="lg:col-span-2 bg-[#FAF5E8] border border-[#0F6E66]/35 rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-black text-cyan-300 flex items-center gap-1.5">
+              <span class="text-sm font-black text-[#0B554F] flex items-center gap-1.5">
                 <span>🔗 方式 A：班級專屬線上網址（免架站・存入書籤即可用）</span>
               </span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-bold">
                 {{ generatedResult.hasFirebase ? '☁️ 已綁定專屬 Firebase' : '💻 本機單機模式' }}
               </span>
             </div>
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-[11px] text-emerald-300 font-mono break-all max-h-24 overflow-y-auto">
+            <div class="bg-[#1D1916] border border-[#E2D5BA] rounded-xl p-2.5 text-[11px] text-[#F3EDE2] font-mono break-all max-h-24 overflow-y-auto">
               {{ generatedResult.shareUrl }}
             </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
             <button @click="copyShareUrl"
-                    class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black transition cursor-pointer flex items-center gap-1.5">
+                    class="px-4 py-2 rounded-xl bg-[#2C5E8A] hover:bg-[#224A6D] text-white text-xs font-black transition cursor-pointer flex items-center gap-1.5">
               <span>📋 複製班級專屬網址</span>
             </button>
             <a :href="generatedResult.shareUrl" target="_blank" rel="noopener noreferrer"
-               class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black transition flex items-center gap-1.5">
+               class="px-4 py-2 rounded-xl bg-[#6B4C8C] hover:bg-[#563B72] text-white text-xs font-black transition flex items-center gap-1.5">
               <span>🚀 立即開啟看板測試 ↗</span>
             </a>
             <button @click="downloadStandaloneHtml"
                     :disabled="isDownloading"
-                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-black transition cursor-pointer flex items-center gap-1.5">
+                    class="px-4 py-2 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] disabled:opacity-50 text-white text-xs font-black transition cursor-pointer flex items-center gap-1.5">
               <span>📥 {{ isDownloading ? '打包中...' : '下載獨立網頁檔 (.html)' }}</span>
             </button>
             <button @click="copyTeacherCheatSheet"
-                    class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 text-xs font-bold transition cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-[#FDF3DC] hover:bg-[#F9E7BA] text-[#7D5110] border border-[#B7791F]/40 text-xs font-bold transition cursor-pointer">
               📝 複製教師使用備忘錄
             </button>
           </div>
 
-          <p class="text-[11px] text-slate-400">
-            💡 <strong>提醒：</strong>因為網址內含您的看板設定與認證資訊，建議<strong>僅供教室電腦與老師自己的裝置加入書籤</strong>，不要將這組帶有設定的網址隨意公開張貼。若要下載離線獨立 <code>.html</code> 檔，點擊上方綠色按鈕即可打包！
+          <p class="text-[11px] text-[#4D3F36]">
+            💡 <strong>提醒：</strong>因為網址內含您的看板設定與認證資訊，建議<strong>僅供教室電腦與老師自己的裝置加入書籤</strong>，不要將這組帶有設定的網址隨意公開張貼。若要下載離線獨立 <code class="px-1 rounded bg-[#F3EBD8] font-mono">.html</code> 檔，點擊上方按鈕即可打包！
           </p>
         </div>
 
         <!-- QR Code 卡片（純本機 Canvas 產生，不傳送設定至外部伺服器） -->
-        <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2">
-          <div class="text-xs font-black text-white">📱 平板／手機掃描開啟</div>
-          <div class="bg-white p-2.5 rounded-2xl shadow-lg">
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2">
+          <div class="text-xs font-black text-[#2A211C]">📱 平板／手機掃描開啟</div>
+          <div class="bg-white p-2.5 rounded-2xl border border-[#E2D5BA] shadow-sm">
             <canvas ref="qrCanvasRef" width="160" height="160"></canvas>
           </div>
-          <div class="text-[11px] text-slate-400">
+          <div class="text-[11px] text-[#706055]">
             使用平板相機掃描即可直接進入【{{ form.className || '本班' }}】看板
           </div>
         </div>
@@ -501,8 +533,14 @@
 
   </main>
 
-  <footer class="text-center text-xs text-slate-500 py-5 border-t border-slate-900">
-    班級作業佈告欄建立精靈 • 資料由各班級自行保管與隔離，安全免費開源分享
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 border-t border-[#E2D5BA] flex flex-wrap items-center justify-between gap-3 text-xs text-[#706055]">
+    <span>班級作業佈告欄建立精靈 • 資料由各班級自行保管與隔離，安全免費開源分享</span>
+    <span class="author-seal-badge">
+      <img src="./assets/teacher-avatar.jpg" alt="新進國小 朕 老師 Q 版人物" width="32" height="32"
+           onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/teacher-avatar.jpg';"
+           class="w-8 h-8 rounded-full object-cover border-[1.5px] border-[#B83B28] flex-shrink-0" />
+      <span class="font-bold text-[#2A211C]">系統設計：新進國小・朕 老師</span>
+    </span>
   </footer>
 
 </div>

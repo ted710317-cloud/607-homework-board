@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>羚藝汽泡水 作業佈告欄 - 607 班級作業清點系統 (雲端同步版)</title>
+  <link rel="icon" type="image/jpeg" href="./assets/avatar-icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/teacher-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Vue 3 -->
@@ -46,11 +51,11 @@
     }
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
       user-select: none;
-      background-color: #0b1120;
+      background-color: #FAF5E8;
+      color: #2A211C;
     }
     .grid-cell {
       transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
@@ -59,12 +64,26 @@
       transform: scale(0.92);
     }
     [v-cloak] { display: none; }
+
+    .hero-celadon {
+      background: linear-gradient(135deg, #132D32 0%, #114E52 55%, #184354 100%);
+    }
+    .author-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+      border-radius: 9999px;
+      background: #FFFDF9;
+      border: 1px solid #E2D5BA;
+      box-shadow: 0 1px 4px rgba(42, 33, 28, 0.06);
+    }
     
-    /* 汽泡動態裝飾 */
+    /* 汽泡動態裝飾（宣紙水彩青瓷金暈） */
     .bubble {
       position: absolute;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), rgba(99, 102, 241, 0.05));
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: radial-gradient(circle at 30% 30%, rgba(15, 110, 102, 0.07), rgba(183, 121, 31, 0.04));
+      border: 1px solid rgba(183, 121, 31, 0.10);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
@@ -76,18 +95,18 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.7);
+      background: #F3EBD8;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(99, 102, 241, 0.4);
+      background: rgba(15, 110, 102, 0.35);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(99, 102, 241, 0.7);
+      background: rgba(15, 110, 102, 0.6);
     }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col antialiased relative overflow-x-hidden">
+<body class="bg-[#FAF5E8] text-[#2A211C] min-h-screen flex flex-col antialiased relative overflow-x-hidden">
 
 <!-- 汽泡水背景動態裝飾 -->
 <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
@@ -100,38 +119,38 @@
 <div id="app" v-cloak class="flex-1 flex flex-col relative z-10">
 
   <!-- ================= 頂部狀態導覽列 ================= -->
-  <header class="bg-slate-900/90 border-b border-indigo-900/50 px-4 sm:px-5 py-2 shadow-2xl backdrop-blur sticky top-0 z-40">
+  <header class="bg-[#FFFDF9]/95 border-b border-[#E2D5BA] px-4 sm:px-5 py-2 shadow-[0_1px_4px_rgba(42,33,28,0.06)] backdrop-blur sticky top-0 z-40">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       
-      <!-- 網站主標題與氣泡水品牌 -->
+      <!-- 網站主標題與 Q 版老師頭像 -->
       <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 font-black text-xl text-white">
-          🫧
-        </div>
+        <img src="./assets/avatar-icon.jpg" alt="新進國小 朕 老師 Q 版頭像" width="38" height="38"
+             onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/avatar-icon.jpg';"
+             class="w-9 h-9 rounded-full object-cover border-[1.5px] border-[#B7791F] shadow-sm flex-shrink-0" />
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-black tracking-wide text-white flex items-center gap-2 whitespace-nowrap">
-              羚藝汽泡水 作業佈告欄
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold hidden 2xl:inline-flex">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-[#2A211C] flex items-center gap-1.5 whitespace-nowrap">
+              <span>🫧 羚藝汽泡水 作業佈告欄</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-bold hidden 2xl:inline-flex">
                 607 講台清點專用
               </span>
             </h1>
             
             <!-- 跨電腦雲端同步狀態指示燈 (重要升級功能) -->
             <button @click="showCloudSyncModal = true"
-                    :class="isCloudSyncActive ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30'"
+                    :class="isCloudSyncActive ? 'bg-[#E5F3F0] text-[#0B554F] border-[#0F6E66]/35 hover:bg-[#D5ECE7]' : 'bg-[#FDF3DC] text-[#7D5110] border-[#B7791F]/40 hover:bg-[#FAEAC4]'"
                     class="text-[11px] px-2 py-0.5 rounded-full border font-bold flex items-center gap-1 transition cursor-pointer whitespace-nowrap"
                     :title="isCloudSyncActive ? '雲端即時同步已連線：多台電腦點選即時同步！' : '目前為本機單機模式：點此開啟多台電腦即時同步！'">
-              <span class="w-1.5 h-1.5 rounded-full" :class="isCloudSyncActive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'"></span>
+              <span class="w-1.5 h-1.5 rounded-full" :class="isCloudSyncActive ? 'bg-[#0F6E66] animate-pulse' : 'bg-[#B7791F]'"></span>
               <span>{{ isCloudSyncActive ? '☁️ 雲端即時連線中' : '☁️ 設定多電腦同步' }}</span>
             </button>
           </div>
 
-          <div class="text-[11px] text-slate-400 font-medium flex items-center gap-2 mt-0.5">
-            <span>📅 目前顯示：<strong class="text-indigo-300">{{ currentDayObject ? currentDayObject.name + ' ' + currentDayObject.shortDate : '本週總表' }}</strong></span>
+          <div class="text-[11px] text-[#706055] font-medium flex items-center gap-2 mt-0.5">
+            <span>📅 目前顯示：<strong class="text-[#0F6E66] font-bold">{{ currentDayObject ? currentDayObject.name + ' ' + currentDayObject.shortDate : '本週總表' }}</strong></span>
             <span>•</span>
-            <span>全班：<strong class="text-slate-200">26</strong> 人</span>
-            <span v-if="currentAbsentList.length > 0" class="text-amber-400 font-bold">
+            <span>全班：<strong class="text-[#2A211C]">26</strong> 人</span>
+            <span v-if="currentAbsentList.length > 0" class="text-[#B83B28] font-bold">
               • 請假：{{ currentAbsentList.join(', ') }} 號
             </span>
           </div>
@@ -143,22 +162,22 @@
         
         <!-- 自動同步 Padlet 按鈕 -->
         <button @click="showSyncOptionsModal = true"
-                class="px-2 py-1.5 rounded-xl text-xs font-bold bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 transition flex items-center gap-1 shadow-sm active:scale-95 whitespace-nowrap">
+                class="px-2 py-1.5 rounded-[9px] text-xs font-bold bg-[#E9F1F8] hover:bg-[#DAE7F4] text-[#1F4568] border border-[#2C5E8A]/30 transition flex items-center gap-1 shadow-sm active:scale-95 whitespace-nowrap">
           <span :class="{'animate-spin': syncStatus === 'syncing'}">🔄</span>
           <span>同步 Padlet</span>
         </button>
 
         <!-- 🏫 教室需要的工具快捷入口（含直達連結與設定齒輪） -->
-        <div class="flex items-center bg-purple-950/40 border border-purple-500/40 rounded-xl p-0.5 shadow-sm">
+        <div class="flex items-center bg-[#F3EEF8] border border-[#6B4C8C]/30 rounded-[9px] p-0.5 shadow-sm">
           <button @click="handleTeachingToolClick"
-                  class="px-2 py-1 rounded-lg text-xs font-bold text-purple-200 hover:text-white hover:bg-purple-600/30 transition flex items-center gap-1 active:scale-95 whitespace-nowrap"
+                  class="px-2 py-1 rounded-lg text-xs font-bold text-[#553875] hover:bg-[#E7DDF3] transition flex items-center gap-1 active:scale-95 whitespace-nowrap"
                   :title="teachingToolDirectOpen ? '直達模式：點擊前往 ' + (teachingToolName || '教室工具') : '點擊開啟教室工具箱選單'">
             <span>🏫</span>
             <span>教室工具</span>
-            <span class="text-[10px] text-purple-300 opacity-80">{{ teachingToolDirectOpen ? '↗' : '▼' }}</span>
+            <span class="text-[10px] text-[#6B4C8C] opacity-80">{{ teachingToolDirectOpen ? '↗' : '▼' }}</span>
           </button>
           <button @click="openTeachingToolSettings"
-                  class="px-1.5 py-1 rounded-lg text-xs text-purple-300/80 hover:text-white hover:bg-purple-600/40 transition"
+                  class="px-1.5 py-1 rounded-lg text-xs text-[#6B4C8C] hover:bg-[#E7DDF3] transition"
                   title="自訂教室工具網址與推薦平台">
             ⚙️
           </button>
@@ -166,32 +185,32 @@
 
         <!-- 設定請假 -->
         <button v-if="activeTab !== 'summary' && activeTab !== 'analytics'" @click="handleAbsentClick"
-                class="px-2 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition flex items-center gap-1 shadow-sm whitespace-nowrap">
+                class="px-2 py-1.5 rounded-[9px] text-xs font-bold bg-[#FDF3DC] hover:bg-[#F9E7BA] text-[#7D5110] border border-[#B7791F]/35 transition flex items-center gap-1 shadow-sm whitespace-nowrap">
           <span>🩺 今日請假</span>
-          <span v-if="currentAbsentList.length > 0" class="w-4 h-4 rounded-full bg-amber-500 text-slate-950 text-[10px] flex items-center justify-center font-black">
+          <span v-if="currentAbsentList.length > 0" class="w-4 h-4 rounded-full bg-[#B7791F] text-white text-[10px] flex items-center justify-center font-black">
             {{ currentAbsentList.length }}
           </span>
         </button>
 
         <!-- 編輯作業 -->
         <button v-if="activeTab !== 'summary' && activeTab !== 'analytics'" @click="handleEditHomeworkClick"
-                class="px-2 py-1.5 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition flex items-center gap-1 shadow-sm whitespace-nowrap">
+                class="px-2 py-1.5 rounded-[9px] text-xs font-bold bg-[#E5F3F0] hover:bg-[#D2EBE6] text-[#0B554F] border border-[#0F6E66]/30 transition flex items-center gap-1 shadow-sm whitespace-nowrap">
           <span>📝 編輯項目</span>
-          <span class="w-4 h-4 rounded-full bg-sky-500 text-slate-900 text-[10px] flex items-center justify-center font-black">
+          <span class="w-4 h-4 rounded-full bg-[#0F6E66] text-white text-[10px] flex items-center justify-center font-black">
             {{ currentHomeworkList.length }}
           </span>
         </button>
 
         <!-- 🔒 教師鎖定看板按鍵 -->
         <button v-if="activeTab !== 'summary' && activeTab !== 'analytics'" @click="handleLockToggleClick"
-                :class="isCurrentDayLocked ? 'bg-rose-500/20 text-rose-300 border-rose-500/50 hover:bg-rose-500/30 ring-1 ring-rose-500/40 shadow-rose-900/40 shadow-sm' : 'bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700'"
-                class="px-2 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1 shadow-sm whitespace-nowrap active:scale-95 cursor-pointer"
+                :class="isCurrentDayLocked ? 'bg-[#FCECE8] text-[#B83B28] border-[#B83B28]/45 ring-1 ring-[#B83B28]/25 shadow-sm' : 'bg-[#FFFDF9] hover:bg-[#F3EBD8] text-[#4D3F36] border-[#E2D5BA]'"
+                class="px-2 py-1.5 rounded-[9px] text-xs font-bold border transition flex items-center gap-1 shadow-sm whitespace-nowrap active:scale-95 cursor-pointer"
                 :title="isCurrentDayLocked ? '今日看板已由導師鎖定保護中，點擊輸入認證碼解鎖' : '點擊鎖定今日看板，防止學生誤觸或更改'">
-          <span v-if="isCurrentDayLocked" class="flex items-center gap-1 text-rose-300 font-black">
+          <span v-if="isCurrentDayLocked" class="flex items-center gap-1 text-[#B83B28] font-black">
             <span class="animate-pulse">🔒</span>
             <span>已鎖定</span>
           </span>
-          <span v-else class="flex items-center gap-1 text-slate-300">
+          <span v-else class="flex items-center gap-1 text-[#4D3F36]">
             <span>🔓</span>
             <span>鎖定看板</span>
           </span>
@@ -199,27 +218,27 @@
 
         <!-- 一鍵複製 LINE 催繳訊息 -->
         <button @click="copyReport"
-                class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 shadow-lg shadow-emerald-600/30 active:scale-95 whitespace-nowrap">
+                class="px-2.5 py-1.5 rounded-[9px] text-xs font-bold bg-[#0F6E66] hover:bg-[#0B554F] text-white transition flex items-center gap-1 shadow-sm active:scale-95 whitespace-nowrap">
           <span>📋 {{ (activeTab === 'summary' || activeTab === 'analytics') ? '複製未交總清單' : '複製未交' }}</span>
         </button>
 
         <!-- 音效開關 -->
         <button @click="soundEnabled = !soundEnabled"
-                :class="soundEnabled ? 'bg-slate-800 text-emerald-400 border-slate-700' : 'bg-slate-900 text-slate-500 border-slate-800'"
-                class="px-2 py-1.5 rounded-xl text-xs font-bold border transition hover:bg-slate-800" :title="soundEnabled ? '點擊關閉音效' : '點擊開啟音效'">
+                :class="soundEnabled ? 'bg-[#E5F3F0] text-[#0F6E66] border-[#0F6E66]/30' : 'bg-[#F3EBD8] text-[#706055] border-[#E2D5BA]'"
+                class="px-2 py-1.5 rounded-[9px] text-xs font-bold border transition hover:opacity-90" :title="soundEnabled ? '點擊關閉音效' : '點擊開啟音效'">
           <span v-if="soundEnabled">🔊</span>
           <span v-else>🔇</span>
         </button>
 
         <!-- 視圖切換：組長點收模式 vs 黑板大看板模式 -->
-        <div v-if="activeTab !== 'summary' && activeTab !== 'analytics'" class="flex bg-slate-950 p-0.5 rounded-xl border border-slate-800 whitespace-nowrap">
+        <div v-if="activeTab !== 'summary' && activeTab !== 'analytics'" class="flex bg-[#F3EBD8] p-0.5 rounded-[9px] border border-[#E2D5BA] whitespace-nowrap">
           <button @click="currentView = 'check'"
-                  :class="currentView === 'check' ? 'bg-indigo-600 text-white shadow-md font-bold' : 'text-slate-400 hover:text-white'"
+                  :class="currentView === 'check' ? 'bg-[#0F6E66] text-white shadow-sm font-bold' : 'text-[#4D3F36] hover:text-[#2A211C]'"
                   class="px-2.5 py-1 rounded-lg text-xs transition">
             組長點選
           </button>
           <button @click="currentView = 'board'"
-                  :class="currentView === 'board' ? 'bg-indigo-600 text-white shadow-md font-bold' : 'text-slate-400 hover:text-white'"
+                  :class="currentView === 'board' ? 'bg-[#0F6E66] text-white shadow-sm font-bold' : 'text-[#4D3F36] hover:text-[#2A211C]'"
                   class="px-2.5 py-1 rounded-lg text-xs transition">
             黑板大看板
           </button>
@@ -229,27 +248,27 @@
   </header>
 
   <!-- 浮動提示 Toast -->
-  <div v-if="toastMsg" class="fixed top-20 right-6 z-50 bg-emerald-500 text-slate-950 font-black px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 animate-bounce border border-emerald-300">
+  <div v-if="toastMsg" class="fixed top-20 right-6 z-50 bg-[#0F6E66] text-white font-black px-5 py-3 rounded-2xl shadow-[0_10px_26px_rgba(42,33,28,0.18)] flex items-center gap-2 animate-bounce border border-[#D4A64A]/60">
     <span>💡</span>
     <span>{{ toastMsg }}</span>
   </div>
 
   <!-- ================= 核心導覽：禮拜一到禮拜五的分頁導覽列 (週一至週五 Tabs) ================= -->
-  <section class="bg-slate-900/60 border-b border-slate-800/80 px-4 sm:px-6 py-2 sticky top-[57px] z-30 backdrop-blur-md">
+  <section class="bg-[#F3EBD8]/95 border-b border-[#E2D5BA] px-4 sm:px-6 py-2 sticky top-[63px] z-30 backdrop-blur-md">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
       
       <!-- 上一週 / 下一週 切換按鈕 -->
-      <div class="flex items-center gap-2 text-xs font-bold text-slate-300">
-        <button @click="changeWeek(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1">
+      <div class="flex items-center gap-2 text-xs font-bold text-[#4D3F36]">
+        <button @click="changeWeek(-1)" class="px-2.5 py-1.5 rounded-lg bg-[#FFFDF9] hover:bg-[#FAF5E8] text-[#2A211C] border border-[#E2D5BA] transition flex items-center gap-1 shadow-sm">
           <span>◀</span> 上一週
         </button>
-        <span class="px-3 py-1 rounded-lg bg-indigo-950/60 text-indigo-300 border border-indigo-700/40 font-mono text-xs">
+        <span class="px-3 py-1 rounded-lg bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-mono text-xs tabular-nums">
           {{ weekLabel }}
         </span>
-        <button @click="changeWeek(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1">
+        <button @click="changeWeek(1)" class="px-2.5 py-1.5 rounded-lg bg-[#FFFDF9] hover:bg-[#FAF5E8] text-[#2A211C] border border-[#E2D5BA] transition flex items-center gap-1 shadow-sm">
           下一週 <span>▶</span>
         </button>
-        <button v-if="!isCurrentWeek" @click="resetToCurrentWeek" class="text-xs text-cyan-400 hover:underline ml-1">
+        <button v-if="!isCurrentWeek" @click="resetToCurrentWeek" class="text-xs text-[#0F6E66] font-bold hover:underline ml-1">
           回本週
         </button>
       </div>
@@ -258,26 +277,26 @@
       <div class="flex items-center flex-wrap gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
         <button v-for="day in weekDays" :key="day.iso"
                 @click="switchDay(day.iso)"
-                :class="activeTab === day.iso ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-black shadow-lg shadow-indigo-900/40 border-cyan-400' : 'bg-slate-800/80 hover:bg-slate-750 text-slate-300 border-slate-700/80'"
+                :class="activeTab === day.iso ? 'bg-gradient-to-r from-[#132D32] to-[#0F6E66] text-white font-black shadow-md border-[#D4A64A]' : 'bg-[#FFFDF9] hover:bg-[#FAF5E8] text-[#2A211C] border-[#E2D5BA]'"
                 class="px-3.5 py-2 rounded-xl text-xs sm:text-sm border transition flex items-center gap-2 relative overflow-hidden group flex-shrink-0">
           
           <div class="flex items-center gap-1.5">
             <span>{{ day.name }}</span>
-            <span class="text-[11px] opacity-75 font-mono">({{ day.shortDate }})</span>
+            <span class="text-[11px] opacity-80 font-mono tabular-nums">({{ day.shortDate }})</span>
           </div>
 
           <!-- 今日標籤 -->
           <span v-if="day.iso === todayIso"
-                :class="activeTab === day.iso ? 'bg-white text-indigo-900' : 'bg-cyan-500 text-slate-950'"
+                :class="activeTab === day.iso ? 'bg-[#FDF3DC] text-[#7D5110]' : 'bg-[#0F6E66] text-white'"
                 class="text-[9px] px-1.5 py-0.2 rounded-full font-black uppercase">
             今日
           </span>
 
           <!-- 每日狀態指示徽章 -->
           <span v-if="getDayMissingCount(day.iso) === 0 && getDayTaskCount(day.iso) > 0"
-                class="w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-emerald-500/40" title="全部繳齊"></span>
+                class="w-2 h-2 rounded-full bg-[#0F6E66] ring-2 ring-[#0F6E66]/25" title="全部繳齊"></span>
           <span v-else-if="getDayMissingCount(day.iso) > 0"
-                class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black" :title="'欠 ' + getDayMissingCount(day.iso) + ' 人'">
+                class="px-1.5 py-0.2 rounded-full bg-[#B83B28] text-white text-[10px] font-black" :title="'欠 ' + getDayMissingCount(day.iso) + ' 人'">
             {{ getDayMissingCount(day.iso) }}
           </span>
 
@@ -289,21 +308,21 @@
 
         <!-- 本週彙整總表分頁 (每週作業缺交大盤點) -->
         <button @click="activeTab = 'summary'"
-                :class="activeTab === 'summary' ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black shadow-lg shadow-purple-900/40 border-purple-400' : 'bg-slate-800/80 hover:bg-slate-750 text-slate-300 border-slate-700/80'"
+                :class="activeTab === 'summary' ? 'bg-gradient-to-r from-[#6B4C8C] to-[#8C3B64] text-white font-black shadow-md border-[#D4A64A]' : 'bg-[#FFFDF9] hover:bg-[#FAF5E8] text-[#4D3F36] border-[#E2D5BA]'"
                 class="px-3.5 py-2 rounded-xl text-xs sm:text-sm border transition flex items-center gap-1.5 flex-shrink-0">
           <span>📊</span>
           <span>本週總表</span>
-          <span v-if="totalWeeklyMissingCount > 0" class="px-2 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black animate-pulse">
+          <span v-if="totalWeeklyMissingCount > 0" class="px-2 py-0.2 rounded-full bg-[#B83B28] text-white text-[10px] font-black animate-pulse">
             欠 {{ totalWeeklyMissingCount }}
           </span>
-          <span v-else-if="hasAnyTasksThisWeek" class="px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">
+          <span v-else-if="hasAnyTasksThisWeek" class="px-1.5 py-0.2 rounded-full bg-[#0F6E66] text-white text-[10px] font-black">
             全齊
           </span>
         </button>
 
         <!-- 📈 教師統計後臺分頁 (跨週/整學期統計、單一學生履歷查詢、匯出 Excel) -->
         <button @click="activeTab = 'analytics'"
-                :class="activeTab === 'analytics' ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black shadow-lg shadow-amber-900/40 border-amber-300' : 'bg-slate-800/80 hover:bg-slate-750 text-amber-300 border-amber-500/40'"
+                :class="activeTab === 'analytics' ? 'bg-gradient-to-r from-[#B7791F] to-[#B83B28] text-white font-black shadow-md border-[#D4A64A]' : 'bg-[#FDF3DC] hover:bg-[#F9E7BA] text-[#7D5110] border-[#B7791F]/40'"
                 class="px-3.5 py-2 rounded-xl text-xs sm:text-sm border transition flex items-center gap-1.5 flex-shrink-0">
           <span>📈</span>
           <span>學期統計後臺</span>
@@ -318,21 +337,21 @@
 
     <!-- ================= 👑 本週組長簽到欄（六組各輸入組長座號，方便導師加扣分追蹤） ================= -->
     <div v-if="activeTab !== 'analytics'"
-         class="bg-gradient-to-r from-amber-950/40 via-slate-800/90 to-indigo-950/40 border border-amber-500/35 rounded-2xl px-3.5 py-2 shadow-lg flex flex-wrap items-center justify-between gap-2">
+         class="bg-gradient-to-r from-[#FDF3DC] via-[#FFFDF9] to-[#E5F3F0] border border-[#B7791F]/40 rounded-2xl px-3.5 py-2 shadow-[0_1px_4px_rgba(42,33,28,0.05)] flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 flex-shrink-0">
-        <span class="px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-black flex items-center gap-1.5">
+        <span class="px-2.5 py-1 rounded-xl bg-[#FDF3DC] text-[#7D5110] border border-[#B7791F]/40 text-xs font-black flex items-center gap-1.5">
           <span>👑</span>
           <span>本週組長簽到</span>
-          <span class="font-mono text-[11px] opacity-85 hidden sm:inline">({{ weekLabel }})</span>
+          <span class="font-mono text-[11px] opacity-85 hidden sm:inline tabular-nums">({{ weekLabel }})</span>
         </span>
       </div>
 
       <!-- 六組組長座號輸入空格 (第 1 組 ~ 第 6 組) -->
       <div class="flex items-center flex-wrap gap-1.5 sm:gap-2 flex-1 justify-start lg:justify-center">
         <div v-for="gIdx in 6" :key="gIdx"
-             :class="currentWeekLeaders[gIdx - 1] ? 'border-emerald-500/50 bg-slate-900/95' : 'border-slate-700 bg-slate-950/80'"
-             class="flex items-center gap-1 px-2 py-1 rounded-xl border transition focus-within:border-amber-400 focus-within:ring-2 focus-within:ring-amber-400/25">
-          <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap">第{{ gIdx }}組</span>
+             :class="currentWeekLeaders[gIdx - 1] ? 'border-[#0F6E66]/50 bg-[#FFFDF9] shadow-sm' : 'border-[#E2D5BA] bg-[#FAF5E8]'"
+             class="flex items-center gap-1 px-2 py-1 rounded-xl border transition focus-within:border-[#B7791F] focus-within:ring-2 focus-within:ring-[#B7791F]/25">
+          <span class="text-[11px] font-bold text-[#706055] whitespace-nowrap">第{{ gIdx }}組</span>
           <input type="text"
                  inputmode="numeric"
                  maxlength="2"
@@ -342,21 +361,21 @@
                  :disabled="isCurrentWeekLeadersLocked"
                  placeholder="座號"
                  :class="isCurrentWeekLeadersLocked ? 'cursor-not-allowed opacity-80' : ''"
-                 class="w-9 bg-transparent text-center text-sm font-black text-amber-300 placeholder-slate-600 focus:outline-none font-mono"
+                 class="w-9 bg-transparent text-center text-sm font-black text-[#0B554F] placeholder-[#A69A89] focus:outline-none font-mono"
                  :aria-label="'第' + gIdx + '組組長座號'" />
-          <span v-if="currentWeekLeaders[gIdx - 1]" class="text-[11px] font-bold text-emerald-400">號</span>
+          <span v-if="currentWeekLeaders[gIdx - 1]" class="text-[11px] font-bold text-[#0F6E66]">號</span>
         </div>
       </div>
 
       <!-- 右側快捷操作：複製名單 / 鎖定簽到 -->
       <div class="flex items-center gap-1.5 flex-shrink-0">
         <button @click="copyWeeklyLeaders"
-                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition cursor-pointer whitespace-nowrap"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#FDF3DC] hover:bg-[#F9E7BA] text-[#7D5110] border border-[#B7791F]/40 transition cursor-pointer whitespace-nowrap"
                 title="複製本週六組組長座號名單（方便後續加扣分紀錄）">
           📋 複製組長
         </button>
         <button @click="handleLeadersLockToggle"
-                :class="isCurrentWeekLeadersLocked ? 'bg-rose-500/25 text-rose-200 border-rose-500/50 hover:bg-rose-500/40' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600'"
+                :class="isCurrentWeekLeadersLocked ? 'bg-[#FCECE8] text-[#B83B28] border-[#B83B28]/45 hover:bg-[#F9D8D0]' : 'bg-[#FFFDF9] hover:bg-[#F3EBD8] text-[#4D3F36] border-[#E2D5BA]'"
                 class="px-2 py-1 rounded-xl text-[11px] font-bold border transition cursor-pointer whitespace-nowrap"
                 :title="isCurrentWeekLeadersLocked ? '組長簽到已鎖定，點擊輸入認證碼解鎖' : '組長簽到完成後可鎖定，防止學生誤改'">
           {{ isCurrentWeekLeadersLocked ? '🔒 已鎖' : '🔓 鎖定' }}
@@ -369,13 +388,13 @@
       
       <!-- 導師鎖定看板保護告示條 (當日已鎖定時醒目展示) -->
       <div v-if="isCurrentDayLocked"
-           class="bg-gradient-to-r from-rose-950/85 via-slate-900 to-amber-950/85 border border-rose-500/50 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg backdrop-blur">
-        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-rose-200">
+           class="bg-[#FCECE8] border border-[#B83B28]/45 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#8E2A1B]">
           <span class="text-base animate-pulse">🔒</span>
           <span>本日作業看板已由導師鎖定（唯讀保護模式）：所有作業與座號點選均已保護，組長或學生無法隨意改動。</span>
         </div>
         <button @click="openUnlockModal"
-                class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs transition shadow-md shadow-rose-600/30 flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                class="px-3 py-1.5 rounded-xl bg-[#B83B28] hover:bg-[#992D1D] text-white font-black text-xs transition shadow-sm flex items-center gap-1.5 active:scale-95 cursor-pointer">
           <span>🔑</span>
           <span>輸入認證碼解鎖</span>
         </button>
@@ -385,30 +404,30 @@
       <div v-if="currentView === 'check'" class="flex-1 flex flex-col gap-2.5">
 
         <!-- 頂部簡潔操作說明列 -->
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-md">
+        <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_4px_rgba(42,33,28,0.06)]">
           <div class="flex items-center flex-wrap gap-2 text-xs">
-            <span class="px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-black flex items-center gap-1">
+            <span class="px-2 py-0.5 rounded-lg bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-black flex items-center gap-1">
               <span>📋</span>
               <span>{{ currentDayObject ? currentDayObject.name + ' (' + currentDayObject.shortDate + ')' : '本日' }} 收件作業（共 {{ currentHomeworkList.length }} 項）</span>
             </span>
             <span v-if="currentDayPadletSource"
-                  class="px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold flex items-center gap-1"
+                  class="px-2 py-0.5 rounded-lg bg-[#E9F1F8] text-[#1F4568] border border-[#2C5E8A]/30 font-bold flex items-center gap-1"
                   title="前一個上課日於 Padlet 發布的作業已自動順延排入今日收件">
               <span>📌</span>
               <span>源自 Padlet【{{ currentDayPadletSource }}】聯絡簿</span>
             </span>
-            <span class="text-slate-300">
-              👉 <strong class="text-amber-300">免切換科目！</strong>所有作業已同畫面展開：預設<span class="text-emerald-400 font-bold">綠燈已交</span>，點擊座號變<span class="text-rose-400 font-bold">紅燈未交 ❌</span>，再點一次恢復已交。
+            <span class="text-[#4D3F36]">
+              👉 <strong class="text-[#B7791F]">免切換科目！</strong>所有作業已同畫面展開：預設<span class="text-[#0F6E66] font-bold">青瓷綠已交</span>，點擊座號變<span class="text-[#B83B28] font-bold">硃砂紅未交 ❌</span>，再點一次恢復已交。
             </span>
           </div>
 
           <div class="flex items-center gap-2 text-xs">
             <span v-if="getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) === 0"
-                  class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black">
+                  class="px-2.5 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/35 font-black">
               🎉 本日全班所有作業均已繳齊！
             </span>
             <span v-else
-                  class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-black">
+                  class="px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 font-black">
               ⚠️ 本日各科累計尚有 {{ getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) }} 人次未交
             </span>
           </div>
@@ -419,21 +438,21 @@
              class="grid gap-3">
           
           <div v-for="(hw, idx) in currentHomeworkList" :key="hw.id"
-               :class="isHomeworkLocked(hw.id) ? 'bg-slate-800/95 border-rose-500/60 ring-1 ring-rose-500/30 shadow-rose-950/30' : (hw.isFixed ? 'bg-slate-800/90 border-amber-500/40 shadow-amber-950/20' : 'bg-slate-800/85 border-slate-700/90')"
-               class="rounded-2xl p-3 border shadow-xl flex flex-col justify-between transition-all hover:border-indigo-500/50">
+               :class="isHomeworkLocked(hw.id) ? 'bg-[#FFF8F6] border-[#B83B28]/55 ring-1 ring-[#B83B28]/25' : (hw.isFixed ? 'bg-[#FFFDF9] border-[#D4A64A]/75 shadow-[0_2px_10px_rgba(183,121,31,0.10)]' : 'bg-[#FFFDF9] border-[#E2D5BA] shadow-[0_2px_8px_rgba(42,33,28,0.06)]')"
+               class="rounded-2xl p-3 border flex flex-col justify-between transition-all hover:border-[#0F6E66]/55">
             
             <!-- 卡片頂部：作業標題 + 狀態徽章 + 逐項鎖定按鈕 -->
             <div>
-              <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-700/80">
+              <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#E2D5BA]">
                 <div class="flex items-center gap-1.5 min-w-0">
-                  <span :class="hw.isFixed ? 'bg-amber-500 text-slate-950' : 'bg-indigo-600 text-white'"
+                  <span :class="hw.isFixed ? 'bg-[#B7791F] text-white' : 'bg-[#0F6E66] text-white'"
                         class="w-5 h-5 rounded-md text-xs font-black flex items-center justify-center flex-shrink-0 shadow-sm">
                     {{ idx + 1 }}
                   </span>
-                  <h2 class="text-base sm:text-lg font-black text-white truncate" :title="hw.title">
+                  <h2 class="text-base sm:text-lg font-black text-[#2A211C] truncate" :title="hw.title">
                     {{ hw.title }}
                   </h2>
-                  <span v-if="hw.isFixed" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold flex-shrink-0">
+                  <span v-if="hw.isFixed" class="text-[10px] px-1.5 py-0.5 rounded bg-[#FDF3DC] text-[#7D5110] border border-[#B7791F]/35 font-bold flex-shrink-0">
                     固定
                   </span>
                 </div>
@@ -441,16 +460,16 @@
                 <!-- 單科狀態徽章 + 逐項鎖定按鍵 -->
                 <div class="flex items-center gap-1.5 flex-shrink-0">
                   <span v-if="getMissingCount(hw.id) === 0"
-                        class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-black text-[11px]">
+                        class="px-2 py-0.5 rounded-lg bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-black text-[11px]">
                     全齊 🎉
                   </span>
                   <span v-else
-                        class="px-2 py-0.5 rounded-lg bg-rose-500 text-white font-black text-[11px] shadow-sm">
+                        class="px-2 py-0.5 rounded-lg bg-[#B83B28] text-white font-black text-[11px] shadow-sm">
                     缺 {{ getMissingCount(hw.id) }} 人
                   </span>
 
                   <button @click="handleHwLockToggleClick(hw)"
-                          :class="isHomeworkLocked(hw.id) ? 'bg-rose-500/25 text-rose-200 border-rose-500/50 hover:bg-rose-500/40' : 'bg-slate-700/80 text-slate-300 border-slate-600 hover:bg-indigo-600/50 hover:text-white hover:border-indigo-400'"
+                          :class="isHomeworkLocked(hw.id) ? 'bg-[#FCECE8] text-[#B83B28] border-[#B83B28]/45 hover:bg-[#F9D8D0]' : 'bg-[#F3EBD8] text-[#4D3F36] border-[#E2D5BA] hover:bg-[#0F6E66] hover:text-white hover:border-[#0F6E66]'"
                           class="px-2 py-0.5 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition cursor-pointer active:scale-95 whitespace-nowrap"
                           :title="isHomeworkLocked(hw.id) ? '本科已由導師檢核鎖定，點擊輸入認證碼解鎖' : '點擊鎖定本科，檢核完成後防止同學誤觸修改或刪除'">
                     <span>{{ isHomeworkLocked(hw.id) ? '🔒' : '🔓' }}</span>
@@ -475,13 +494,13 @@
                   <!-- 狀態迷你標籤 -->
                   <span class="text-[9px] font-bold leading-none mt-0.5">
                     <template v-if="isAbsent(seat)">
-                      <span class="text-amber-300">請假</span>
+                      <span class="text-[#925E12]">請假</span>
                     </template>
                     <template v-else-if="getStatus(hw.id, seat) === 'missing'">
                       <span class="text-white font-black">❌未交</span>
                     </template>
                     <template v-else>
-                      <span class="text-emerald-100/90">✔已交</span>
+                      <span class="text-[#0F6E66]">✔已交</span>
                     </template>
                   </span>
                 </button>
@@ -489,30 +508,30 @@
             </div>
 
             <!-- 卡片底部：該科未繳交座號快速檢視 + 繳交率進度條 -->
-            <div class="mt-2.5 pt-2 border-t border-slate-700/70 flex flex-col gap-1.5">
+            <div class="mt-2.5 pt-2 border-t border-[#E2D5BA] flex flex-col gap-1.5">
               <div class="flex items-center justify-between gap-2 min-h-[24px]">
                 <div class="flex items-center flex-wrap gap-1 flex-1">
-                  <span class="text-[11px] font-bold text-slate-400">未交：</span>
-                  <span v-if="getMissingList(hw.id).length === 0" class="text-emerald-400 font-bold text-xs">
+                  <span class="text-[11px] font-bold text-[#706055]">未交：</span>
+                  <span v-if="getMissingList(hw.id).length === 0" class="text-[#0F6E66] font-bold text-xs">
                     🎉 全數到齊 ({{ getSubmittedCount(hw.id) }}/{{ 26 - currentAbsentList.length }}人)
                   </span>
                   <template v-else>
                     <span v-for="seat in getMissingList(hw.id)" :key="seat"
                           @click="toggleStudentStatus(hw.id, seat)"
-                          class="px-1.5 py-0.2 rounded bg-rose-500/25 text-rose-200 border border-rose-500/50 text-xs font-black cursor-pointer hover:bg-rose-500/40 transition"
+                          class="px-1.5 py-0.2 rounded bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 text-xs font-black cursor-pointer hover:bg-[#F9D8D0] transition"
                           title="點擊可直接改為已交">
                       {{ seat }}號
                     </span>
                   </template>
                 </div>
-                <span class="text-[11px] text-slate-400 font-bold flex-shrink-0">
+                <span class="text-[11px] text-[#706055] font-bold flex-shrink-0 tabular-nums">
                   {{ getSubmittedCount(hw.id) }}/{{ 26 - currentAbsentList.length }} ({{ getSubmitPercentage(hw.id) }}%)
                 </span>
               </div>
 
               <!-- 迷你進度條 -->
-              <div class="w-full bg-slate-700/60 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-full rounded-full transition-all duration-300"
+              <div class="w-full bg-[#E2D5BA]/60 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#0F6E66] to-[#1E8E82] h-full rounded-full transition-all duration-300"
                      :style="{ width: getSubmitPercentage(hw.id) + '%' }"></div>
               </div>
             </div>
@@ -527,16 +546,21 @@
       <div v-if="currentView === 'board'" class="flex-1 flex flex-col gap-6">
         
         <!-- 總體橫幅 -->
-        <div class="bg-gradient-to-r from-indigo-900/70 via-purple-900/60 to-slate-900/70 border border-indigo-700/50 rounded-3xl p-6 text-center shadow-2xl relative overflow-hidden">
-          <div class="relative z-10">
+        <div class="hero-celadon border-[1.5px] border-[#D4A64A]/65 rounded-2xl p-6 shadow-[0_10px_26px_rgba(42,33,28,0.12)] relative overflow-hidden flex flex-col sm:flex-row items-center justify-center gap-5">
+          <div class="p-1 rounded-2xl border-[1.5px] border-[#D4A64A] bg-white/10 shadow-md flex-shrink-0">
+            <img src="./assets/teacher-avatar.jpg" alt="新進國小 朕 老師 Q 版肖像" width="64" height="64"
+                 onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/teacher-avatar.jpg';"
+                 class="w-16 h-16 rounded-[14px] object-cover" />
+          </div>
+          <div class="relative z-10 text-center sm:text-left">
             <h2 class="text-3xl sm:text-4xl font-black text-white tracking-wide mb-2">
               📢 607 {{ currentDayObject ? currentDayObject.name + ' (' + currentDayObject.shortDate + ')' : '' }} 作業繳交總覽
             </h2>
-            <div v-if="currentDayPadletSource" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 text-xs font-bold mb-2">
+            <div v-if="currentDayPadletSource" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[#FDE68A] border border-[#D4A64A]/45 text-xs font-bold mb-2">
               <span>📌</span>
               <span>本日收件作業源自 Padlet【{{ currentDayPadletSource }}】聯絡簿</span>
             </div>
-            <p class="text-slate-300 text-base font-medium">
+            <p class="text-white/85 text-base font-medium">
               請尚未完成作業的同學，於下課或午休前盡速補齊給各科組長！
             </p>
           </div>
@@ -545,22 +569,22 @@
         <!-- 全科目卡片並列展示 (大字體投影版) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div v-for="hw in currentHomeworkList" :key="hw.id"
-               :class="hw.isFixed ? 'border-amber-500/40 bg-slate-850' : 'border-slate-700 bg-slate-800/90'"
-               class="rounded-3xl p-6 border shadow-xl flex flex-col justify-between">
+               :class="hw.isFixed ? 'border-[#D4A64A]/75 bg-[#FFFDF9]' : 'border-[#E2D5BA] bg-[#FFFDF9]'"
+               class="rounded-2xl p-6 border shadow-[0_2px_8px_rgba(42,33,28,0.06)] flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-700/80 mb-4">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#E2D5BA] mb-4">
                 <div class="flex items-center gap-2 truncate">
-                  <span v-if="hw.isFixed" class="text-xs px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-black">第1項</span>
-                  <h3 class="text-2xl font-black text-white truncate" :title="hw.title">{{ hw.title }}</h3>
+                  <span v-if="hw.isFixed" class="text-xs px-2 py-0.5 rounded-md bg-[#FDF3DC] text-[#7D5110] border border-[#B7791F]/35 font-black">第1項</span>
+                  <h3 class="text-2xl font-black text-[#2A211C] truncate" :title="hw.title">{{ hw.title }}</h3>
                 </div>
                 <div class="flex items-center gap-1.5 flex-shrink-0">
-                  <span v-if="isHomeworkLocked(hw.id)" class="px-2.5 py-1 rounded-full bg-rose-500/25 text-rose-200 border border-rose-500/50 text-xs font-black">
+                  <span v-if="isHomeworkLocked(hw.id)" class="px-2.5 py-1 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/45 text-xs font-black">
                     🔒 已鎖定
                   </span>
-                  <span v-if="getMissingCount(hw.id) === 0" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-black">
+                  <span v-if="getMissingCount(hw.id) === 0" class="px-3 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 text-xs font-black">
                     100% 全交
                   </span>
-                  <span v-else class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-black">
+                  <span v-else class="px-3 py-1 rounded-full bg-[#B83B28] text-white text-xs font-black shadow-sm">
                     缺 {{ getMissingCount(hw.id) }} 人
                   </span>
                 </div>
@@ -570,18 +594,18 @@
               <div class="min-h-[140px] flex flex-col justify-center">
                 <div v-if="getMissingList(hw.id).length === 0" class="text-center py-6">
                   <div class="text-5xl mb-2">🎉</div>
-                  <div class="text-emerald-400 font-black text-xl">全班全數繳齊</div>
-                  <div class="text-slate-400 text-xs mt-1">讚！大家都很有責任感</div>
+                  <div class="text-[#0F6E66] font-black text-xl">全班全數繳齊</div>
+                  <div class="text-[#706055] text-xs mt-1">讚！大家都很有責任感</div>
                 </div>
 
                 <div v-else>
-                  <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                  <div class="text-xs font-bold text-[#706055] uppercase tracking-wider mb-2">
                     尚未繳交座號：
                   </div>
                   <div class="flex flex-wrap gap-2.5">
                     <span v-for="seat in getMissingList(hw.id)" :key="seat"
                           @click="toggleStudentStatus(hw.id, seat)"
-                          class="w-12 h-12 rounded-2xl bg-rose-600/30 text-rose-200 border-2 border-rose-500/60 font-black text-xl flex items-center justify-center shadow-lg hover:scale-105 transition cursor-pointer"
+                          class="w-12 h-12 rounded-2xl bg-[#B83B28] text-white border-2 border-[#8E2A1B] font-black text-xl flex items-center justify-center shadow-md hover:scale-105 transition cursor-pointer"
                           title="點擊補交">
                       {{ seat }}
                     </span>
@@ -591,13 +615,13 @@
             </div>
 
             <!-- 底部進度 -->
-            <div class="mt-6 pt-4 border-t border-slate-700/60">
-              <div class="flex justify-between text-xs text-slate-400 font-bold mb-1.5">
+            <div class="mt-6 pt-4 border-t border-[#E2D5BA]">
+              <div class="flex justify-between text-xs text-[#706055] font-bold mb-1.5 tabular-nums">
                 <span>繳交進度</span>
                 <span>{{ getSubmittedCount(hw.id) }} / 26 人 ({{ getSubmitPercentage(hw.id) }}%)</span>
               </div>
-              <div class="w-full bg-slate-700 rounded-full h-3 overflow-hidden">
-                <div class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-full rounded-full transition-all duration-300"
+              <div class="w-full bg-[#E2D5BA]/60 rounded-full h-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#0F6E66] to-[#1E8E82] h-full rounded-full transition-all duration-300"
                      :style="{ width: getSubmitPercentage(hw.id) + '%' }"></div>
               </div>
             </div>
@@ -614,60 +638,67 @@
       <div class="flex-1 flex flex-col gap-6">
 
         <!-- 頂部總覽卡片 -->
-        <div class="bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-700/50 rounded-3xl p-6 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
-              <span>📊 607 本週作業繳交總清單</span>
-              <span class="text-sm px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono">
-                {{ weekLabel }}
-              </span>
-            </h2>
-            <p class="text-slate-300 text-sm mt-1">
-              統整週一至週五全班每位同學欠繳作業狀況，協助導師在週五放學前全面清算追蹤。
-            </p>
+        <div class="hero-celadon border-[1.5px] border-[#D4A64A]/65 rounded-2xl p-6 shadow-[0_10px_26px_rgba(42,33,28,0.12)] flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="p-1 rounded-2xl border-[1.5px] border-[#D4A64A] bg-white/10 shadow-md flex-shrink-0 hidden sm:block">
+              <img src="./assets/teacher-avatar.jpg" alt="新進國小 朕 老師 Q 版肖像" width="64" height="64"
+                   onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/teacher-avatar.jpg';"
+                   class="w-16 h-16 rounded-[14px] object-cover" />
+            </div>
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center flex-wrap gap-2">
+                <span>📊 607 本週作業繳交總清單</span>
+                <span class="text-sm px-3 py-1 rounded-full bg-white/15 text-[#FDE68A] border border-[#D4A64A]/45 font-mono tabular-nums">
+                  {{ weekLabel }}
+                </span>
+              </h2>
+              <p class="text-white/85 text-sm mt-1">
+                統整週一至週五全班每位同學欠繳作業狀況，協助導師在週五放學前全面清算追蹤。
+              </p>
+            </div>
           </div>
 
           <!-- 統計徽章 -->
-          <div class="flex items-center gap-3">
-            <div class="bg-slate-800/90 px-4 py-2.5 rounded-2xl border border-slate-700 text-center">
-              <div class="text-xs text-slate-400 font-bold">本週欠繳總項次</div>
-              <div class="text-2xl font-black text-rose-400">{{ totalWeeklyMissingCount }} 次</div>
+          <div class="flex items-center gap-3 flex-shrink-0">
+            <div class="bg-[#FFFDF9] px-4 py-2.5 rounded-2xl border border-[#E2D5BA] text-center shadow-sm">
+              <div class="text-xs text-[#706055] font-bold">本週欠繳總項次</div>
+              <div class="text-2xl font-black text-[#B83B28] tabular-nums">{{ totalWeeklyMissingCount }} 次</div>
             </div>
-            <div class="bg-slate-800/90 px-4 py-2.5 rounded-2xl border border-slate-700 text-center">
-              <div class="text-xs text-slate-400 font-bold">全週無欠繳人數</div>
-              <div class="text-2xl font-black text-emerald-400">{{ cleanStudentsCount }} / 26 人</div>
+            <div class="bg-[#FFFDF9] px-4 py-2.5 rounded-2xl border border-[#E2D5BA] text-center shadow-sm">
+              <div class="text-xs text-[#706055] font-bold">全週無欠繳人數</div>
+              <div class="text-2xl font-black text-[#0F6E66] tabular-nums">{{ cleanStudentsCount }} / 26 人</div>
             </div>
           </div>
         </div>
 
         <!-- 重點提醒：尚有欠繳的學生卡片清單 -->
-        <div class="bg-slate-800/70 border border-slate-700/80 rounded-3xl p-6 shadow-xl">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-700/70">
-            <h3 class="text-lg font-black text-white flex items-center gap-2">
-              <span class="text-rose-400">⚠️</span>
+        <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-6 shadow-[0_1px_4px_rgba(42,33,28,0.06)]">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E2D5BA]">
+            <h3 class="text-lg font-black text-[#2A211C] flex items-center gap-2">
+              <span class="text-[#B83B28]">⚠️</span>
               <span>本週尚未繳清同學名單 (共 {{ studentsWithDebt.length }} 人)</span>
             </h3>
-            <span class="text-xs text-slate-400">點擊右方標籤可立即代為補交銷帳</span>
+            <span class="text-xs text-[#706055]">點擊右方標籤可立即代為補交銷帳</span>
           </div>
 
           <div v-if="studentsWithDebt.length === 0" class="text-center py-10">
             <div class="text-6xl mb-3">🎉</div>
-            <div class="text-2xl font-black text-emerald-400">太棒了！本週全班作業全數繳齊！</div>
-            <div class="text-slate-400 text-sm mt-1">每一位同學都完成了本週所有作業任務</div>
+            <div class="text-2xl font-black text-[#0F6E66]">太棒了！本週全班作業全數繳齊！</div>
+            <div class="text-[#706055] text-sm mt-1">每一位同學都完成了本週所有作業任務</div>
           </div>
 
           <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div v-for="stu in studentsWithDebt" :key="stu.seat"
-                 class="bg-slate-900/80 border border-rose-500/40 rounded-2xl p-4 flex flex-col justify-between shadow-lg hover:border-rose-400 transition">
+                 class="bg-[#FAF5E8] border border-[#B83B28]/35 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-[#B83B28] transition">
               <div>
-                <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-800">
+                <div class="flex items-center justify-between mb-2 pb-2 border-b border-[#E2D5BA]">
                   <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-black text-lg flex items-center justify-center shadow-md">
+                    <span class="w-8 h-8 rounded-xl bg-[#B83B28] text-white font-black text-lg flex items-center justify-center shadow-sm">
                       {{ stu.seat }}
                     </span>
-                    <span class="font-black text-base text-white">{{ stu.seat }} 號同學</span>
+                    <span class="font-black text-base text-[#2A211C]">{{ stu.seat }} 號同學</span>
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-black">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 text-xs font-black">
                     累計欠 {{ stu.debtList.length }} 項
                   </span>
                 </div>
@@ -675,13 +706,13 @@
                 <!-- 具體欠繳清單 (按日期列出) -->
                 <div class="flex flex-col gap-1.5 my-2">
                   <div v-for="(debt, dIdx) in stu.debtList" :key="dIdx"
-                       class="text-xs bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-800 flex items-center justify-between group">
+                       class="text-xs bg-[#FFFDF9] px-2.5 py-1.5 rounded-lg border border-[#E2D5BA] flex items-center justify-between group">
                     <div class="flex items-center gap-1.5 truncate">
-                      <span class="font-bold text-indigo-400">{{ debt.dayName }}:</span>
-                      <span class="text-slate-200 truncate">{{ debt.hwTitle }}</span>
+                      <span class="font-bold text-[#2C5E8A]">{{ debt.dayName }}:</span>
+                      <span class="text-[#2A211C] font-medium truncate">{{ debt.hwTitle }}</span>
                     </div>
                     <button @click="clearSpecificDebt(debt.dayIso, debt.hwId, stu.seat)"
-                            class="text-[10px] px-2 py-0.5 rounded bg-emerald-600/30 hover:bg-emerald-500 text-emerald-300 hover:text-white transition font-bold whitespace-nowrap ml-1"
+                            class="text-[10px] px-2 py-0.5 rounded bg-[#E5F3F0] hover:bg-[#0F6E66] text-[#0B554F] hover:text-white border border-[#0F6E66]/30 transition font-bold whitespace-nowrap ml-1"
                             title="同學補交時點此銷帳">
                       補交 ✔
                     </button>
@@ -693,30 +724,30 @@
         </div>
 
         <!-- 全班 1 ~ 26 號本週週矩陣一覽大表格 (Weekly Matrix Table) -->
-        <div class="bg-slate-800/70 border border-slate-700/80 rounded-3xl p-6 shadow-xl overflow-x-auto">
-          <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+        <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-6 shadow-[0_1px_4px_rgba(42,33,28,0.06)] overflow-x-auto">
+          <h3 class="text-lg font-black text-[#2A211C] mb-4 flex items-center gap-2">
             <span>📅 全班座號 (1 ~ 26 號) 本週交聯一覽表</span>
           </h3>
 
           <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[700px]">
             <thead>
-              <tr class="border-b border-slate-700 text-slate-400 uppercase tracking-wider">
-                <th class="py-3 px-3 font-bold w-16 text-center">座號</th>
+              <tr class="bg-[#F3EBD8] border-b border-[#E2D5BA] text-[#4D3F36] uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold w-16 text-center rounded-tl-xl">座號</th>
                 <th v-for="day in weekDays" :key="day.iso" class="py-3 px-3 font-bold text-center">
                   {{ day.name }} ({{ day.shortDate }})
                 </th>
-                <th class="py-3 px-3 font-bold text-center w-28">本週總欠繳</th>
+                <th class="py-3 px-3 font-bold text-center w-28 rounded-tr-xl">本週總欠繳</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-850">
+            <tbody class="divide-y divide-[#E2D5BA]">
               <tr v-for="seat in 26" :key="seat"
-                  :class="getStudentTotalDebt(seat).length > 0 ? 'bg-rose-950/15 hover:bg-rose-950/30' : 'hover:bg-slate-800/40'"
+                  :class="getStudentTotalDebt(seat).length > 0 ? 'bg-[#FCECE8]/45 hover:bg-[#FCECE8]/80' : 'hover:bg-[#FAF5E8]'"
                   class="transition">
                 
                 <!-- 座號 (點擊可開啟該生完整歷史履歷卡) -->
                 <td class="py-3 px-3 font-black text-center text-sm">
                   <button @click="openStudentHistoryModal(seat)"
-                          :class="getStudentTotalDebt(seat).length > 0 ? 'text-rose-400 font-black hover:underline' : 'text-slate-200 hover:text-cyan-300 hover:underline'"
+                          :class="getStudentTotalDebt(seat).length > 0 ? 'text-[#B83B28] font-black hover:underline' : 'text-[#2A211C] hover:text-[#0F6E66] hover:underline'"
                           class="cursor-pointer flex items-center justify-center gap-1 mx-auto"
                           title="點擊查看該生完整歷史紀錄與家長通知">
                     <span>{{ seat }} 號</span>
@@ -727,17 +758,17 @@
                 <!-- 週一 ~ 週五 各天狀態 -->
                 <td v-for="day in weekDays" :key="day.iso" class="py-2.5 px-3 text-center">
                   <template v-if="getDayTaskCount(day.iso) === 0">
-                    <span class="text-slate-600 font-mono">-</span>
+                    <span class="text-[#706055] font-mono">-</span>
                   </template>
                   <template v-else-if="isStudentAbsentOnDay(day.iso, seat)">
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-500/30">請假</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-[#FDF3DC] text-[#7D5110] border border-[#B7791F]/40 font-bold">請假</span>
                   </template>
                   <template v-else-if="getStudentMissingTasksOnDay(day.iso, seat).length === 0">
-                    <span class="text-emerald-400 font-black text-base" title="全交">✔</span>
+                    <span class="text-[#0F6E66] font-black text-base" title="全交">✔</span>
                   </template>
                   <template v-else>
                     <span @click="switchDay(day.iso)"
-                          class="px-2 py-0.5 rounded-md bg-rose-600/40 text-rose-300 border border-rose-500/60 font-black text-xs cursor-pointer hover:bg-rose-600/60 transition"
+                          class="px-2 py-0.5 rounded-md bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/45 font-black text-xs cursor-pointer hover:bg-[#F9D8D0] transition"
                           :title="getStudentMissingTasksOnDay(day.iso, seat).map(t => t.title).join(', ')">
                       欠 {{ getStudentMissingTasksOnDay(day.iso, seat).length }} 項
                     </span>
@@ -746,10 +777,10 @@
 
                 <!-- 本週累計缺交次數 -->
                 <td class="py-3 px-3 text-center">
-                  <span v-if="getStudentTotalDebt(seat).length === 0" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                  <span v-if="getStudentTotalDebt(seat).length === 0" class="text-xs px-2.5 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] font-bold border border-[#0F6E66]/30">
                     全齊 👍
                   </span>
-                  <span v-else class="text-xs px-2.5 py-1 rounded-full bg-rose-500 text-white font-black shadow-md">
+                  <span v-else class="text-xs px-2.5 py-1 rounded-full bg-[#B83B28] text-white font-black shadow-sm">
                     欠 {{ getStudentTotalDebt(seat).length }} 項
                   </span>
                 </td>
@@ -767,31 +798,38 @@
       <div class="flex-1 flex flex-col gap-5">
 
         <!-- 1. 頂部後臺控制中心與總覽儀表板 -->
-        <div class="bg-gradient-to-r from-amber-950/70 via-slate-900 to-indigo-950/80 border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+        <div class="hero-celadon border-[1.5px] border-[#D4A64A]/65 rounded-2xl p-5 sm:p-6 shadow-[0_10px_26px_rgba(42,33,28,0.12)] flex flex-col gap-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center flex-wrap gap-2">
-                <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
-                  <span>📈 607 教師學期作業統計後臺</span>
-                </h2>
-                <span class="text-xs px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">
-                  雲端歷史資料庫即時分析
-                </span>
+            <div class="flex items-center gap-4">
+              <div class="p-1 rounded-2xl border-[1.5px] border-[#D4A64A] bg-white/10 shadow-md flex-shrink-0 hidden sm:block">
+                <img src="./assets/teacher-avatar.jpg" alt="新進國小 朕 老師 Q 版肖像" width="64" height="64"
+                     onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/teacher-avatar.jpg';"
+                     class="w-16 h-16 rounded-[14px] object-cover" />
               </div>
-              <p class="text-slate-300 text-xs sm:text-sm mt-1">
-                自動彙整所有已登記日期的作業繳交紀錄。點擊任一座號可調出「🔍 個人歷史履歷 & 一鍵複製家長通知」，或匯出 Excel 報表供平時成績評量。
-              </p>
+              <div>
+                <div class="flex items-center flex-wrap gap-2">
+                  <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
+                    <span>📈 607 教師學期作業統計後臺</span>
+                  </h2>
+                  <span class="text-xs px-3 py-1 rounded-full bg-white/15 text-[#FDE68A] border border-[#D4A64A]/45 font-bold">
+                    雲端歷史資料庫即時分析
+                  </span>
+                </div>
+                <p class="text-white/85 text-xs sm:text-sm mt-1">
+                  自動彙整所有已登記日期的作業繳交紀錄。點擊任一座號可調出「🔍 個人歷史履歷 & 一鍵複製家長通知」，或匯出 Excel 報表供平時成績評量。
+                </p>
+              </div>
             </div>
 
             <!-- 匯出 Excel CSV 雙按鈕 -->
             <div class="flex flex-wrap items-center gap-2">
               <button @click="exportStudentSummaryCsv"
-                      class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition shadow-lg shadow-emerald-600/30 flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                      class="px-3.5 py-2 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-black text-xs transition shadow-md border border-white/20 flex items-center gap-1.5 active:scale-95 cursor-pointer">
                 <span>📥</span>
                 <span>匯出全班個人統計表 (Excel CSV)</span>
               </button>
               <button @click="exportDailyDetailCsv"
-                      class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-black text-xs transition shadow-lg shadow-cyan-600/30 flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                      class="px-3.5 py-2 rounded-xl bg-[#2C5E8A] hover:bg-[#224A6D] text-white font-black text-xs transition shadow-md border border-white/20 flex items-center gap-1.5 active:scale-95 cursor-pointer">
                 <span>📋</span>
                 <span>匯出每日各科明細表 (Excel CSV)</span>
               </button>
@@ -799,22 +837,22 @@
           </div>
 
           <!-- 篩選統計區間與排序列 -->
-          <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="pt-3 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
             <!-- 統計區間切換 -->
             <div class="flex items-center flex-wrap gap-1.5">
-              <span class="text-xs font-bold text-slate-400 mr-1">📅 統計範圍：</span>
+              <span class="text-xs font-bold text-white/80 mr-1">📅 統計範圍：</span>
               <button @click="analyticsRange = 'all'"
-                      :class="analyticsRange === 'all' ? 'bg-amber-500 text-slate-950 font-black shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'"
+                      :class="analyticsRange === 'all' ? 'bg-[#D4A64A] text-[#2A211C] font-black shadow-md' : 'bg-white/10 text-white hover:bg-white/20 border border-white/25'"
                       class="px-3 py-1 rounded-lg text-xs transition">
                 全部歷史紀錄 ({{ analyticsFilteredDays.length }} 天)
               </button>
               <button @click="analyticsRange = 'month'"
-                      :class="analyticsRange === 'month' ? 'bg-amber-500 text-slate-950 font-black shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'"
+                      :class="analyticsRange === 'month' ? 'bg-[#D4A64A] text-[#2A211C] font-black shadow-md' : 'bg-white/10 text-white hover:bg-white/20 border border-white/25'"
                       class="px-3 py-1 rounded-lg text-xs transition">
                 本月紀錄
               </button>
               <button @click="analyticsRange = 'week'"
-                      :class="analyticsRange === 'week' ? 'bg-amber-500 text-slate-950 font-black shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'"
+                      :class="analyticsRange === 'week' ? 'bg-[#D4A64A] text-[#2A211C] font-black shadow-md' : 'bg-white/10 text-white hover:bg-white/20 border border-white/25'"
                       class="px-3 py-1 rounded-lg text-xs transition">
                 當前所選週 ({{ weekLabel }})
               </button>
@@ -822,14 +860,14 @@
 
             <!-- 排序方式切換 -->
             <div class="flex items-center gap-1.5">
-              <span class="text-xs font-bold text-slate-400 mr-1">🔃 排序方式：</span>
+              <span class="text-xs font-bold text-white/80 mr-1">🔃 排序方式：</span>
               <button @click="analyticsSortBy = 'seat'"
-                      :class="analyticsSortBy === 'seat' ? 'bg-indigo-600 text-white font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'"
+                      :class="analyticsSortBy === 'seat' ? 'bg-[#0F6E66] text-white font-black border border-[#D4A64A]' : 'bg-white/10 text-white hover:bg-white/20 border border-white/25'"
                       class="px-3 py-1 rounded-lg text-xs transition">
                 依座號 (1~26號)
               </button>
               <button @click="analyticsSortBy = 'missing'"
-                      :class="analyticsSortBy === 'missing' ? 'bg-rose-600 text-white font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'"
+                      :class="analyticsSortBy === 'missing' ? 'bg-[#B83B28] text-white font-black border border-[#D4A64A]' : 'bg-white/10 text-white hover:bg-white/20 border border-white/25'"
                       class="px-3 py-1 rounded-lg text-xs transition">
                 依未交數量 (高→低)
               </button>
@@ -838,44 +876,44 @@
 
           <!-- 4 大核心統計指標卡片 -->
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-center">
-              <div class="text-xs text-slate-400 font-bold">已記錄上課天數</div>
-              <div class="text-2xl font-black text-cyan-400 mt-0.5">{{ analyticsOverview.totalDays }} 天</div>
-              <div class="text-[11px] text-slate-500">累計 {{ analyticsOverview.totalTasks }} 項作業</div>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
+              <div class="text-xs text-[#706055] font-bold">已記錄上課天數</div>
+              <div class="text-2xl font-black text-[#2C5E8A] mt-0.5 tabular-nums">{{ analyticsOverview.totalDays }} 天</div>
+              <div class="text-[11px] text-[#706055]">累計 {{ analyticsOverview.totalTasks }} 項作業</div>
             </div>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-center">
-              <div class="text-xs text-slate-400 font-bold">全班平均繳交率</div>
-              <div class="text-2xl font-black text-emerald-400 mt-0.5">{{ analyticsOverview.avgSubmitRate }}%</div>
-              <div class="text-[11px] text-slate-500">應交總計 {{ analyticsOverview.totalExpected }} 人次</div>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
+              <div class="text-xs text-[#706055] font-bold">全班平均繳交率</div>
+              <div class="text-2xl font-black text-[#0F6E66] mt-0.5 tabular-nums">{{ analyticsOverview.avgSubmitRate }}%</div>
+              <div class="text-[11px] text-[#706055]">應交總計 {{ analyticsOverview.totalExpected }} 人次</div>
             </div>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-center">
-              <div class="text-xs text-slate-400 font-bold">期間累計未交總計</div>
-              <div class="text-2xl font-black text-rose-400 mt-0.5">{{ analyticsOverview.totalMissing }} 人次</div>
-              <div class="text-[11px] text-slate-500">涉及 {{ analyticsOverview.studentsWithMissing }} 位同學</div>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
+              <div class="text-xs text-[#706055] font-bold">期間累計未交總計</div>
+              <div class="text-2xl font-black text-[#B83B28] mt-0.5 tabular-nums">{{ analyticsOverview.totalMissing }} 人次</div>
+              <div class="text-[11px] text-[#706055]">涉及 {{ analyticsOverview.studentsWithMissing }} 位同學</div>
             </div>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-center">
-              <div class="text-xs text-slate-400 font-bold">100% 零缺交模範生</div>
-              <div class="text-2xl font-black text-amber-400 mt-0.5">{{ analyticsOverview.perfectStudentsCount }} 人</div>
-              <div class="text-[11px] text-slate-500">期間內作業全數準時完成</div>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
+              <div class="text-xs text-[#706055] font-bold">100% 零缺交模範生</div>
+              <div class="text-2xl font-black text-[#B7791F] mt-0.5 tabular-nums">{{ analyticsOverview.perfectStudentsCount }} 人</div>
+              <div class="text-[11px] text-[#706055]">期間內作業全數準時完成</div>
             </div>
           </div>
         </div>
 
         <!-- 2. 全班 1 ~ 26 號個人累計統計與欠交追蹤總表 -->
-        <div class="bg-slate-800/75 border border-slate-700/80 rounded-3xl p-5 shadow-xl overflow-x-auto">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/70">
-            <h3 class="text-lg font-black text-white flex items-center gap-2">
+        <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-5 shadow-[0_1px_4px_rgba(42,33,28,0.06)] overflow-x-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E2D5BA]">
+            <h3 class="text-lg font-black text-[#2A211C] flex items-center gap-2">
               <span>📋 全班學生個人作業統計與歷史欠交追蹤表</span>
             </h3>
-            <span class="text-xs text-amber-300 font-bold">
+            <span class="text-xs text-[#7D5110] font-bold">
               💡 點擊「🔍 個人履歷 / 家長通知」可查看該生每日明細並一鍵複製家長 LINE 訊息
             </span>
           </div>
 
           <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[780px]">
             <thead>
-              <tr class="border-b border-slate-700 text-slate-400 uppercase tracking-wider">
-                <th class="py-3 px-3 font-bold w-20 text-center">座號</th>
+              <tr class="bg-[#F3EBD8] border-b border-[#E2D5BA] text-[#4D3F36] uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold w-20 text-center rounded-tl-xl">座號</th>
                 <th class="py-3 px-3 font-bold text-center w-24">應交項次</th>
                 <th class="py-3 px-3 font-bold text-center w-24">已交項次</th>
                 <th class="py-3 px-3 font-bold text-center w-24">尚欠項次</th>
@@ -883,45 +921,45 @@
                 <th class="py-3 px-3 font-bold text-center w-20">任組長</th>
                 <th class="py-3 px-3 font-bold w-40">累計繳交率</th>
                 <th class="py-3 px-3 font-bold">目前尚未補交作業明細（點擊可直接補交）</th>
-                <th class="py-3 px-3 font-bold text-center w-32">個人履歷</th>
+                <th class="py-3 px-3 font-bold text-center w-32 rounded-tr-xl">個人履歷</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800">
+            <tbody class="divide-y divide-[#E2D5BA]">
               <tr v-for="stat in sortedStudentAnalytics" :key="stat.seat"
-                  :class="stat.missingCount > 0 ? 'bg-rose-950/15 hover:bg-rose-950/30' : 'hover:bg-slate-800/50'"
+                  :class="stat.missingCount > 0 ? 'bg-[#FCECE8]/45 hover:bg-[#FCECE8]/80' : 'hover:bg-[#FAF5E8]'"
                   class="transition">
                 
                 <!-- 座號 -->
                 <td class="py-3 px-3 font-black text-center">
                   <button @click="openStudentHistoryModal(stat.seat)"
-                          :class="stat.missingCount > 0 ? 'bg-rose-600 text-white' : 'bg-slate-700 text-emerald-300'"
-                          class="w-9 h-9 rounded-xl font-black text-sm flex items-center justify-center mx-auto shadow hover:scale-105 transition cursor-pointer">
+                          :class="stat.missingCount > 0 ? 'bg-[#B83B28] text-white' : 'bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/35'"
+                          class="w-9 h-9 rounded-xl font-black text-sm flex items-center justify-center mx-auto shadow-sm hover:scale-105 transition cursor-pointer">
                     {{ stat.seat }}
                   </button>
                 </td>
 
                 <!-- 應交 -->
-                <td class="py-3 px-3 text-center font-mono text-slate-300 font-bold">
+                <td class="py-3 px-3 text-center font-mono text-[#4D3F36] font-bold tabular-nums">
                   {{ stat.expectedCount }}
                 </td>
 
                 <!-- 已交 -->
-                <td class="py-3 px-3 text-center font-mono text-emerald-400 font-black">
+                <td class="py-3 px-3 text-center font-mono text-[#0F6E66] font-black tabular-nums">
                   {{ stat.submittedCount }}
                 </td>
 
                 <!-- 尚欠 -->
                 <td class="py-3 px-3 text-center">
-                  <span v-if="stat.missingCount === 0" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
+                  <span v-if="stat.missingCount === 0" class="px-2 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 text-xs font-bold">
                     0
                   </span>
-                  <span v-else class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black shadow">
+                  <span v-else class="px-2.5 py-0.5 rounded-full bg-[#B83B28] text-white text-xs font-black shadow-sm">
                     欠 {{ stat.missingCount }}
                   </span>
                 </td>
 
                 <!-- 請假天數 -->
-                <td class="py-3 px-3 text-center font-mono text-amber-300">
+                <td class="py-3 px-3 text-center font-mono text-[#7D5110] font-bold">
                   {{ stat.absentDays > 0 ? stat.absentDays + ' 天' : '-' }}
                 </td>
 
@@ -929,22 +967,22 @@
                 <td class="py-3 px-3 text-center">
                   <span v-if="stat.leaderCount > 0"
                         :title="stat.leaderWeeksText"
-                        class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-black cursor-help">
+                        class="px-2 py-0.5 rounded-full bg-[#FDF3DC] text-[#7D5110] border border-[#B7791F]/40 text-xs font-black cursor-help">
                     👑 {{ stat.leaderCount }} 次
                   </span>
-                  <span v-else class="text-slate-600 text-xs">-</span>
+                  <span v-else class="text-[#706055] text-xs">-</span>
                 </td>
 
                 <!-- 繳交率進度條 -->
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-2">
-                    <div class="w-24 bg-slate-700 rounded-full h-2 overflow-hidden flex-shrink-0">
-                      <div :class="stat.submitRate === 100 ? 'bg-emerald-400' : (stat.submitRate >= 80 ? 'bg-cyan-400' : 'bg-rose-500')"
+                    <div class="w-24 bg-[#E2D5BA]/60 rounded-full h-2 overflow-hidden flex-shrink-0">
+                      <div :class="stat.submitRate === 100 ? 'bg-[#0F6E66]' : (stat.submitRate >= 80 ? 'bg-[#2C5E8A]' : 'bg-[#B83B28]')"
                            class="h-full rounded-full transition-all"
                            :style="{ width: stat.submitRate + '%' }"></div>
                     </div>
-                    <span :class="stat.submitRate === 100 ? 'text-emerald-400' : (stat.submitRate >= 80 ? 'text-cyan-300' : 'text-rose-400')"
-                          class="font-mono font-black text-xs">
+                    <span :class="stat.submitRate === 100 ? 'text-[#0F6E66]' : (stat.submitRate >= 80 ? 'text-[#2C5E8A]' : 'text-[#B83B28]')"
+                          class="font-mono font-black text-xs tabular-nums">
                       {{ stat.submitRate }}%
                     </span>
                   </div>
@@ -952,13 +990,13 @@
 
                 <!-- 尚未補交明細標籤 -->
                 <td class="py-2.5 px-3">
-                  <span v-if="stat.missingItems.length === 0" class="text-xs text-emerald-400/90 font-bold">
+                  <span v-if="stat.missingItems.length === 0" class="text-xs text-[#0F6E66] font-bold">
                     ✨ 全數準時繳齊
                   </span>
                   <div v-else class="flex flex-wrap gap-1.5">
                     <span v-for="(item, iIdx) in stat.missingItems" :key="iIdx"
                           @click="clearSpecificDebt(item.iso, item.hwId, stat.seat)"
-                          class="px-2 py-0.5 rounded-lg bg-rose-500/20 hover:bg-emerald-600/40 text-rose-200 hover:text-emerald-200 border border-rose-500/40 text-xs font-bold cursor-pointer transition flex items-center gap-1"
+                          class="px-2 py-0.5 rounded-lg bg-[#FCECE8] hover:bg-[#E5F3F0] text-[#B83B28] hover:text-[#0B554F] border border-[#B83B28]/35 hover:border-[#0F6E66]/40 text-xs font-bold cursor-pointer transition flex items-center gap-1"
                           title="點擊即可標記為已補交">
                       <span>{{ item.shortDate }} {{ item.hwTitle }}</span>
                       <span class="text-[10px] opacity-75">✔</span>
@@ -969,7 +1007,7 @@
                 <!-- 開啟個人履歷按鈕 -->
                 <td class="py-3 px-3 text-center">
                   <button @click="openStudentHistoryModal(stat.seat)"
-                          class="px-2.5 py-1.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-xs font-bold transition whitespace-nowrap cursor-pointer">
+                          class="px-2.5 py-1.5 rounded-xl bg-[#E9F1F8] hover:bg-[#2C5E8A] text-[#1F4568] hover:text-white border border-[#2C5E8A]/35 text-xs font-bold transition whitespace-nowrap cursor-pointer">
                     🔍 履歷 / 通知
                   </button>
                 </td>
@@ -979,22 +1017,22 @@
         </div>
 
         <!-- 3. 每日歷史紀錄快速查閱清單 -->
-        <div class="bg-slate-800/75 border border-slate-700/80 rounded-3xl p-5 shadow-xl">
-          <h3 class="text-lg font-black text-white mb-3 flex items-center gap-2">
+        <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-5 shadow-[0_1px_4px_rgba(42,33,28,0.06)]">
+          <h3 class="text-lg font-black text-[#2A211C] mb-3 flex items-center gap-2">
             <span>🗓️ 歷史每日作業登記存檔一覽（共 {{ analyticsDailyHistory.length }} 筆有效日期紀錄）</span>
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             <div v-for="dayLog in analyticsDailyHistory" :key="dayLog.iso"
-                 class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-3.5 flex flex-col justify-between gap-2 hover:border-indigo-500/50 transition">
+                 class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-2xl p-3.5 flex flex-col justify-between gap-2 hover:border-[#0F6E66]/55 transition">
               <div>
-                <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
+                <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-2 mb-2">
                   <div class="flex items-center gap-1.5">
-                    <span class="font-mono font-black text-sm text-indigo-300">{{ dayLog.iso }}</span>
-                    <span class="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">{{ dayLog.weekdayName }}</span>
+                    <span class="font-mono font-black text-sm text-[#0B554F] tabular-nums">{{ dayLog.iso }}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded bg-[#F3EBD8] text-[#4D3F36] border border-[#E2D5BA] font-bold">{{ dayLog.weekdayName }}</span>
                     <span v-if="dayLog.isLocked" class="text-xs" title="已鎖定">🔒</span>
                   </div>
                   <button @click="jumpToHistoricalDate(dayLog.iso)"
-                          class="text-xs text-cyan-400 hover:underline font-bold cursor-pointer">
+                          class="text-xs text-[#2C5E8A] hover:text-[#0F6E66] hover:underline font-bold cursor-pointer">
                     前往該日看板 →
                   </button>
                 </div>
@@ -1002,16 +1040,16 @@
                 <!-- 該日各科缺交摘要 -->
                 <div class="flex flex-col gap-1">
                   <div v-for="hw in dayLog.hwSummary" :key="hw.id" class="text-xs flex items-center justify-between gap-2">
-                    <span class="text-slate-200 font-bold truncate">• {{ hw.title }}</span>
-                    <span v-if="hw.missingSeats.length === 0" class="text-emerald-400 font-bold whitespace-nowrap text-[11px]">全齊 🎉</span>
-                    <span v-else class="text-rose-400 font-black whitespace-nowrap text-[11px]">
+                    <span class="text-[#2A211C] font-bold truncate">• {{ hw.title }}</span>
+                    <span v-if="hw.missingSeats.length === 0" class="text-[#0F6E66] font-bold whitespace-nowrap text-[11px]">全齊 🎉</span>
+                    <span v-else class="text-[#B83B28] font-black whitespace-nowrap text-[11px]">
                       缺 {{ hw.missingSeats.join(', ') }}號
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div v-if="dayLog.absentSeats.length > 0" class="text-[11px] text-amber-400 pt-1.5 border-t border-slate-800/80">
+              <div v-if="dayLog.absentSeats.length > 0" class="text-[11px] text-[#7D5110] font-bold pt-1.5 border-t border-[#E2D5BA]">
                 🩺 請假：{{ dayLog.absentSeats.join(', ') }} 號
               </div>
             </div>
@@ -1023,72 +1061,91 @@
 
   </main>
 
+  <!-- 頁面底部教師印記列（常駐顯示 Q 版教師頭像與系統識別） -->
+  <footer class="max-w-7xl w-full mx-auto px-3 sm:px-4 py-3 border-t border-[#E2D5BA] flex flex-wrap items-center justify-between gap-2 text-xs text-[#706055]">
+    <span>607 羚藝汽泡水 作業佈告欄｜講台大螢幕日常清點系統</span>
+    <span class="author-seal-badge">
+      <img src="./assets/teacher-avatar.jpg" alt="新進國小 朕 老師 Q 版人物" width="44" height="44"
+           onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/teacher-avatar.jpg';"
+           class="w-11 h-11 rounded-full object-cover border-[1.5px] border-[#B83B28] flex-shrink-0" />
+      <span class="font-bold text-[#2A211C]">新進國小・朕 老師｜班級實戰數位看板</span>
+    </span>
+  </footer>
+
 
   <!-- ================= 彈出視窗 0: 🔍 單一學生歷史作業履歷 & 家長專屬 LINE 通知卡 ================= -->
-  <div v-if="showStudentHistoryModal && selectedStudentProfile" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-slate-800 border border-indigo-500/50 rounded-3xl max-w-2xl w-full p-6 shadow-2xl flex flex-col gap-4 my-auto max-h-[90vh]">
+  <div v-if="showStudentHistoryModal && selectedStudentProfile" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-2xl w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-4 my-auto max-h-[90vh]">
       
       <!-- 標題列 -->
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
         <div class="flex items-center gap-3">
-          <div :class="selectedStudentProfile.missingCount > 0 ? 'bg-rose-600' : 'bg-emerald-600'"
-               class="w-11 h-11 rounded-2xl text-white font-black text-xl flex items-center justify-center shadow-lg">
+          <div :class="selectedStudentProfile.missingCount > 0 ? 'bg-[#B83B28]' : 'bg-[#0F6E66]'"
+               class="w-11 h-11 rounded-2xl text-white font-black text-xl flex items-center justify-center shadow-sm">
             {{ selectedStudentProfile.seat }}
           </div>
           <div>
-            <h3 class="text-xl font-black text-white flex items-center gap-2">
+            <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
               <span>607 班 【{{ selectedStudentProfile.seat }} 號同學】個人作業履歷卡</span>
             </h3>
-            <p class="text-xs text-slate-400">
+            <p class="text-xs text-[#706055]">
               統計範圍：{{ analyticsRangeLabel }}（共 {{ selectedStudentProfile.expectedCount }} 項應交作業）
             </p>
           </div>
         </div>
-        <button @click="showStudentHistoryModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FDF3DC] border border-[#B7791F]/35 text-[11px] font-bold text-[#7D5110]">
+            <img src="./assets/avatar-icon.jpg" alt="導師頭像" width="24" height="24"
+                 onerror="this.onerror=null;this.src='https://ted710317-cloud.github.io/antigravity-teacher-guide/assets/avatar-icon.jpg';"
+                 class="w-6 h-6 rounded-full object-cover border border-[#B7791F]" />
+            <span>導師貼心通知</span>
+          </span>
+          <button @click="showStudentHistoryModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
+        </div>
       </div>
 
       <!-- 個人統計數據小卡 -->
       <div class="grid grid-cols-4 gap-2.5">
-        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-slate-400 font-bold">應交總數</div>
-          <div class="text-lg font-black text-white">{{ selectedStudentProfile.expectedCount }} 項</div>
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
+          <div class="text-[11px] text-[#706055] font-bold">應交總數</div>
+          <div class="text-lg font-black text-[#2A211C] tabular-nums">{{ selectedStudentProfile.expectedCount }} 項</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-slate-400 font-bold">已交項數</div>
-          <div class="text-lg font-black text-emerald-400">{{ selectedStudentProfile.submittedCount }} 項</div>
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
+          <div class="text-[11px] text-[#706055] font-bold">已交項數</div>
+          <div class="text-lg font-black text-[#0F6E66] tabular-nums">{{ selectedStudentProfile.submittedCount }} 項</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-slate-400 font-bold">尚欠項數</div>
-          <div class="text-lg font-black text-rose-400">{{ selectedStudentProfile.missingCount }} 項</div>
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
+          <div class="text-[11px] text-[#706055] font-bold">尚欠項數</div>
+          <div class="text-lg font-black text-[#B83B28] tabular-nums">{{ selectedStudentProfile.missingCount }} 項</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-slate-400 font-bold">個人繳交率</div>
-          <div class="text-lg font-black text-cyan-400">{{ selectedStudentProfile.submitRate }}%</div>
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
+          <div class="text-[11px] text-[#706055] font-bold">個人繳交率</div>
+          <div class="text-lg font-black text-[#2C5E8A] tabular-nums">{{ selectedStudentProfile.submitRate }}%</div>
         </div>
       </div>
 
       <!-- 尚未補交項目清單 -->
-      <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 overflow-y-auto max-h-60">
-        <div class="text-xs font-black text-slate-300 mb-2.5 flex items-center justify-between">
+      <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-4 overflow-y-auto max-h-60">
+        <div class="text-xs font-black text-[#4D3F36] mb-2.5 flex items-center justify-between">
           <span>⚠️ 目前尚未補交之作業項目（共 {{ selectedStudentProfile.missingItems.length }} 項）：</span>
-          <span v-if="selectedStudentProfile.missingItems.length > 0" class="text-[11px] text-emerald-400">點擊右側按鈕可立即銷帳補交</span>
+          <span v-if="selectedStudentProfile.missingItems.length > 0" class="text-[11px] text-[#0F6E66]">點擊右側按鈕可立即銷帳補交</span>
         </div>
 
-        <div v-if="selectedStudentProfile.missingItems.length === 0" class="text-center py-6 text-emerald-400 font-black text-base">
+        <div v-if="selectedStudentProfile.missingItems.length === 0" class="text-center py-6 text-[#0F6E66] font-black text-base">
           🎉 太棒了！{{ selectedStudentProfile.seat }} 號同學在統計期間內所有作業皆已準時繳齊！
         </div>
 
         <div v-else class="flex flex-col gap-2">
           <div v-for="(item, idx) in selectedStudentProfile.missingItems" :key="idx"
-               class="bg-slate-950/80 border border-rose-500/40 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+               class="bg-[#FFFDF9] border border-[#B83B28]/35 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs sm:text-sm">
-              <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-xs">
+              <span class="px-2 py-0.5 rounded bg-[#FCECE8] text-[#B83B28] font-mono font-bold text-xs">
                 {{ item.iso }} ({{ item.weekdayName }})
               </span>
-              <span class="font-black text-white">{{ item.hwTitle }}</span>
+              <span class="font-black text-[#2A211C]">{{ item.hwTitle }}</span>
             </div>
             <button @click="clearSpecificDebt(item.iso, item.hwId, selectedStudentProfile.seat)"
-                    class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer">
+                    class="px-2.5 py-1 rounded-lg bg-[#0F6E66] hover:bg-[#0B554F] text-white text-xs font-black transition cursor-pointer">
               ✔ 標記已補交
             </button>
           </div>
@@ -1097,23 +1154,23 @@
 
       <!-- 快速切換查看其他座號 -->
       <div class="flex items-center flex-wrap gap-1 pt-1">
-        <span class="text-[11px] text-slate-400 font-bold mr-1">快速切換座號：</span>
+        <span class="text-[11px] text-[#706055] font-bold mr-1">快速切換座號：</span>
         <button v-for="s in 26" :key="s"
                 @click="selectedStudentSeat = s"
-                :class="selectedStudentSeat === s ? 'bg-indigo-600 text-white font-black ring-2 ring-cyan-400' : 'bg-slate-900 text-slate-400 hover:bg-slate-700'"
+                :class="selectedStudentSeat === s ? 'bg-[#0F6E66] text-white font-black ring-2 ring-[#B7791F]/50' : 'bg-[#F3EBD8] text-[#4D3F36] hover:bg-[#E2D5BA]'"
                 class="w-6 h-6 rounded-md text-[11px] transition flex items-center justify-center">
           {{ s }}
         </button>
       </div>
 
       <!-- 底部操作按鈕：一鍵複製家長專屬 LINE 通知 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-700">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E2D5BA]">
         <button @click="copySingleStudentParentNotice(selectedStudentProfile)"
-                class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 cursor-pointer">
+                class="flex-1 py-2.5 px-4 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-black text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
           <span>💬 一鍵複製【{{ selectedStudentProfile.seat }} 號家長專屬 LINE 通知】</span>
         </button>
         <button @click="showStudentHistoryModal = false"
-                class="py-2.5 px-5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm transition">
+                class="py-2.5 px-5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold text-xs sm:text-sm transition">
           關閉
         </button>
       </div>
@@ -1122,15 +1179,15 @@
 
 
   <!-- ================= 彈出視窗 1: 設定今日請假名單 ================= -->
-  <div v-if="showAbsentModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl flex flex-col gap-5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
+  <div v-if="showAbsentModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-lg w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
           🩺 設定請假座號（{{ currentDayObject ? currentDayObject.name + ' ' + currentDayObject.shortDate : '' }}）
         </h3>
-        <button @click="showAbsentModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showAbsentModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
-      <p class="text-xs text-slate-400">
+      <p class="text-xs text-[#4D3F36]">
         當日請假同學將在該日各作業中自動標註為「請假」，不計入缺交催繳名單中。
       </p>
 
@@ -1138,21 +1195,21 @@
       <div class="grid grid-cols-6 sm:grid-cols-7 gap-2 max-h-60 overflow-y-auto p-1">
         <button v-for="seat in 26" :key="seat"
                 @click="toggleAbsent(seat)"
-                :class="isAbsent(seat) ? 'bg-amber-500 text-slate-950 font-black shadow-lg scale-95' : 'bg-slate-750 hover:bg-slate-700 text-slate-300 font-bold'"
-                class="py-2.5 rounded-xl border border-slate-700 text-sm transition">
+                :class="isAbsent(seat) ? 'bg-[#B7791F] text-white border-[#9C6516] font-black shadow-sm scale-95' : 'bg-[#FAF5E8] hover:bg-[#F3EBD8] text-[#2A211C] border-[#E2D5BA] font-bold'"
+                class="py-2.5 rounded-xl border text-sm transition">
           {{ seat }}
         </button>
       </div>
 
-      <div class="flex items-center justify-between pt-3 border-t border-slate-700 text-xs">
-        <span class="text-slate-400">
-          已選請假：<strong class="text-amber-300">{{ currentAbsentList.length > 0 ? currentAbsentList.join(', ') + ' 號' : '無' }}</strong>
+      <div class="flex items-center justify-between pt-3 border-t border-[#E2D5BA] text-xs">
+        <span class="text-[#706055]">
+          已選請假：<strong class="text-[#7D5110]">{{ currentAbsentList.length > 0 ? currentAbsentList.join(', ') + ' 號' : '無' }}</strong>
         </span>
-        <button @click="clearCurrentAbsent" class="text-slate-400 hover:text-rose-400">全部清除</button>
+        <button @click="clearCurrentAbsent" class="text-[#706055] hover:text-[#B83B28] font-bold">全部清除</button>
       </div>
 
       <button @click="showAbsentModal = false; showToast('已儲存當日請假設定')"
-              class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-lg shadow-indigo-600/30">
+              class="w-full py-3 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-bold transition shadow-sm">
         完成儲存
       </button>
     </div>
@@ -1160,22 +1217,22 @@
 
 
   <!-- ================= 彈出視窗 2: 管理/編輯作業項目 ================= -->
-  <div v-if="showManageHomeworkModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col gap-5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
+  <div v-if="showManageHomeworkModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-xl w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
           📝 編輯作業（{{ currentDayObject ? currentDayObject.name + ' ' + currentDayObject.shortDate : '' }}）
         </h3>
-        <button @click="showManageHomeworkModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showManageHomeworkModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
       <!-- 新增自訂作業 -->
       <div class="flex gap-2">
         <input v-model="newHwTitle" @keyup.enter="addHomework"
                placeholder="輸入自訂作業名稱 (例如：數課84、85)..."
-               class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+               class="flex-1 bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-4 py-2.5 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66]" />
         <button @click="addHomework"
-                class="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-md">
+                class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#0F6E66] hover:bg-[#0B554F] text-white transition shadow-sm">
           新增
         </button>
       </div>
@@ -1183,30 +1240,30 @@
       <!-- 目前作業列表清單 -->
       <div class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
         <div v-for="(hw, idx) in currentHomeworkList" :key="hw.id"
-             :class="hw.isFixed ? 'border-amber-600/40 bg-amber-950/20' : 'border-slate-700/60 bg-slate-900/40'"
+             :class="hw.isFixed ? 'border-[#D4A64A] bg-[#FDF3DC]/60' : 'border-[#E2D5BA] bg-[#FAF5E8]'"
              class="flex items-center justify-between p-3 rounded-xl border">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 text-xs flex items-center justify-center font-bold">
+            <span class="w-6 h-6 rounded-lg bg-[#F3EBD8] text-[#4D3F36] border border-[#E2D5BA] text-xs flex items-center justify-center font-bold">
               {{ idx + 1 }}
             </span>
-            <span v-if="hw.isFixed" class="text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+            <span v-if="hw.isFixed" class="text-xs px-1.5 py-0.5 rounded bg-[#FDF3DC] text-[#7D5110] font-bold border border-[#B7791F]/35">
               固定第1項
             </span>
-            <span class="font-bold text-slate-200 text-sm">{{ hw.title }}</span>
-            <span v-if="isHomeworkLocked(hw.id)" class="text-[11px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">
+            <span class="font-bold text-[#2A211C] text-sm">{{ hw.title }}</span>
+            <span v-if="isHomeworkLocked(hw.id)" class="text-[11px] px-1.5 py-0.5 rounded bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 font-bold">
               🔒 已鎖定
             </span>
           </div>
-          <span v-if="isHomeworkLocked(hw.id)" class="text-xs text-rose-300/90 px-2 font-bold">🔒 鎖定保護中</span>
-          <button v-else-if="!hw.isFixed" @click="removeHomework(hw.id)" class="text-slate-500 hover:text-rose-400 text-xs font-bold px-2 py-1">
+          <span v-if="isHomeworkLocked(hw.id)" class="text-xs text-[#B83B28] px-2 font-bold">🔒 鎖定保護中</span>
+          <button v-else-if="!hw.isFixed" @click="removeHomework(hw.id)" class="text-[#706055] hover:text-[#B83B28] text-xs font-bold px-2 py-1">
             刪除
           </button>
-          <span v-else class="text-xs text-amber-400/80 px-2 font-medium">每日必收</span>
+          <span v-else class="text-xs text-[#7D5110] px-2 font-medium">每日必收</span>
         </div>
       </div>
 
       <button @click="showManageHomeworkModal = false"
-              class="w-full py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold transition">
+              class="w-full py-3 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold transition">
         關閉視窗
       </button>
     </div>
@@ -1214,39 +1271,39 @@
 
 
   <!-- ================= 彈出視窗 3: Padlet 同步中心 ================= -->
-  <div v-if="showSyncOptionsModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col gap-5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
+  <div v-if="showSyncOptionsModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-xl w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
           🔄 Padlet 聯絡簿同步中心
         </h3>
-        <button @click="showSyncOptionsModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showSyncOptionsModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
       <!-- 方案 A: 即時連線 Padlet 自動抓取 -->
-      <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 flex flex-col gap-3">
+      <div class="bg-[#FAF5E8] p-4 rounded-xl border border-[#E2D5BA] flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="font-bold text-sm text-slate-200 flex items-center gap-1.5">
+          <div class="font-bold text-sm text-[#2A211C] flex items-center gap-1.5">
             <span>🌐 方案一：即時同步 Padlet 聯絡簿（支援 4 碼日期如 1111）</span>
           </div>
           <button @click="fetchHomeworkJson(true)"
                   :disabled="syncStatus === 'syncing'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1 shadow-md disabled:opacity-50">
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#0F6E66] hover:bg-[#0B554F] text-white transition flex items-center gap-1 shadow-sm disabled:opacity-50">
             <span :class="{'animate-spin': syncStatus === 'syncing'}">🔄</span>
             <span>{{ syncStatus === 'syncing' ? '同步中...' : '立即從 Padlet 更新' }}</span>
           </button>
         </div>
-        <div class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>最新貼文標題：<strong class="text-indigo-300">{{ padletLatestDate }}</strong></span>
+        <div class="text-xs text-[#4D3F36] flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>最新貼文標題：<strong class="text-[#2C5E8A]">{{ padletLatestDate }}</strong></span>
           <span>•</span>
-          <span>來源：<strong class="text-emerald-300">{{ syncSourceLabel }}</strong></span>
-          <span class="text-cyan-300 font-bold">（✨ 已自動順延至下個上課日收件）</span>
+          <span>來源：<strong class="text-[#0F6E66]">{{ syncSourceLabel }}</strong></span>
+          <span class="text-[#0F6E66] font-bold">（✨ 已自動順延至下個上課日收件）</span>
         </div>
         <div v-if="detectedWeekBadges.length > 0" class="flex flex-wrap items-center gap-1.5 pt-1">
-          <span class="text-[11px] text-slate-400">本週收件對應：</span>
+          <span class="text-[11px] text-[#706055]">本週收件對應：</span>
           <button v-for="b in detectedWeekBadges" :key="b.iso"
                   @click="previewPadletPostForDate(b.iso)"
-                  class="text-[11px] px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/40 text-indigo-200 border border-indigo-500/30 font-bold transition"
+                  class="text-[11px] px-2 py-0.5 rounded-lg bg-[#E9F1F8] hover:bg-[#DAE7F4] text-[#1F4568] border border-[#2C5E8A]/30 font-bold transition"
                   title="點擊預覽、調整收件日或套用該日作業">
             📅 {{ b.label }} ➔ {{ b.targetName }}({{ b.targetShortDate }}) ({{ b.taskCount }}項)
           </button>
@@ -1254,28 +1311,28 @@
       </div>
 
       <!-- 方案 B: 快速貼上 Padlet 聯絡簿內容 -->
-      <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 flex flex-col gap-3">
-        <div class="font-bold text-sm text-slate-200 flex items-center justify-between">
+      <div class="bg-[#FAF5E8] p-4 rounded-xl border border-[#E2D5BA] flex flex-col gap-3">
+        <div class="font-bold text-sm text-[#2A211C] flex items-center justify-between">
           <span>📋 方案二：手動貼上 Padlet 聯絡簿（離線備援極速解析）</span>
-          <span class="text-[11px] text-slate-400 font-bold">離線備援</span>
+          <span class="text-[11px] text-[#706055] font-bold">離線備援</span>
         </div>
-        <p class="text-xs text-slate-400">
+        <p class="text-xs text-[#4D3F36]">
           可直接複製 Padlet 上的聯絡簿文字貼在下方，系統會自動辨識並將第一項排為「聯絡簿」：
         </p>
         <textarea v-model="pasteContent" rows="3"
                   placeholder="例如直接貼上：&#10;1. 國L7字形七字詩4、5（七字）&#10;2. 國L7成語七字詩(14字）&#10;3. 數習67、68"
-                  class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono"></textarea>
+                  class="w-full bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl p-3 text-sm text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono"></textarea>
         
         <div class="flex justify-end gap-2">
           <button @click="parsePastedText"
-                  class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-md active:scale-95">
+                  class="px-4 py-2 rounded-xl text-xs font-black bg-[#0F6E66] hover:bg-[#0B554F] text-white transition shadow-sm active:scale-95">
             ✨ 智慧解析並套用至目前分頁
           </button>
         </div>
       </div>
 
       <button @click="showSyncOptionsModal = false"
-              class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">
+              class="w-full py-2.5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold text-sm transition">
         關閉視窗
       </button>
     </div>
@@ -1283,35 +1340,35 @@
 
 
   <!-- ================= 彈出視窗 4: ☁️ 多台電腦即時同步設定 (Firebase Realtime Sync) ================= -->
-  <div v-if="showCloudSyncModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col gap-5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
+  <div v-if="showCloudSyncModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-xl w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
           <span>☁️ 多台電腦即時同步設定</span>
         </h3>
-        <button @click="showCloudSyncModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showCloudSyncModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
       <!-- 目前同步狀態卡片 -->
-      <div :class="isCloudSyncActive ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-slate-900/80 border-slate-700'"
-           class="p-4 rounded-2xl border flex items-center justify-between">
+      <div :class="isCloudSyncActive ? 'bg-[#E5F3F0] border-[#0F6E66]/40' : 'bg-[#FAF5E8] border-[#E2D5BA]'"
+           class="p-4 rounded-xl border flex items-center justify-between">
         <div>
-          <div class="font-bold text-sm text-white flex items-center gap-2">
+          <div class="font-bold text-sm text-[#2A211C] flex items-center gap-2">
             <span>連線狀態：</span>
-            <span v-if="isCloudSyncActive" class="text-emerald-400 font-black flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span v-if="isCloudSyncActive" class="text-[#0B554F] font-black flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-[#0F6E66] animate-pulse"></span>
               雲端即時連線中 (多裝置毫秒同步)
             </span>
-            <span v-else class="text-amber-400 font-black">
+            <span v-else class="text-[#7D5110] font-black">
               尚未連線 (目前為本地單機儲存)
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[#4D3F36] mt-1">
             連線後，講台電腦組長點選未交，您在個人電腦或手機上將「即時同步顯示」。
           </p>
         </div>
         <button v-if="isCloudSyncActive" @click="disconnectFirebase"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-rose-900/60 text-slate-400 hover:text-rose-300 border border-slate-700 transition">
+                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF9] hover:bg-[#FCECE8] text-[#706055] hover:text-[#B83B28] border border-[#E2D5BA] transition">
           中斷連線
         </button>
       </div>
@@ -1319,112 +1376,112 @@
       <!-- Firebase 設定貼上區 -->
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
-          <label class="text-xs font-bold text-slate-300">
+          <label class="text-xs font-bold text-[#4D3F36]">
             請貼上 Firebase 設定 JSON（或直接貼入 apiKey 等欄位）：
           </label>
-          <a href="https://console.firebase.google.com/" target="_blank" class="text-xs text-indigo-400 hover:underline">
+          <a href="https://console.firebase.google.com/" target="_blank" class="text-xs text-[#2C5E8A] hover:underline font-bold">
             前往 Firebase 主控台 ↗
           </a>
         </div>
         
         <textarea v-model="firebaseConfigInput" rows="6"
                   placeholder='{&#10;  "apiKey": "AIzaSy...",&#10;  "authDomain": "...",&#10;  "databaseURL": "https://...firebaseio.com",&#10;  "projectId": "...",&#10;  "storageBucket": "..."&#10;}'
-                  class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-emerald-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono"></textarea>
+                  class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-3 text-xs text-[#0B554F] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono"></textarea>
       </div>
 
       <!-- 操作按鈕 -->
       <div class="flex gap-2">
         <button @click="saveAndConnectFirebase"
-                class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1.5">
+                class="flex-1 py-3 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-black transition shadow-sm flex items-center justify-center gap-1.5">
           <span>⚡ 儲存並啟用雲端同步</span>
         </button>
       </div>
 
-      <div class="text-[11px] text-slate-400 bg-slate-900/50 p-3 rounded-xl border border-slate-800 space-y-1.5">
+      <div class="text-[11px] text-[#4D3F36] bg-[#FAF5E8] p-3 rounded-xl border border-[#E2D5BA] space-y-1.5">
         <div>💡 <strong>小提示：</strong>本系統已內建「羚藝汽泡水」專屬 Firebase 即時資料庫，任何電腦、筆電或手機直接開啟網頁，皆會自動連線即時同步，完全免手動設定！</div>
-        <div>🧙‍♂️ <strong>想分享給其他老師使用嗎？</strong><a href="wizard.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline font-bold">開啟「班級作業佈告欄・一鍵建立精靈」↗</a></div>
+        <div>🧙‍♂️ <strong>想分享給其他老師使用嗎？</strong><a href="wizard.html" target="_blank" rel="noopener noreferrer" class="text-[#2C5E8A] hover:underline font-bold">開啟「班級作業佈告欄・一鍵建立精靈」↗</a></div>
       </div>
 
       <button @click="showCloudSyncModal = false"
-              class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">
+              class="w-full py-2.5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold text-sm transition">
         關閉視窗
       </button>
     </div>
   </div>
 
   <!-- ================= 彈出視窗 5: 偵測到新作業確認對話框 ================= -->
-  <div v-if="showSyncConfirmModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl flex flex-col gap-5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
+  <div v-if="showSyncConfirmModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-lg w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
           ✨ 偵測到 Padlet 最新聯絡簿
         </h3>
-        <button @click="showSyncConfirmModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showSyncConfirmModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
-      <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-2xl p-4 flex flex-col gap-3">
+      <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <div class="text-xs text-indigo-300 font-bold mb-0.5">Padlet 原文貼文標題（出作業日）：</div>
-            <div class="text-lg font-black text-white flex items-center gap-2">
+            <div class="text-xs text-[#2C5E8A] font-bold mb-0.5">Padlet 原文貼文標題（出作業日）：</div>
+            <div class="text-lg font-black text-[#2A211C] flex items-center gap-2">
               <span>📅 {{ detectedPadletPost.title }}</span>
-              <span v-if="detectedPadletPost.assignedIso" class="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono">
+              <span v-if="detectedPadletPost.assignedIso" class="text-xs px-2 py-0.5 rounded-md bg-[#F3EBD8] text-[#4D3F36] border border-[#E2D5BA] font-mono">
                 {{ detectedPadletPost.assignedIso }} ({{ getWeekdayNameFromIso(detectedPadletPost.assignedIso) }})
               </span>
             </div>
           </div>
           <div class="text-right">
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold">
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#E9F1F8] text-[#1F4568] border border-[#2C5E8A]/30 font-bold">
               ✨ 已預設順延 1 個上課日
             </span>
           </div>
         </div>
 
         <!-- 方案三：連假/彈性手動調整收件日期 -->
-        <div class="pt-3 border-t border-indigo-500/20 flex flex-col gap-2">
-          <label class="text-xs font-bold text-emerald-300 flex items-center justify-between gap-2">
+        <div class="pt-3 border-t border-[#E2D5BA] flex flex-col gap-2">
+          <label class="text-xs font-bold text-[#0B554F] flex items-center justify-between gap-2">
             <span>🎯 派送至網站「收件檢查日期」（遇連假可在此改派）：</span>
-            <span v-if="detectedPadletPost.targetIso" class="font-mono text-white bg-emerald-600/30 px-2 py-0.5 rounded border border-emerald-500/40">
+            <span v-if="detectedPadletPost.targetIso" class="font-mono text-[#0B554F] bg-[#E5F3F0] px-2 py-0.5 rounded border border-[#0F6E66]/35">
               {{ detectedPadletPost.targetIso }} ({{ getWeekdayNameFromIso(detectedPadletPost.targetIso) }})
             </span>
           </label>
           <div class="flex flex-col sm:flex-row gap-2">
             <select v-model="detectedPadletPost.targetIso"
-                    class="flex-1 bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-bold focus:outline-none focus:border-cyan-400">
+                    class="flex-1 bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#2A211C] font-bold focus:outline-none focus:border-[#0F6E66]">
               <option v-for="opt in syncTargetDayOptions" :key="opt.iso" :value="opt.iso">
                 {{ opt.label }}
               </option>
             </select>
             <input type="date" v-model="detectedPadletPost.targetIso"
-                   class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-cyan-300 font-mono font-bold focus:outline-none focus:border-cyan-400"
+                   class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#0F6E66] font-mono font-bold focus:outline-none focus:border-[#0F6E66]"
                    title="自訂任意收件日期（適用長連假）" />
           </div>
-          <div v-if="isDayLocked(detectedPadletPost.targetIso)" class="text-[11px] text-rose-300 font-bold bg-rose-950/50 border border-rose-500/40 px-2.5 py-1.5 rounded-lg">
+          <div v-if="isDayLocked(detectedPadletPost.targetIso)" class="text-[11px] text-[#B83B28] font-bold bg-[#FCECE8] border border-[#B83B28]/35 px-2.5 py-1.5 rounded-lg">
             🔒 注意：目標日期目前已被導師鎖定，套用前系統會請您輸入認證碼解鎖。
           </div>
-          <div v-else-if="hasMissingRecordsOnDay(detectedPadletPost.targetIso)" class="text-[11px] text-amber-300 font-bold bg-amber-950/50 border border-amber-500/40 px-2.5 py-1.5 rounded-lg">
+          <div v-else-if="hasMissingRecordsOnDay(detectedPadletPost.targetIso)" class="text-[11px] text-[#7D5110] font-bold bg-[#FDF3DC] border border-[#B7791F]/35 px-2.5 py-1.5 rounded-lg">
             ⚠️ 提醒：該日已有同學被登記為未交，套用同名作業將會自動保留既有的未交紀錄。
           </div>
         </div>
       </div>
 
-      <p class="text-xs text-slate-300">
+      <p class="text-xs text-[#4D3F36]">
         已為您解析該日清點項目（第一項固定為「聯絡簿」，並已自動濾除非作業提醒）：
       </p>
 
       <!-- 解析出的作業清單勾選 -->
       <div class="flex flex-col gap-2 max-h-60 overflow-y-auto">
         <label v-for="(item, idx) in detectedTasks" :key="idx"
-               :class="item.isFixed ? 'border-amber-500/40 bg-amber-950/20' : 'border-slate-700/80 bg-slate-900/60'"
-               class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer hover:bg-slate-900 transition">
-          <input type="checkbox" v-model="item.selected" :disabled="item.isFixed" class="w-5 h-5 rounded accent-indigo-500 cursor-pointer" />
-          <span v-if="item.isFixed" class="text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+               :class="item.isFixed ? 'border-[#D4A64A] bg-[#FDF3DC]/60' : 'border-[#E2D5BA] bg-[#FAF5E8]'"
+               class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer hover:bg-[#F3EBD8] transition">
+          <input type="checkbox" v-model="item.selected" :disabled="item.isFixed" class="w-5 h-5 rounded accent-[#0F6E66] cursor-pointer" />
+          <span v-if="item.isFixed" class="text-xs px-1.5 py-0.5 rounded bg-[#FDF3DC] text-[#7D5110] font-bold border border-[#B7791F]/35">
             第1項固定
           </span>
-          <span class="text-sm font-bold" :class="item.selected ? 'text-white' : 'text-slate-500 line-through'">
+          <span class="text-sm font-bold" :class="item.selected ? 'text-[#2A211C]' : 'text-[#706055] line-through'">
             {{ item.title }}
           </span>
-          <span v-if="!item.isHomework && !item.isFixed" class="ml-auto text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+          <span v-if="!item.isHomework && !item.isFixed" class="ml-auto text-[10px] px-2 py-0.5 rounded bg-[#F3EBD8] text-[#706055]">
             非作業提醒
           </span>
         </label>
@@ -1432,11 +1489,11 @@
 
       <div class="flex gap-3 pt-2">
         <button @click="showSyncConfirmModal = false"
-                class="flex-1 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold transition">
+                class="flex-1 py-3 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold transition">
           略過
         </button>
         <button @click="applyDetectedHomework"
-                class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black transition shadow-lg shadow-indigo-600/30">
+                class="flex-1 py-3 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-black transition shadow-sm">
           確認套用
         </button>
       </div>
@@ -1444,25 +1501,25 @@
   </div>
 
   <!-- ================= 彈出視窗 6: 🏫 教室需要的工具箱 (Classroom Tools & Direct Links) ================= -->
-  <div v-if="showTeachingToolModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col gap-5 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
+  <div v-if="showTeachingToolModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-xl w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-xl font-black text-[#2A211C] flex items-center gap-2">
           <span>🏫 教室需要的工具箱</span>
         </h3>
-        <button @click="showTeachingToolModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showTeachingToolModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
       <!-- 當前主要工具卡片 -->
-      <div class="bg-gradient-to-r from-purple-950/70 to-indigo-950/70 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner">
+      <div class="bg-[#F3EEF8] border border-[#6B4C8C]/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="text-[11px] font-bold text-purple-300 uppercase tracking-wider mb-0.5">目前頂部按鈕直達網址</div>
-          <div class="text-base font-black text-white truncate">{{ teachingToolName || '教室工具' }}</div>
-          <div class="text-xs text-slate-400 font-mono truncate max-w-md">{{ teachingToolUrl || '尚未設定網址' }}</div>
+          <div class="text-[11px] font-bold text-[#6B4C8C] uppercase tracking-wider mb-0.5">目前頂部按鈕直達網址</div>
+          <div class="text-base font-black text-[#2A211C] truncate">{{ teachingToolName || '教室工具' }}</div>
+          <div class="text-xs text-[#706055] font-mono truncate max-w-md">{{ teachingToolUrl || '尚未設定網址' }}</div>
         </div>
         <button @click="openToolUrl(teachingToolUrl)"
                 :disabled="!teachingToolUrl"
-                class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-purple-600/30 whitespace-nowrap transition active:scale-95">
+                class="px-4 py-2 rounded-xl bg-[#6B4C8C] hover:bg-[#563B72] disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap transition active:scale-95">
           <span>🚀 立即開啟網頁</span>
           <span>↗</span>
         </button>
@@ -1470,27 +1527,27 @@
 
       <!-- 快速切換或挑選常用教學平台 -->
       <div class="flex flex-col gap-2">
-        <div class="text-xs font-bold text-slate-300 flex items-center justify-between">
+        <div class="text-xs font-bold text-[#4D3F36] flex items-center justify-between">
           <span>🌟 常用教學與教室工具推薦（點擊開啟或一鍵設為主要工具）</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div v-for="item in defaultTeachingTools" :key="item.url"
-               class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-2 hover:border-purple-500/50 transition">
+               class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-3 flex items-center justify-between gap-2 hover:border-[#6B4C8C]/50 transition">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
+              <div class="text-xs font-bold text-[#2A211C] flex items-center gap-1.5 truncate">
                 <span>{{ item.icon }}</span>
                 <span class="truncate">{{ item.name }}</span>
               </div>
-              <div class="text-[10px] text-slate-400 truncate mt-0.5">{{ item.desc }}</div>
+              <div class="text-[10px] text-[#706055] truncate mt-0.5">{{ item.desc }}</div>
             </div>
             <div class="flex items-center gap-1 flex-shrink-0">
               <button @click="openToolUrl(item.url)"
-                      class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-300 font-bold border border-slate-700 transition"
+                      class="px-2 py-1 rounded-lg bg-[#FFFDF9] hover:bg-[#E9F1F8] text-[11px] text-[#2C5E8A] font-bold border border-[#E2D5BA] transition"
                       title="在新分頁開啟">
                 開啟 ↗
               </button>
               <button @click="setAsPrimaryTool(item)"
-                      class="px-2 py-1 rounded-lg bg-purple-600/30 hover:bg-purple-600/60 text-[11px] text-purple-200 font-bold border border-purple-500/40 transition"
+                      class="px-2 py-1 rounded-lg bg-[#F3EEF8] hover:bg-[#6B4C8C] text-[11px] text-[#553875] hover:text-white font-bold border border-[#6B4C8C]/35 transition"
                       title="填入下方設為主要工具">
                 設預設
               </button>
@@ -1500,28 +1557,28 @@
       </div>
 
       <!-- 自訂主要教學工具設定 -->
-      <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 flex flex-col gap-3">
-        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+      <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-4 flex flex-col gap-3">
+        <div class="text-xs font-bold text-[#2A211C] flex items-center gap-1.5">
           <span>⚙️ 自訂頂部「教室工具」按鈕網址與行為</span>
         </div>
         
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-1">
-            <label class="text-[11px] text-slate-400 block mb-1">工具名稱</label>
+            <label class="text-[11px] text-[#706055] block mb-1">工具名稱</label>
             <input v-model="editToolName" type="text" placeholder="例如：教室需要的工具"
-                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500" />
+                   class="w-full bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl px-3 py-2 text-xs text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#6B4C8C]" />
           </div>
           <div class="sm:col-span-2">
-            <label class="text-[11px] text-slate-400 block mb-1">工具網址 (URL)</label>
+            <label class="text-[11px] text-[#706055] block mb-1">工具網址 (URL)</label>
             <input v-model="editToolUrl" type="url" placeholder="https://..."
-                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono" />
+                   class="w-full bg-[#FFFDF9] border border-[#E2D5BA] rounded-xl px-3 py-2 text-xs text-[#2A211C] placeholder-[#A69A89] focus:outline-none focus:border-[#6B4C8C] font-mono" />
           </div>
         </div>
 
         <!-- 直達選項開關 -->
         <label class="flex items-center gap-2 cursor-pointer pt-1">
-          <input type="checkbox" v-model="editToolDirect" class="w-4 h-4 rounded accent-purple-500 cursor-pointer" />
-          <span class="text-xs text-slate-300 font-medium">
+          <input type="checkbox" v-model="editToolDirect" class="w-4 h-4 rounded accent-[#6B4C8C] cursor-pointer" />
+          <span class="text-xs text-[#4D3F36] font-medium">
             點擊頂端「🏫 教室工具」按鈕時，直接在新分頁開啟此網址（直達模式，不跳此選單）
           </span>
         </label>
@@ -1529,11 +1586,11 @@
 
       <div class="flex gap-3">
         <button @click="showTeachingToolModal = false"
-                class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">
+                class="flex-1 py-2.5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold text-xs transition">
           關閉
         </button>
         <button @click="saveCustomTeachingTool"
-                class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs transition shadow-lg shadow-purple-600/30">
+                class="flex-1 py-2.5 rounded-xl bg-[#6B4C8C] hover:bg-[#563B72] text-white font-black text-xs transition shadow-sm">
           💾 儲存並同步至雲端
         </button>
       </div>
@@ -1541,43 +1598,43 @@
   </div>
 
   <!-- ================= 彈出視窗 7: 🔒 教師確認鎖定看板對話框 ================= -->
-  <div v-if="showLockConfirmModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-rose-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4 animate-scale-up">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black text-white flex items-center gap-2">
+  <div v-if="showLockConfirmModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#B83B28]/45 rounded-2xl max-w-md w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-4 animate-scale-up">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-lg font-black text-[#2A211C] flex items-center gap-2">
           <span>🔒 教師鎖定看板確認</span>
         </h3>
-        <button @click="showLockConfirmModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showLockConfirmModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
-      <div class="bg-rose-950/40 border border-rose-500/30 rounded-2xl p-4 flex items-start gap-3">
+      <div class="bg-[#FCECE8] border border-[#B83B28]/35 rounded-xl p-4 flex items-start gap-3">
         <span class="text-2xl mt-0.5">🛡️</span>
         <div>
           <template v-if="lockActionTarget.type === 'hw'">
-            <div class="text-sm font-black text-rose-200 mb-1">
+            <div class="text-sm font-black text-[#8E2A1B] mb-1">
               確定要鎖定單項作業【{{ lockActionTarget.hwTitle }}】嗎？
             </div>
-            <div class="text-xs text-slate-300 leading-relaxed">
+            <div class="text-xs text-[#4D3F36] leading-relaxed">
               鎖定後，這項作業的座號點選與作業本身將立即轉為<strong>唯讀保護模式</strong>（無法被同學誤觸修改或刪除），同日其他未鎖定的作業仍可正常點選。<br>
-              <span class="text-amber-300 font-bold mt-1 inline-block">💡 之後解鎖需由導師輸入專屬認證碼。</span>
+              <span class="text-[#7D5110] font-bold mt-1 inline-block">💡 之後解鎖需由導師輸入專屬認證碼。</span>
             </div>
           </template>
           <template v-else-if="lockActionTarget.type === 'leaders'">
-            <div class="text-sm font-black text-rose-200 mb-1">
+            <div class="text-sm font-black text-[#8E2A1B] mb-1">
               確定要鎖定本週【{{ lockActionTarget.hwTitle }}】組長簽到欄嗎？
             </div>
-            <div class="text-xs text-slate-300 leading-relaxed">
+            <div class="text-xs text-[#4D3F36] leading-relaxed">
               鎖定後，本週第 1～6 組組長座號欄位將轉為<strong>唯讀保護模式</strong>，學生無法再任意更動，方便老師後續依據紀錄加扣分。<br>
-              <span class="text-amber-300 font-bold mt-1 inline-block">💡 之後解鎖需由導師輸入專屬認證碼。</span>
+              <span class="text-[#7D5110] font-bold mt-1 inline-block">💡 之後解鎖需由導師輸入專屬認證碼。</span>
             </div>
           </template>
           <template v-else>
-            <div class="text-sm font-black text-rose-200 mb-1">
+            <div class="text-sm font-black text-[#8E2A1B] mb-1">
               確定要鎖定【{{ currentDayObject ? currentDayObject.name + ' (' + currentDayObject.shortDate + ')' : '' }}】整日作業看板嗎？
             </div>
-            <div class="text-xs text-slate-300 leading-relaxed">
+            <div class="text-xs text-[#4D3F36] leading-relaxed">
               鎖定後，全班座號點選、作業編輯與請假設定將立即轉為<strong>唯讀保護模式</strong>，防止學生或組長誤觸變更。<br>
-              <span class="text-amber-300 font-bold mt-1 inline-block">💡 之後解鎖需由導師輸入專屬認證碼。</span>
+              <span class="text-[#7D5110] font-bold mt-1 inline-block">💡 之後解鎖需由導師輸入專屬認證碼。</span>
             </div>
           </template>
         </div>
@@ -1585,11 +1642,11 @@
 
       <div class="flex gap-3 pt-1">
         <button @click="showLockConfirmModal = false"
-                class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">
+                class="flex-1 py-2.5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold text-xs transition">
           取消
         </button>
         <button @click="confirmLockBoard"
-                class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs transition shadow-lg shadow-rose-600/30 flex items-center justify-center gap-1">
+                class="flex-1 py-2.5 rounded-xl bg-[#B83B28] hover:bg-[#992D1D] text-white font-black text-xs transition shadow-sm flex items-center justify-center gap-1">
           <span>🔒 確認鎖定</span>
         </button>
       </div>
@@ -1597,22 +1654,22 @@
   </div>
 
   <!-- ================= 彈出視窗 8: 🔑 教師解鎖認證碼對話框 ================= -->
-  <div v-if="showUnlockAuthModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-indigo-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black text-white flex items-center gap-2">
+  <div v-if="showUnlockAuthModal" class="fixed inset-0 z-50 bg-[#151412]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl max-w-md w-full p-6 shadow-[0_10px_26px_rgba(42,33,28,0.18)] text-[#2A211C] flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
+        <h3 class="text-lg font-black text-[#2A211C] flex items-center gap-2">
           <span>🔑 看板安全解鎖認證</span>
         </h3>
-        <button @click="showUnlockAuthModal = false" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button @click="showUnlockAuthModal = false" class="text-[#706055] hover:text-[#B83B28] text-2xl font-bold">✕</button>
       </div>
 
-      <div class="text-xs text-slate-300 leading-relaxed">
+      <div class="text-xs text-[#4D3F36] leading-relaxed">
         <template v-if="lockActionTarget.type === 'hw'">
-          作業項目【<strong class="text-rose-300">{{ lockActionTarget.hwTitle }}</strong>】目前處於導師鎖定保護狀態。<br>
+          作業項目【<strong class="text-[#B83B28]">{{ lockActionTarget.hwTitle }}</strong>】目前處於導師鎖定保護狀態。<br>
           請輸入教師專屬認證碼以解除此作業鎖定：
         </template>
         <template v-else-if="lockActionTarget.type === 'leaders'">
-          本週【<strong class="text-rose-300">{{ lockActionTarget.hwTitle }}</strong>】組長簽到欄目前處於導師鎖定保護狀態。<br>
+          本週【<strong class="text-[#B83B28]">{{ lockActionTarget.hwTitle }}</strong>】組長簽到欄目前處於導師鎖定保護狀態。<br>
           請輸入教師專屬認證碼以解除簽到欄鎖定：
         </template>
         <template v-else>
@@ -1628,27 +1685,27 @@
                :type="authShowPassword ? 'text' : 'password'"
                maxlength="10"
                placeholder="請輸入 6 位數認證碼"
-               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg tracking-widest text-emerald-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono" />
+               class="w-full bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl px-4 py-3 text-center text-lg tracking-widest text-[#0B554F] placeholder-[#A69A89] focus:outline-none focus:border-[#0F6E66] font-mono" />
         <button @click="authShowPassword = !authShowPassword"
                 type="button"
-                class="absolute right-3 top-3 text-slate-400 hover:text-white text-sm"
+                class="absolute right-3 top-3 text-[#706055] hover:text-[#2A211C] text-sm"
                 :title="authShowPassword ? '隱藏密碼' : '顯示密碼'">
           {{ authShowPassword ? '👁️' : '👁️‍🗨️' }}
         </button>
       </div>
 
       <!-- 錯誤提示 -->
-      <div v-if="authErrorMsg" class="bg-rose-950/60 border border-rose-500/40 rounded-xl p-2.5 text-center text-rose-300 text-xs font-bold animate-pulse">
+      <div v-if="authErrorMsg" class="bg-[#FCECE8] border border-[#B83B28]/40 rounded-xl p-2.5 text-center text-[#B83B28] text-xs font-bold animate-pulse">
         {{ authErrorMsg }}
       </div>
 
       <div class="flex gap-3 pt-1">
         <button @click="showUnlockAuthModal = false"
-                class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">
+                class="flex-1 py-2.5 rounded-xl bg-[#F3EBD8] hover:bg-[#E7DBC0] text-[#2A211C] border border-[#E2D5BA] font-bold text-xs transition">
           取消
         </button>
         <button @click="submitUnlockAuth"
-                class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1">
+                class="flex-1 py-2.5 rounded-xl bg-[#0F6E66] hover:bg-[#0B554F] text-white font-black text-xs transition shadow-sm flex items-center justify-center gap-1">
           <span>🔓 驗證並解鎖</span>
         </button>
       </div>
@@ -2756,13 +2813,13 @@ createApp({
 
     const getSeatButtonClass = (hwId, seat) => {
       if (isAbsent(seat)) {
-        return 'bg-slate-850 border-slate-700/60 text-slate-500 cursor-not-allowed opacity-50';
+        return 'bg-[#F3EBD8] border-[#D4A64A]/60 text-[#7D5110] cursor-not-allowed opacity-75';
       }
       const st = getStatus(hwId, seat);
       if (st === 'missing') {
-        return 'bg-rose-600 hover:bg-rose-500 border-rose-400 text-white ring-4 ring-rose-500/30 font-black scale-[0.98] shadow-rose-900/50';
+        return 'bg-[#B83B28] hover:bg-[#992D1D] border-[#8E2A1B] text-white ring-2 ring-[#B83B28]/35 font-black scale-[0.98] shadow-md';
       }
-      return 'bg-emerald-700/80 hover:bg-emerald-600/90 border-emerald-500/60 text-white font-bold hover:shadow-lg hover:shadow-emerald-950';
+      return 'bg-[#E5F3F0] hover:bg-[#D2EBE6] border-[#8EC8BF] text-[#0B554F] font-bold hover:shadow-md';
     };
 
     const getMissingList = (hwId) => {
