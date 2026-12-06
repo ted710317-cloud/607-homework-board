@@ -449,7 +449,7 @@
             </div>
 
             <span v-if="clickMode === 'correction'" class="text-[#713F12] font-bold">
-              👉 <strong>【訂正模式中】</strong>點擊座號標記<span class="px-1 rounded bg-[#FDE047] text-[#451A03] border border-[#CA8A04]/50 font-black">🟡需訂正</span>，再點一次完成訂正恢復<span class="text-[#0F6E66] font-black">🟢已交</span>。
+              👉 <strong>【訂正模式中】</strong>點擊<span class="text-[#0F6E66] font-black">🟢已交</span>座號可標記<span class="px-1 rounded bg-[#FDE047] text-[#451A03] border border-[#CA8A04]/50 font-black">🟡需訂正</span>（再點一次恢復已交；<span class="text-[#B83B28] font-black">🔴未交</span>受保護不可誤點為黃色）。
             </span>
             <span v-else class="text-[#4D3F36]">
               👉 預設<span class="text-[#0F6E66] font-bold">🟢已交</span>，左鍵切換<span class="text-[#B83B28] font-bold">🔴未交 ❌</span>（滑鼠右鍵或切換<span class="text-[#854D0E] font-bold">「✏️訂正模式」</span>可標記<span class="text-[#854D0E] font-bold">🟡需訂正</span>）。
@@ -535,8 +535,8 @@
                         @click="toggleStudentStatus(hw.id, seat)"
                         @contextmenu.prevent="toggleCorrectionStatus(hw.id, seat)"
                         :disabled="isAbsent(seat)"
-                        :class="[getSeatButtonClass(hw.id, seat), isHomeworkLocked(hw.id) ? 'cursor-not-allowed opacity-90' : 'cursor-pointer']"
-                        :title="isAbsent(seat) ? '今日請假' : (clickMode === 'correction' ? '訂正模式：點擊標記或取消需訂正' : '左鍵切換已交/未交；右鍵快捷標記需訂正')"
+                        :class="[getSeatButtonClass(hw.id, seat), (isHomeworkLocked(hw.id) || (clickMode === 'correction' && getStatus(hw.id, seat) === 'missing')) ? 'cursor-not-allowed' : 'cursor-pointer', isHomeworkLocked(hw.id) ? 'opacity-90' : '']"
+                        :title="isAbsent(seat) ? '今日請假' : (clickMode === 'correction' ? (getStatus(hw.id, seat) === 'missing' ? '未繳交（訂正模式鎖定中，不會誤點為黃色）' : '訂正模式：點擊標記或取消需訂正') : '左鍵切換已交/未交；右鍵快捷標記需訂正')"
                         class="grid-cell h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center p-0.5 relative shadow-sm select-none border">
                   
                   <!-- 座號數字 -->
@@ -2993,21 +2993,29 @@ createApp({
       syncSingleRecordToCloud(targetIso, key, nextStatus);
     };
 
-    // 切換座號狀態（依 clickMode：收作業模式綠↔紅，訂正模式切換黃色需訂正）
+    // 切換座號狀態（依 clickMode：收作業模式綠↔紅，訂正模式僅限已交↔需訂正，未交保護防誤觸）
     const toggleStudentStatus = (hwId, seat) => {
       const current = getStatus(hwId, seat);
       if (current === 'absent') return;
       if (clickMode.value === 'correction') {
+        if (current === 'missing') {
+          showToast(`⚠️ ${seat} 號尚未繳交，訂正模式下無法標記為訂正（防誤觸）`);
+          return;
+        }
         applySeatRecordStatus(hwId, seat, current === 'correction' ? 'submitted' : 'correction');
       } else {
         applySeatRecordStatus(hwId, seat, current === 'submitted' ? 'missing' : 'submitted');
       }
     };
 
-    // 滑鼠右鍵快捷：直接切換「需訂正（黃）」與「已交（綠）」
+    // 滑鼠右鍵快捷：直接切換「需訂正（黃）」與「已交（綠）」（同樣保護未交不誤觸）
     const toggleCorrectionStatus = (hwId, seat) => {
       const current = getStatus(hwId, seat);
       if (current === 'absent') return;
+      if (current === 'missing') {
+        showToast(`⚠️ ${seat} 號尚未繳交，請先補交後再標記訂正`);
+        return;
+      }
       applySeatRecordStatus(hwId, seat, current === 'correction' ? 'submitted' : 'correction');
     };
 
@@ -3024,7 +3032,8 @@ createApp({
       }
       const st = getStatus(hwId, seat);
       if (st === 'missing') {
-        return 'bg-[#B83B28] hover:bg-[#992D1D] border-[#8E2A1B] text-white ring-2 ring-[#B83B28]/35 font-black scale-[0.98] shadow-md';
+        const extra = clickMode.value === 'correction' ? ' opacity-80' : ' hover:bg-[#992D1D]';
+        return `bg-[#B83B28]${extra} border-[#8E2A1B] text-white ring-2 ring-[#B83B28]/35 font-black scale-[0.98] shadow-md`;
       }
       if (st === 'correction') {
         return 'bg-[#FDE047] hover:bg-[#FACC15] border-[#CA8A04] text-[#451A03] ring-2 ring-[#EAB308]/45 font-black scale-[0.99] shadow-md';
