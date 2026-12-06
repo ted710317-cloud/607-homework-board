@@ -243,6 +243,22 @@
             黑板大看板
           </button>
         </div>
+
+        <!-- 點選模式切換：收作業 (綠↔紅) vs 訂正模式 (標記黃色需訂正) -->
+        <div v-if="activeTab !== 'summary' && activeTab !== 'analytics' && currentView === 'check'"
+             class="flex bg-[#F3EBD8] p-0.5 rounded-[9px] border border-[#E2D5BA] whitespace-nowrap"
+             title="切換點選座號時的狀態：預設為「收作業(綠↔紅)」，批改後可切換為「訂正模式(黃色)」">
+          <button @click="clickMode = 'normal'"
+                  :class="clickMode === 'normal' ? 'bg-[#0F6E66] text-white shadow-sm font-bold' : 'text-[#4D3F36] hover:text-[#2A211C]'"
+                  class="px-2.5 py-1 rounded-lg text-xs transition cursor-pointer">
+            ✔❌ 收作業
+          </button>
+          <button @click="clickMode = 'correction'"
+                  :class="clickMode === 'correction' ? 'bg-[#FDE047] text-[#451A03] border border-[#CA8A04]/70 shadow-sm font-black' : 'text-[#713F12] hover:text-[#451A03]'"
+                  class="px-2.5 py-1 rounded-lg text-xs transition cursor-pointer">
+            ✏️ 訂正模式
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -403,8 +419,9 @@
       <!-- ================= 視圖 A-1: 組長點選登記模式 (A2 方案：多卡片並排網格，單日所有作業同畫面展開) ================= -->
       <div v-if="currentView === 'check'" class="flex-1 flex flex-col gap-2.5">
 
-        <!-- 頂部簡潔操作說明列 -->
-        <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_4px_rgba(42,33,28,0.06)]">
+        <!-- 頂部簡潔操作說明列（含點選模式明顯提示與一鍵切換） -->
+        <div :class="clickMode === 'correction' ? 'bg-[#FEF9C3] border-[#CA8A04] ring-2 ring-[#EAB308]/35' : 'bg-[#FFFDF9] border-[#E2D5BA]'"
+             class="border rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_4px_rgba(42,33,28,0.06)] transition-colors">
           <div class="flex items-center flex-wrap gap-2 text-xs">
             <span class="px-2 py-0.5 rounded-lg bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-black flex items-center gap-1">
               <span>📋</span>
@@ -416,20 +433,48 @@
               <span>📌</span>
               <span>源自 Padlet【{{ currentDayPadletSource }}】聯絡簿</span>
             </span>
-            <span class="text-[#4D3F36]">
-              👉 <strong class="text-[#B7791F]">免切換科目！</strong>所有作業已同畫面展開：預設<span class="text-[#0F6E66] font-bold">青瓷綠已交</span>，點擊座號變<span class="text-[#B83B28] font-bold">硃砂紅未交 ❌</span>，再點一次恢復已交。
+
+            <!-- 內嵌模式切換按鈕（讓老師／組長在看板上方也能立即切換） -->
+            <div class="inline-flex items-center bg-[#F3EBD8] p-0.5 rounded-xl border border-[#E2D5BA]">
+              <button @click="clickMode = 'normal'"
+                      :class="clickMode === 'normal' ? 'bg-[#0F6E66] text-white shadow-sm font-black' : 'text-[#4D3F36] hover:text-[#2A211C] font-bold'"
+                      class="px-2.5 py-0.5 rounded-lg text-[11px] transition cursor-pointer">
+                ✔❌ 收作業模式
+              </button>
+              <button @click="clickMode = 'correction'"
+                      :class="clickMode === 'correction' ? 'bg-[#FDE047] text-[#451A03] border border-[#CA8A04] shadow-sm font-black' : 'text-[#713F12] hover:text-[#451A03] font-bold'"
+                      class="px-2.5 py-0.5 rounded-lg text-[11px] transition cursor-pointer">
+                ✏️ 訂正模式
+              </button>
+            </div>
+
+            <span v-if="clickMode === 'correction'" class="text-[#713F12] font-bold">
+              👉 <strong>【訂正模式中】</strong>點擊座號標記<span class="px-1 rounded bg-[#FDE047] text-[#451A03] border border-[#CA8A04]/50 font-black">🟡需訂正</span>，再點一次完成訂正恢復<span class="text-[#0F6E66] font-black">🟢已交</span>。
+            </span>
+            <span v-else class="text-[#4D3F36]">
+              👉 預設<span class="text-[#0F6E66] font-bold">🟢已交</span>，左鍵切換<span class="text-[#B83B28] font-bold">🔴未交 ❌</span>（滑鼠右鍵或切換<span class="text-[#854D0E] font-bold">「✏️訂正模式」</span>可標記<span class="text-[#854D0E] font-bold">🟡需訂正</span>）。
             </span>
           </div>
 
-          <div class="flex items-center gap-2 text-xs">
-            <span v-if="getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) === 0"
+          <div class="flex items-center flex-wrap gap-1.5 text-xs">
+            <span v-if="getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) === 0 && getDayCorrectionCount(currentDayObject ? currentDayObject.iso : todayIso) === 0"
                   class="px-2.5 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/35 font-black">
-              🎉 本日全班所有作業均已繳齊！
+              🎉 本日全班作業已交齊並過關！
             </span>
-            <span v-else
-                  class="px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 font-black">
-              ⚠️ 本日各科累計尚有 {{ getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) }} 人次未交
-            </span>
+            <template v-else>
+              <span v-if="getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) > 0"
+                    class="px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 font-black">
+                ⚠️ {{ getDayMissingCount(currentDayObject ? currentDayObject.iso : todayIso) }} 人尚有未交
+              </span>
+              <span v-else
+                    class="px-2.5 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-black">
+                ✔ 未交已歸零
+              </span>
+              <span v-if="getDayCorrectionCount(currentDayObject ? currentDayObject.iso : todayIso) > 0"
+                    class="px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#713F12] border border-[#CA8A04]/55 font-black">
+                ✏️ {{ getDayCorrectionCount(currentDayObject ? currentDayObject.iso : todayIso) }} 人尚待訂正
+              </span>
+            </template>
           </div>
         </div>
 
@@ -459,14 +504,20 @@
 
                 <!-- 單科狀態徽章 + 逐項鎖定按鍵 -->
                 <div class="flex items-center gap-1.5 flex-shrink-0">
-                  <span v-if="getMissingCount(hw.id) === 0"
+                  <span v-if="getMissingCount(hw.id) === 0 && getCorrectionCount(hw.id) === 0"
                         class="px-2 py-0.5 rounded-lg bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 font-black text-[11px]">
-                    全齊 🎉
+                    全過關 🎉
                   </span>
-                  <span v-else
-                        class="px-2 py-0.5 rounded-lg bg-[#B83B28] text-white font-black text-[11px] shadow-sm">
-                    缺 {{ getMissingCount(hw.id) }} 人
-                  </span>
+                  <template v-else>
+                    <span v-if="getMissingCount(hw.id) > 0"
+                          class="px-2 py-0.5 rounded-lg bg-[#B83B28] text-white font-black text-[11px] shadow-sm">
+                      缺 {{ getMissingCount(hw.id) }} 人
+                    </span>
+                    <span v-if="getCorrectionCount(hw.id) > 0"
+                          class="px-2 py-0.5 rounded-lg bg-[#FDE047] text-[#451A03] border border-[#CA8A04]/60 font-black text-[11px] shadow-sm">
+                      訂 {{ getCorrectionCount(hw.id) }} 人
+                    </span>
+                  </template>
 
                   <button @click="handleHwLockToggleClick(hw)"
                           :class="isHomeworkLocked(hw.id) ? 'bg-[#FCECE8] text-[#B83B28] border-[#B83B28]/45 hover:bg-[#F9D8D0]' : 'bg-[#F3EBD8] text-[#4D3F36] border-[#E2D5BA] hover:bg-[#0F6E66] hover:text-white hover:border-[#0F6E66]'"
@@ -482,8 +533,10 @@
               <div class="grid grid-cols-7 sm:grid-cols-9 gap-1.5">
                 <button v-for="seat in 26" :key="seat"
                         @click="toggleStudentStatus(hw.id, seat)"
+                        @contextmenu.prevent="toggleCorrectionStatus(hw.id, seat)"
                         :disabled="isAbsent(seat)"
                         :class="[getSeatButtonClass(hw.id, seat), isHomeworkLocked(hw.id) ? 'cursor-not-allowed opacity-90' : 'cursor-pointer']"
+                        :title="isAbsent(seat) ? '今日請假' : (clickMode === 'correction' ? '訂正模式：點擊標記或取消需訂正' : '左鍵切換已交/未交；右鍵快捷標記需訂正')"
                         class="grid-cell h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center p-0.5 relative shadow-sm select-none border">
                   
                   <!-- 座號數字 -->
@@ -494,10 +547,13 @@
                   <!-- 狀態迷你標籤 -->
                   <span class="text-[9px] font-bold leading-none mt-0.5">
                     <template v-if="isAbsent(seat)">
-                      <span class="text-[#925E12]">請假</span>
+                      <span class="text-[#78716C]">請假</span>
                     </template>
                     <template v-else-if="getStatus(hw.id, seat) === 'missing'">
                       <span class="text-white font-black">❌未交</span>
+                    </template>
+                    <template v-else-if="getStatus(hw.id, seat) === 'correction'">
+                      <span class="text-[#713F12] font-black">✏️訂正</span>
                     </template>
                     <template v-else>
                       <span class="text-[#0F6E66]">✔已交</span>
@@ -507,32 +563,51 @@
               </div>
             </div>
 
-            <!-- 卡片底部：該科未繳交座號快速檢視 + 繳交率進度條 -->
+            <!-- 卡片底部：該科未繳交/需訂正座號快速檢視 + 雙色進度條 -->
             <div class="mt-2.5 pt-2 border-t border-[#E2D5BA] flex flex-col gap-1.5">
-              <div class="flex items-center justify-between gap-2 min-h-[24px]">
-                <div class="flex items-center flex-wrap gap-1 flex-1">
-                  <span class="text-[11px] font-bold text-[#706055]">未交：</span>
-                  <span v-if="getMissingList(hw.id).length === 0" class="text-[#0F6E66] font-bold text-xs">
-                    🎉 全數到齊 ({{ getSubmittedCount(hw.id) }}/{{ 26 - currentAbsentList.length }}人)
-                  </span>
-                  <template v-else>
-                    <span v-for="seat in getMissingList(hw.id)" :key="seat"
-                          @click="toggleStudentStatus(hw.id, seat)"
-                          class="px-1.5 py-0.2 rounded bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 text-xs font-black cursor-pointer hover:bg-[#F9D8D0] transition"
-                          title="點擊可直接改為已交">
+              <div class="flex items-start justify-between gap-2 min-h-[24px]">
+                <div class="flex flex-col gap-1 flex-1 min-w-0">
+                  <div class="flex items-center flex-wrap gap-1">
+                    <span class="text-[11px] font-bold text-[#706055]">未交：</span>
+                    <span v-if="getMissingList(hw.id).length === 0 && getCorrectionList(hw.id).length === 0" class="text-[#0F6E66] font-bold text-xs">
+                      🎉 全數過關 ({{ getSubmittedCount(hw.id) }}/{{ 26 - currentAbsentList.length }}人)
+                    </span>
+                    <span v-else-if="getMissingList(hw.id).length === 0" class="text-[#0F6E66] font-bold text-xs">
+                      ✔ 皆已繳交（剩訂正中）
+                    </span>
+                    <template v-else>
+                      <span v-for="seat in getMissingList(hw.id)" :key="seat"
+                            @click="markSeatSubmitted(hw.id, seat)"
+                            class="px-1.5 py-0.2 rounded bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 text-xs font-black cursor-pointer hover:bg-[#F9D8D0] transition"
+                            title="點擊可直接改為已交">
+                        {{ seat }}號
+                      </span>
+                    </template>
+                  </div>
+
+                  <div v-if="getCorrectionList(hw.id).length > 0" class="flex items-center flex-wrap gap-1">
+                    <span class="text-[11px] font-bold text-[#854D0E]">訂正：</span>
+                    <span v-for="seat in getCorrectionList(hw.id)" :key="'corr_' + seat"
+                          @click="markSeatSubmitted(hw.id, seat)"
+                          class="px-1.5 py-0.2 rounded bg-[#FEF08A] text-[#713F12] border border-[#CA8A04]/55 text-xs font-black cursor-pointer hover:bg-[#FDE047] transition"
+                          title="點擊可直接標記訂正完成（轉為綠色已交）">
                       {{ seat }}號
                     </span>
-                  </template>
+                  </div>
                 </div>
+
                 <span class="text-[11px] text-[#706055] font-bold flex-shrink-0 tabular-nums">
                   {{ getSubmittedCount(hw.id) }}/{{ 26 - currentAbsentList.length }} ({{ getSubmitPercentage(hw.id) }}%)
                 </span>
               </div>
 
-              <!-- 迷你進度條 -->
-              <div class="w-full bg-[#E2D5BA]/60 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-[#0F6E66] to-[#1E8E82] h-full rounded-full transition-all duration-300"
+              <!-- 雙色進度條（青瓷綠=完成過關 / 暖黃=待訂正） -->
+              <div class="w-full bg-[#E2D5BA]/60 rounded-full h-1.5 overflow-hidden flex">
+                <div class="bg-gradient-to-r from-[#0F6E66] to-[#1E8E82] h-full transition-all duration-300"
                      :style="{ width: getSubmitPercentage(hw.id) + '%' }"></div>
+                <div v-if="getCorrectionPercentage(hw.id) > 0"
+                     class="bg-[#FACC15] h-full transition-all duration-300"
+                     :style="{ width: getCorrectionPercentage(hw.id) + '%' }"></div>
               </div>
             </div>
 
@@ -581,48 +656,72 @@
                   <span v-if="isHomeworkLocked(hw.id)" class="px-2.5 py-1 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/45 text-xs font-black">
                     🔒 已鎖定
                   </span>
-                  <span v-if="getMissingCount(hw.id) === 0" class="px-3 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 text-xs font-black">
-                    100% 全交
+                  <span v-if="getMissingCount(hw.id) === 0 && getCorrectionCount(hw.id) === 0" class="px-3 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 text-xs font-black">
+                    100% 過關
                   </span>
-                  <span v-else class="px-3 py-1 rounded-full bg-[#B83B28] text-white text-xs font-black shadow-sm">
-                    缺 {{ getMissingCount(hw.id) }} 人
-                  </span>
+                  <template v-else>
+                    <span v-if="getMissingCount(hw.id) > 0" class="px-3 py-1 rounded-full bg-[#B83B28] text-white text-xs font-black shadow-sm">
+                      缺 {{ getMissingCount(hw.id) }} 人
+                    </span>
+                    <span v-if="getCorrectionCount(hw.id) > 0" class="px-3 py-1 rounded-full bg-[#FDE047] text-[#451A03] border border-[#CA8A04]/70 text-xs font-black shadow-sm">
+                      訂 {{ getCorrectionCount(hw.id) }} 人
+                    </span>
+                  </template>
                 </div>
               </div>
 
-              <!-- 缺交名單大字顯示 -->
-              <div class="min-h-[140px] flex flex-col justify-center">
-                <div v-if="getMissingList(hw.id).length === 0" class="text-center py-6">
+              <!-- 缺交與訂正名單大字顯示 -->
+              <div class="min-h-[140px] flex flex-col justify-center gap-4">
+                <div v-if="getMissingList(hw.id).length === 0 && getCorrectionList(hw.id).length === 0" class="text-center py-6">
                   <div class="text-5xl mb-2">🎉</div>
-                  <div class="text-[#0F6E66] font-black text-xl">全班全數繳齊</div>
-                  <div class="text-[#706055] text-xs mt-1">讚！大家都很有責任感</div>
+                  <div class="text-[#0F6E66] font-black text-xl">全班全數過關完成</div>
+                  <div class="text-[#706055] text-xs mt-1">讚！大家都按時繳交且訂正完畢</div>
                 </div>
 
-                <div v-else>
-                  <div class="text-xs font-bold text-[#706055] uppercase tracking-wider mb-2">
-                    尚未繳交座號：
+                <template v-else>
+                  <div v-if="getMissingList(hw.id).length > 0">
+                    <div class="text-xs font-bold text-[#B83B28] uppercase tracking-wider mb-2">
+                      ❌ 尚未繳交座號（點擊補交）：
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                      <span v-for="seat in getMissingList(hw.id)" :key="seat"
+                            @click="markSeatSubmitted(hw.id, seat)"
+                            class="w-12 h-12 rounded-2xl bg-[#B83B28] text-white border-2 border-[#8E2A1B] font-black text-xl flex items-center justify-center shadow-md hover:scale-105 transition cursor-pointer"
+                            title="點擊改為已交">
+                        {{ seat }}
+                      </span>
+                    </div>
                   </div>
-                  <div class="flex flex-wrap gap-2.5">
-                    <span v-for="seat in getMissingList(hw.id)" :key="seat"
-                          @click="toggleStudentStatus(hw.id, seat)"
-                          class="w-12 h-12 rounded-2xl bg-[#B83B28] text-white border-2 border-[#8E2A1B] font-black text-xl flex items-center justify-center shadow-md hover:scale-105 transition cursor-pointer"
-                          title="點擊補交">
-                      {{ seat }}
-                    </span>
+
+                  <div v-if="getCorrectionList(hw.id).length > 0">
+                    <div class="text-xs font-bold text-[#854D0E] uppercase tracking-wider mb-2">
+                      ✏️ 需要訂正座號（點擊過關）：
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                      <span v-for="seat in getCorrectionList(hw.id)" :key="'b_corr_' + seat"
+                            @click="markSeatSubmitted(hw.id, seat)"
+                            class="w-12 h-12 rounded-2xl bg-[#FDE047] text-[#451A03] border-2 border-[#CA8A04] font-black text-xl flex items-center justify-center shadow-md hover:scale-105 transition cursor-pointer"
+                            title="點擊標記訂正完成">
+                        {{ seat }}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </template>
               </div>
             </div>
 
             <!-- 底部進度 -->
             <div class="mt-6 pt-4 border-t border-[#E2D5BA]">
               <div class="flex justify-between text-xs text-[#706055] font-bold mb-1.5 tabular-nums">
-                <span>繳交進度</span>
-                <span>{{ getSubmittedCount(hw.id) }} / 26 人 ({{ getSubmitPercentage(hw.id) }}%)</span>
+                <span>過關進度<span v-if="getCorrectionCount(hw.id) > 0" class="text-[#854D0E]">（待訂 {{ getCorrectionCount(hw.id) }} 人）</span></span>
+                <span>{{ getSubmittedCount(hw.id) }} / {{ 26 - currentAbsentList.length }} 人 ({{ getSubmitPercentage(hw.id) }}%)</span>
               </div>
-              <div class="w-full bg-[#E2D5BA]/60 rounded-full h-3 overflow-hidden">
-                <div class="bg-gradient-to-r from-[#0F6E66] to-[#1E8E82] h-full rounded-full transition-all duration-300"
+              <div class="w-full bg-[#E2D5BA]/60 rounded-full h-3 overflow-hidden flex">
+                <div class="bg-gradient-to-r from-[#0F6E66] to-[#1E8E82] h-full transition-all duration-300"
                      :style="{ width: getSubmitPercentage(hw.id) + '%' }"></div>
+                <div v-if="getCorrectionPercentage(hw.id) > 0"
+                     class="bg-[#FACC15] h-full transition-all duration-300"
+                     :style="{ width: getCorrectionPercentage(hw.id) + '%' }"></div>
               </div>
             </div>
           </div>
@@ -659,62 +758,88 @@
           </div>
 
           <!-- 統計徽章 -->
-          <div class="flex items-center gap-3 flex-shrink-0">
+          <div class="flex items-center flex-wrap gap-3 flex-shrink-0">
             <div class="bg-[#FFFDF9] px-4 py-2.5 rounded-2xl border border-[#E2D5BA] text-center shadow-sm">
               <div class="text-xs text-[#706055] font-bold">本週欠繳總項次</div>
               <div class="text-2xl font-black text-[#B83B28] tabular-nums">{{ totalWeeklyMissingCount }} 次</div>
             </div>
+            <div class="bg-[#FFFDF9] px-4 py-2.5 rounded-2xl border border-[#CA8A04]/45 text-center shadow-sm">
+              <div class="text-xs text-[#854D0E] font-bold">本週待訂正總項次</div>
+              <div class="text-2xl font-black text-[#B45309] tabular-nums">{{ totalWeeklyCorrectionCount }} 次</div>
+            </div>
             <div class="bg-[#FFFDF9] px-4 py-2.5 rounded-2xl border border-[#E2D5BA] text-center shadow-sm">
-              <div class="text-xs text-[#706055] font-bold">全週無欠繳人數</div>
+              <div class="text-xs text-[#706055] font-bold">全週過關人數</div>
               <div class="text-2xl font-black text-[#0F6E66] tabular-nums">{{ cleanStudentsCount }} / 26 人</div>
             </div>
           </div>
         </div>
 
-        <!-- 重點提醒：尚有欠繳的學生卡片清單 -->
+        <!-- 重點提醒：尚有欠繳或待訂正的學生卡片清單 -->
         <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-6 shadow-[0_1px_4px_rgba(42,33,28,0.06)]">
           <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E2D5BA]">
             <h3 class="text-lg font-black text-[#2A211C] flex items-center gap-2">
               <span class="text-[#B83B28]">⚠️</span>
-              <span>本週尚未繳清同學名單 (共 {{ studentsWithDebt.length }} 人)</span>
+              <span>本週未繳清 / 待訂正同學名單 (共 {{ studentsWithDebt.length }} 人)</span>
             </h3>
-            <span class="text-xs text-[#706055]">點擊右方標籤可立即代為補交銷帳</span>
+            <span class="text-xs text-[#706055]">點擊右側標籤可立即代為銷帳過關</span>
           </div>
 
           <div v-if="studentsWithDebt.length === 0" class="text-center py-10">
             <div class="text-6xl mb-3">🎉</div>
-            <div class="text-2xl font-black text-[#0F6E66]">太棒了！本週全班作業全數繳齊！</div>
-            <div class="text-[#706055] text-sm mt-1">每一位同學都完成了本週所有作業任務</div>
+            <div class="text-2xl font-black text-[#0F6E66]">太棒了！本週全班作業全數繳齊並過關！</div>
+            <div class="text-[#706055] text-sm mt-1">每一位同學都完成了本週所有作業與訂正任務</div>
           </div>
 
           <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div v-for="stu in studentsWithDebt" :key="stu.seat"
-                 class="bg-[#FAF5E8] border border-[#B83B28]/35 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-[#B83B28] transition">
+                 :class="stu.debtList.length > 0 ? 'bg-[#FAF5E8] border-[#B83B28]/35 hover:border-[#B83B28]' : 'bg-[#FEFCE8] border-[#CA8A04]/45 hover:border-[#CA8A04]'"
+                 class="border rounded-2xl p-4 flex flex-col justify-between shadow-sm transition">
               <div>
-                <div class="flex items-center justify-between mb-2 pb-2 border-b border-[#E2D5BA]">
+                <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-[#E2D5BA]">
                   <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-xl bg-[#B83B28] text-white font-black text-lg flex items-center justify-center shadow-sm">
+                    <span :class="stu.debtList.length > 0 ? 'bg-[#B83B28] text-white' : 'bg-[#FDE047] text-[#451A03] border border-[#CA8A04]'"
+                          class="w-8 h-8 rounded-xl font-black text-lg flex items-center justify-center shadow-sm">
                       {{ stu.seat }}
                     </span>
                     <span class="font-black text-base text-[#2A211C]">{{ stu.seat }} 號同學</span>
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 text-xs font-black">
-                    累計欠 {{ stu.debtList.length }} 項
-                  </span>
+                  <div class="flex items-center gap-1 flex-wrap justify-end">
+                    <span v-if="stu.debtList.length > 0" class="px-2 py-0.5 rounded-full bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/35 text-xs font-black">
+                      欠 {{ stu.debtList.length }} 項
+                    </span>
+                    <span v-if="stu.correctionList.length > 0" class="px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#713F12] border border-[#CA8A04]/55 text-xs font-black">
+                      訂 {{ stu.correctionList.length }} 項
+                    </span>
+                  </div>
                 </div>
 
-                <!-- 具體欠繳清單 (按日期列出) -->
+                <!-- 具體未交與待訂正清單 (按日期列出) -->
                 <div class="flex flex-col gap-1.5 my-2">
-                  <div v-for="(debt, dIdx) in stu.debtList" :key="dIdx"
-                       class="text-xs bg-[#FFFDF9] px-2.5 py-1.5 rounded-lg border border-[#E2D5BA] flex items-center justify-between group">
+                  <div v-for="(debt, dIdx) in stu.debtList" :key="'m_' + dIdx"
+                       class="text-xs bg-[#FFFDF9] px-2.5 py-1.5 rounded-lg border border-[#B83B28]/30 flex items-center justify-between group">
                     <div class="flex items-center gap-1.5 truncate">
+                      <span class="px-1 rounded bg-[#FCECE8] text-[#B83B28] font-black text-[10px]">未交</span>
                       <span class="font-bold text-[#2C5E8A]">{{ debt.dayName }}:</span>
                       <span class="text-[#2A211C] font-medium truncate">{{ debt.hwTitle }}</span>
                     </div>
-                    <button @click="clearSpecificDebt(debt.dayIso, debt.hwId, stu.seat)"
+                    <button @click="clearSpecificDebt(debt.dayIso, debt.hwId, stu.seat, '補交')"
                             class="text-[10px] px-2 py-0.5 rounded bg-[#E5F3F0] hover:bg-[#0F6E66] text-[#0B554F] hover:text-white border border-[#0F6E66]/30 transition font-bold whitespace-nowrap ml-1"
                             title="同學補交時點此銷帳">
                       補交 ✔
+                    </button>
+                  </div>
+
+                  <div v-for="(corr, cIdx) in stu.correctionList" :key="'c_' + cIdx"
+                       class="text-xs bg-[#FFFDF9] px-2.5 py-1.5 rounded-lg border border-[#CA8A04]/45 flex items-center justify-between group">
+                    <div class="flex items-center gap-1.5 truncate">
+                      <span class="px-1 rounded bg-[#FEF08A] text-[#713F12] font-black text-[10px]">訂正</span>
+                      <span class="font-bold text-[#2C5E8A]">{{ corr.dayName }}:</span>
+                      <span class="text-[#2A211C] font-medium truncate">{{ corr.hwTitle }}</span>
+                    </div>
+                    <button @click="clearSpecificDebt(corr.dayIso, corr.hwId, stu.seat, '訂正')"
+                            class="text-[10px] px-2 py-0.5 rounded bg-[#E5F3F0] hover:bg-[#0F6E66] text-[#0B554F] hover:text-white border border-[#0F6E66]/30 transition font-bold whitespace-nowrap ml-1"
+                            title="同學完成訂正時點此過關">
+                      訂正 ✔
                     </button>
                   </div>
                 </div>
@@ -736,18 +861,18 @@
                 <th v-for="day in weekDays" :key="day.iso" class="py-3 px-3 font-bold text-center">
                   {{ day.name }} ({{ day.shortDate }})
                 </th>
-                <th class="py-3 px-3 font-bold text-center w-28 rounded-tr-xl">本週總欠繳</th>
+                <th class="py-3 px-3 font-bold text-center w-32 rounded-tr-xl">本週狀態彙整</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E2D5BA]">
               <tr v-for="seat in 26" :key="seat"
-                  :class="getStudentTotalDebt(seat).length > 0 ? 'bg-[#FCECE8]/45 hover:bg-[#FCECE8]/80' : 'hover:bg-[#FAF5E8]'"
+                  :class="getStudentTotalDebt(seat).length > 0 ? 'bg-[#FCECE8]/45 hover:bg-[#FCECE8]/80' : (getStudentTotalCorrection(seat).length > 0 ? 'bg-[#FEF9C3]/45 hover:bg-[#FEF9C3]/80' : 'hover:bg-[#FAF5E8]')"
                   class="transition">
                 
                 <!-- 座號 (點擊可開啟該生完整歷史履歷卡) -->
                 <td class="py-3 px-3 font-black text-center text-sm">
                   <button @click="openStudentHistoryModal(seat)"
-                          :class="getStudentTotalDebt(seat).length > 0 ? 'text-[#B83B28] font-black hover:underline' : 'text-[#2A211C] hover:text-[#0F6E66] hover:underline'"
+                          :class="getStudentTotalDebt(seat).length > 0 ? 'text-[#B83B28] font-black hover:underline' : (getStudentTotalCorrection(seat).length > 0 ? 'text-[#854D0E] font-black hover:underline' : 'text-[#2A211C] hover:text-[#0F6E66] hover:underline')"
                           class="cursor-pointer flex items-center justify-center gap-1 mx-auto"
                           title="點擊查看該生完整歷史紀錄與家長通知">
                     <span>{{ seat }} 號</span>
@@ -761,28 +886,42 @@
                     <span class="text-[#706055] font-mono">-</span>
                   </template>
                   <template v-else-if="isStudentAbsentOnDay(day.iso, seat)">
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-[#FDF3DC] text-[#7D5110] border border-[#B7791F]/40 font-bold">請假</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-[#E7E5E4] text-[#57534E] border border-[#A8A29E] font-bold">請假</span>
                   </template>
-                  <template v-else-if="getStudentMissingTasksOnDay(day.iso, seat).length === 0">
-                    <span class="text-[#0F6E66] font-black text-base" title="全交">✔</span>
+                  <template v-else-if="getStudentMissingTasksOnDay(day.iso, seat).length === 0 && getStudentCorrectionTasksOnDay(day.iso, seat).length === 0">
+                    <span class="text-[#0F6E66] font-black text-base" title="全數過關">✔</span>
                   </template>
                   <template v-else>
-                    <span @click="switchDay(day.iso)"
-                          class="px-2 py-0.5 rounded-md bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/45 font-black text-xs cursor-pointer hover:bg-[#F9D8D0] transition"
-                          :title="getStudentMissingTasksOnDay(day.iso, seat).map(t => t.title).join(', ')">
-                      欠 {{ getStudentMissingTasksOnDay(day.iso, seat).length }} 項
-                    </span>
+                    <div class="inline-flex items-center justify-center flex-wrap gap-1">
+                      <span v-if="getStudentMissingTasksOnDay(day.iso, seat).length > 0"
+                            @click="switchDay(day.iso)"
+                            class="px-2 py-0.5 rounded-md bg-[#FCECE8] text-[#B83B28] border border-[#B83B28]/45 font-black text-xs cursor-pointer hover:bg-[#F9D8D0] transition"
+                            :title="'未交：' + getStudentMissingTasksOnDay(day.iso, seat).map(t => t.title).join(', ')">
+                        欠 {{ getStudentMissingTasksOnDay(day.iso, seat).length }}
+                      </span>
+                      <span v-if="getStudentCorrectionTasksOnDay(day.iso, seat).length > 0"
+                            @click="switchDay(day.iso)"
+                            class="px-2 py-0.5 rounded-md bg-[#FEF08A] text-[#713F12] border border-[#CA8A04]/60 font-black text-xs cursor-pointer hover:bg-[#FDE047] transition"
+                            :title="'需訂正：' + getStudentCorrectionTasksOnDay(day.iso, seat).map(t => t.title).join(', ')">
+                        訂 {{ getStudentCorrectionTasksOnDay(day.iso, seat).length }}
+                      </span>
+                    </div>
                   </template>
                 </td>
 
-                <!-- 本週累計缺交次數 -->
+                <!-- 本週累計缺交與待訂正次數 -->
                 <td class="py-3 px-3 text-center">
-                  <span v-if="getStudentTotalDebt(seat).length === 0" class="text-xs px-2.5 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] font-bold border border-[#0F6E66]/30">
-                    全齊 👍
+                  <span v-if="getStudentTotalDebt(seat).length === 0 && getStudentTotalCorrection(seat).length === 0" class="text-xs px-2.5 py-1 rounded-full bg-[#E5F3F0] text-[#0B554F] font-bold border border-[#0F6E66]/30">
+                    全過關 👍
                   </span>
-                  <span v-else class="text-xs px-2.5 py-1 rounded-full bg-[#B83B28] text-white font-black shadow-sm">
-                    欠 {{ getStudentTotalDebt(seat).length }} 項
-                  </span>
+                  <div v-else class="inline-flex items-center justify-center flex-wrap gap-1">
+                    <span v-if="getStudentTotalDebt(seat).length > 0" class="text-xs px-2 py-0.5 rounded-full bg-[#B83B28] text-white font-black shadow-sm">
+                      欠 {{ getStudentTotalDebt(seat).length }}
+                    </span>
+                    <span v-if="getStudentTotalCorrection(seat).length > 0" class="text-xs px-2 py-0.5 rounded-full bg-[#FDE047] text-[#451A03] border border-[#CA8A04] font-black shadow-sm">
+                      訂 {{ getStudentTotalCorrection(seat).length }}
+                    </span>
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -874,15 +1013,15 @@
             </div>
           </div>
 
-          <!-- 4 大核心統計指標卡片 -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+          <!-- 5 大核心統計指標卡片 -->
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3 pt-1">
             <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
               <div class="text-xs text-[#706055] font-bold">已記錄上課天數</div>
               <div class="text-2xl font-black text-[#2C5E8A] mt-0.5 tabular-nums">{{ analyticsOverview.totalDays }} 天</div>
               <div class="text-[11px] text-[#706055]">累計 {{ analyticsOverview.totalTasks }} 項作業</div>
             </div>
             <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
-              <div class="text-xs text-[#706055] font-bold">全班平均繳交率</div>
+              <div class="text-xs text-[#706055] font-bold">全班過關完成率</div>
               <div class="text-2xl font-black text-[#0F6E66] mt-0.5 tabular-nums">{{ analyticsOverview.avgSubmitRate }}%</div>
               <div class="text-[11px] text-[#706055]">應交總計 {{ analyticsOverview.totalExpected }} 人次</div>
             </div>
@@ -891,10 +1030,15 @@
               <div class="text-2xl font-black text-[#B83B28] mt-0.5 tabular-nums">{{ analyticsOverview.totalMissing }} 人次</div>
               <div class="text-[11px] text-[#706055]">涉及 {{ analyticsOverview.studentsWithMissing }} 位同學</div>
             </div>
-            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm">
-              <div class="text-xs text-[#706055] font-bold">100% 零缺交模範生</div>
+            <div class="bg-[#FFFDF9] border border-[#CA8A04]/45 rounded-2xl p-3.5 text-center shadow-sm">
+              <div class="text-xs text-[#854D0E] font-bold">期間累計待訂正</div>
+              <div class="text-2xl font-black text-[#B45309] mt-0.5 tabular-nums">{{ analyticsOverview.totalCorrection }} 人次</div>
+              <div class="text-[11px] text-[#706055]">涉及 {{ analyticsOverview.studentsWithCorrection }} 位同學</div>
+            </div>
+            <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-3.5 text-center shadow-sm col-span-2 md:col-span-1">
+              <div class="text-xs text-[#706055] font-bold">100% 全過關模範生</div>
               <div class="text-2xl font-black text-[#B7791F] mt-0.5 tabular-nums">{{ analyticsOverview.perfectStudentsCount }} 人</div>
-              <div class="text-[11px] text-[#706055]">期間內作業全數準時完成</div>
+              <div class="text-[11px] text-[#706055]">準時繳齊且無待訂正</div>
             </div>
           </div>
         </div>
@@ -903,36 +1047,37 @@
         <div class="bg-[#FFFDF9] border border-[#E2D5BA] rounded-2xl p-5 shadow-[0_1px_4px_rgba(42,33,28,0.06)] overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E2D5BA]">
             <h3 class="text-lg font-black text-[#2A211C] flex items-center gap-2">
-              <span>📋 全班學生個人作業統計與歷史欠交追蹤表</span>
+              <span>📋 全班學生個人作業統計與歷史追蹤表</span>
             </h3>
             <span class="text-xs text-[#7D5110] font-bold">
               💡 點擊「🔍 個人履歷 / 家長通知」可查看該生每日明細並一鍵複製家長 LINE 訊息
             </span>
           </div>
 
-          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[780px]">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[860px]">
             <thead>
               <tr class="bg-[#F3EBD8] border-b border-[#E2D5BA] text-[#4D3F36] uppercase tracking-wider">
                 <th class="py-3 px-3 font-bold w-20 text-center rounded-tl-xl">座號</th>
-                <th class="py-3 px-3 font-bold text-center w-24">應交項次</th>
-                <th class="py-3 px-3 font-bold text-center w-24">已交項次</th>
-                <th class="py-3 px-3 font-bold text-center w-24">尚欠項次</th>
+                <th class="py-3 px-3 font-bold text-center w-20">應交</th>
+                <th class="py-3 px-3 font-bold text-center w-20">過關</th>
+                <th class="py-3 px-3 font-bold text-center w-20">未交</th>
+                <th class="py-3 px-3 font-bold text-center w-20">待訂正</th>
                 <th class="py-3 px-3 font-bold text-center w-20">請假天數</th>
                 <th class="py-3 px-3 font-bold text-center w-20">任組長</th>
-                <th class="py-3 px-3 font-bold w-40">累計繳交率</th>
-                <th class="py-3 px-3 font-bold">目前尚未補交作業明細（點擊可直接補交）</th>
+                <th class="py-3 px-3 font-bold w-36">過關完成率</th>
+                <th class="py-3 px-3 font-bold">未交／待訂正明細（點擊可直接銷帳過關）</th>
                 <th class="py-3 px-3 font-bold text-center w-32 rounded-tr-xl">個人履歷</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E2D5BA]">
               <tr v-for="stat in sortedStudentAnalytics" :key="stat.seat"
-                  :class="stat.missingCount > 0 ? 'bg-[#FCECE8]/45 hover:bg-[#FCECE8]/80' : 'hover:bg-[#FAF5E8]'"
+                  :class="stat.missingCount > 0 ? 'bg-[#FCECE8]/45 hover:bg-[#FCECE8]/80' : (stat.correctionCount > 0 ? 'bg-[#FEF9C3]/45 hover:bg-[#FEF9C3]/80' : 'hover:bg-[#FAF5E8]')"
                   class="transition">
                 
                 <!-- 座號 -->
                 <td class="py-3 px-3 font-black text-center">
                   <button @click="openStudentHistoryModal(stat.seat)"
-                          :class="stat.missingCount > 0 ? 'bg-[#B83B28] text-white' : 'bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/35'"
+                          :class="stat.missingCount > 0 ? 'bg-[#B83B28] text-white' : (stat.correctionCount > 0 ? 'bg-[#FDE047] text-[#451A03] border border-[#CA8A04]' : 'bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/35')"
                           class="w-9 h-9 rounded-xl font-black text-sm flex items-center justify-center mx-auto shadow-sm hover:scale-105 transition cursor-pointer">
                     {{ stat.seat }}
                   </button>
@@ -943,18 +1088,28 @@
                   {{ stat.expectedCount }}
                 </td>
 
-                <!-- 已交 -->
+                <!-- 過關已交 -->
                 <td class="py-3 px-3 text-center font-mono text-[#0F6E66] font-black tabular-nums">
                   {{ stat.submittedCount }}
                 </td>
 
-                <!-- 尚欠 -->
+                <!-- 未交 -->
                 <td class="py-3 px-3 text-center">
                   <span v-if="stat.missingCount === 0" class="px-2 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 text-xs font-bold">
                     0
                   </span>
                   <span v-else class="px-2.5 py-0.5 rounded-full bg-[#B83B28] text-white text-xs font-black shadow-sm">
                     欠 {{ stat.missingCount }}
+                  </span>
+                </td>
+
+                <!-- 待訂正 -->
+                <td class="py-3 px-3 text-center">
+                  <span v-if="stat.correctionCount === 0" class="px-2 py-0.5 rounded-full bg-[#E5F3F0] text-[#0B554F] border border-[#0F6E66]/30 text-xs font-bold">
+                    0
+                  </span>
+                  <span v-else class="px-2.5 py-0.5 rounded-full bg-[#FDE047] text-[#451A03] border border-[#CA8A04] text-xs font-black shadow-sm">
+                    訂 {{ stat.correctionCount }}
                   </span>
                 </td>
 
@@ -988,17 +1143,24 @@
                   </div>
                 </td>
 
-                <!-- 尚未補交明細標籤 -->
+                <!-- 未交／待訂正明細標籤 -->
                 <td class="py-2.5 px-3">
-                  <span v-if="stat.missingItems.length === 0" class="text-xs text-[#0F6E66] font-bold">
-                    ✨ 全數準時繳齊
+                  <span v-if="stat.missingItems.length === 0 && stat.correctionItems.length === 0" class="text-xs text-[#0F6E66] font-bold">
+                    ✨ 全數過關
                   </span>
                   <div v-else class="flex flex-wrap gap-1.5">
-                    <span v-for="(item, iIdx) in stat.missingItems" :key="iIdx"
-                          @click="clearSpecificDebt(item.iso, item.hwId, stat.seat)"
+                    <span v-for="(item, iIdx) in stat.missingItems" :key="'am_' + iIdx"
+                          @click="clearSpecificDebt(item.iso, item.hwId, stat.seat, '補交')"
                           class="px-2 py-0.5 rounded-lg bg-[#FCECE8] hover:bg-[#E5F3F0] text-[#B83B28] hover:text-[#0B554F] border border-[#B83B28]/35 hover:border-[#0F6E66]/40 text-xs font-bold cursor-pointer transition flex items-center gap-1"
                           title="點擊即可標記為已補交">
-                      <span>{{ item.shortDate }} {{ item.hwTitle }}</span>
+                      <span>❌ {{ item.shortDate }} {{ item.hwTitle }}</span>
+                      <span class="text-[10px] opacity-75">✔</span>
+                    </span>
+                    <span v-for="(item, cIdx) in stat.correctionItems" :key="'ac_' + cIdx"
+                          @click="clearSpecificDebt(item.iso, item.hwId, stat.seat, '訂正')"
+                          class="px-2 py-0.5 rounded-lg bg-[#FEF08A] hover:bg-[#E5F3F0] text-[#713F12] hover:text-[#0B554F] border border-[#CA8A04]/55 hover:border-[#0F6E66]/40 text-xs font-bold cursor-pointer transition flex items-center gap-1"
+                          title="點擊即可標記為訂正完成">
+                      <span>✏️ {{ item.shortDate }} {{ item.hwTitle }}</span>
                       <span class="text-[10px] opacity-75">✔</span>
                     </span>
                   </div>
@@ -1037,13 +1199,14 @@
                   </button>
                 </div>
 
-                <!-- 該日各科缺交摘要 -->
+                <!-- 該日各科缺交與訂正摘要 -->
                 <div class="flex flex-col gap-1">
                   <div v-for="hw in dayLog.hwSummary" :key="hw.id" class="text-xs flex items-center justify-between gap-2">
                     <span class="text-[#2A211C] font-bold truncate">• {{ hw.title }}</span>
-                    <span v-if="hw.missingSeats.length === 0" class="text-[#0F6E66] font-bold whitespace-nowrap text-[11px]">全齊 🎉</span>
-                    <span v-else class="text-[#B83B28] font-black whitespace-nowrap text-[11px]">
-                      缺 {{ hw.missingSeats.join(', ') }}號
+                    <span v-if="hw.missingSeats.length === 0 && hw.correctionSeats.length === 0" class="text-[#0F6E66] font-bold whitespace-nowrap text-[11px]">全過關 🎉</span>
+                    <span v-else class="whitespace-nowrap text-[11px] flex items-center gap-1.5">
+                      <span v-if="hw.missingSeats.length > 0" class="text-[#B83B28] font-black">缺 {{ hw.missingSeats.join(', ') }}號</span>
+                      <span v-if="hw.correctionSeats.length > 0" class="text-[#B45309] font-black">訂 {{ hw.correctionSeats.join(', ') }}號</span>
                     </span>
                   </div>
                 </div>
@@ -1080,8 +1243,8 @@
       <!-- 標題列 -->
       <div class="flex items-center justify-between border-b border-[#E2D5BA] pb-3">
         <div class="flex items-center gap-3">
-          <div :class="selectedStudentProfile.missingCount > 0 ? 'bg-[#B83B28]' : 'bg-[#0F6E66]'"
-               class="w-11 h-11 rounded-2xl text-white font-black text-xl flex items-center justify-center shadow-sm">
+          <div :class="selectedStudentProfile.missingCount > 0 ? 'bg-[#B83B28] text-white' : (selectedStudentProfile.correctionCount > 0 ? 'bg-[#FDE047] text-[#451A03] border border-[#CA8A04]' : 'bg-[#0F6E66] text-white')"
+               class="w-11 h-11 rounded-2xl font-black text-xl flex items-center justify-center shadow-sm">
             {{ selectedStudentProfile.seat }}
           </div>
           <div>
@@ -1105,48 +1268,68 @@
       </div>
 
       <!-- 個人統計數據小卡 -->
-      <div class="grid grid-cols-4 gap-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
         <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
           <div class="text-[11px] text-[#706055] font-bold">應交總數</div>
           <div class="text-lg font-black text-[#2A211C] tabular-nums">{{ selectedStudentProfile.expectedCount }} 項</div>
         </div>
         <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-[#706055] font-bold">已交項數</div>
+          <div class="text-[11px] text-[#706055] font-bold">已過關項數</div>
           <div class="text-lg font-black text-[#0F6E66] tabular-nums">{{ selectedStudentProfile.submittedCount }} 項</div>
         </div>
         <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-[#706055] font-bold">尚欠項數</div>
+          <div class="text-[11px] text-[#706055] font-bold">未交項數</div>
           <div class="text-lg font-black text-[#B83B28] tabular-nums">{{ selectedStudentProfile.missingCount }} 項</div>
         </div>
-        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center">
-          <div class="text-[11px] text-[#706055] font-bold">個人繳交率</div>
+        <div class="bg-[#FEFCE8] border border-[#CA8A04]/45 rounded-xl p-2.5 text-center">
+          <div class="text-[11px] text-[#854D0E] font-bold">待訂正項數</div>
+          <div class="text-lg font-black text-[#B45309] tabular-nums">{{ selectedStudentProfile.correctionCount }} 項</div>
+        </div>
+        <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-2.5 text-center col-span-2 sm:col-span-1">
+          <div class="text-[11px] text-[#706055] font-bold">個人過關率</div>
           <div class="text-lg font-black text-[#2C5E8A] tabular-nums">{{ selectedStudentProfile.submitRate }}%</div>
         </div>
       </div>
 
-      <!-- 尚未補交項目清單 -->
+      <!-- 尚未補交與待訂正項目清單 -->
       <div class="bg-[#FAF5E8] border border-[#E2D5BA] rounded-xl p-4 overflow-y-auto max-h-60">
         <div class="text-xs font-black text-[#4D3F36] mb-2.5 flex items-center justify-between">
-          <span>⚠️ 目前尚未補交之作業項目（共 {{ selectedStudentProfile.missingItems.length }} 項）：</span>
-          <span v-if="selectedStudentProfile.missingItems.length > 0" class="text-[11px] text-[#0F6E66]">點擊右側按鈕可立即銷帳補交</span>
+          <span>⚠️ 待處理作業（未交 {{ selectedStudentProfile.missingItems.length }} 項 / 訂正 {{ selectedStudentProfile.correctionItems.length }} 項）：</span>
+          <span v-if="selectedStudentProfile.missingItems.length > 0 || selectedStudentProfile.correctionItems.length > 0" class="text-[11px] text-[#0F6E66]">點擊右側按鈕可立即銷帳過關</span>
         </div>
 
-        <div v-if="selectedStudentProfile.missingItems.length === 0" class="text-center py-6 text-[#0F6E66] font-black text-base">
-          🎉 太棒了！{{ selectedStudentProfile.seat }} 號同學在統計期間內所有作業皆已準時繳齊！
+        <div v-if="selectedStudentProfile.missingItems.length === 0 && selectedStudentProfile.correctionItems.length === 0" class="text-center py-6 text-[#0F6E66] font-black text-base">
+          🎉 太棒了！{{ selectedStudentProfile.seat }} 號同學在統計期間內所有作業皆已繳齊並完成訂正！
         </div>
 
         <div v-else class="flex flex-col gap-2">
-          <div v-for="(item, idx) in selectedStudentProfile.missingItems" :key="idx"
+          <div v-for="(item, idx) in selectedStudentProfile.missingItems" :key="'hm_' + idx"
                class="bg-[#FFFDF9] border border-[#B83B28]/35 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="px-1.5 py-0.5 rounded bg-[#B83B28] text-white font-black text-[10px]">未交</span>
               <span class="px-2 py-0.5 rounded bg-[#FCECE8] text-[#B83B28] font-mono font-bold text-xs">
                 {{ item.iso }} ({{ item.weekdayName }})
               </span>
               <span class="font-black text-[#2A211C]">{{ item.hwTitle }}</span>
             </div>
-            <button @click="clearSpecificDebt(item.iso, item.hwId, selectedStudentProfile.seat)"
-                    class="px-2.5 py-1 rounded-lg bg-[#0F6E66] hover:bg-[#0B554F] text-white text-xs font-black transition cursor-pointer">
+            <button @click="clearSpecificDebt(item.iso, item.hwId, selectedStudentProfile.seat, '補交')"
+                    class="px-2.5 py-1 rounded-lg bg-[#0F6E66] hover:bg-[#0B554F] text-white text-xs font-black transition cursor-pointer whitespace-nowrap">
               ✔ 標記已補交
+            </button>
+          </div>
+
+          <div v-for="(item, idx) in selectedStudentProfile.correctionItems" :key="'hc_' + idx"
+               class="bg-[#FEFCE8] border border-[#CA8A04]/55 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="px-1.5 py-0.5 rounded bg-[#FDE047] text-[#451A03] border border-[#CA8A04] font-black text-[10px]">訂正</span>
+              <span class="px-2 py-0.5 rounded bg-[#FEF08A] text-[#713F12] font-mono font-bold text-xs">
+                {{ item.iso }} ({{ item.weekdayName }})
+              </span>
+              <span class="font-black text-[#2A211C]">{{ item.hwTitle }}</span>
+            </div>
+            <button @click="clearSpecificDebt(item.iso, item.hwId, selectedStudentProfile.seat, '訂正')"
+                    class="px-2.5 py-1 rounded-lg bg-[#0F6E66] hover:bg-[#0B554F] text-white text-xs font-black transition cursor-pointer whitespace-nowrap">
+              ✔ 標記訂正完成
             </button>
           </div>
         </div>
@@ -1919,8 +2102,9 @@ createApp({
       }
     };
 
-    // 視圖狀態
+    // 視圖與點選模式狀態
     const currentView = ref('check');
+    const clickMode = ref('normal'); // 'normal': 已交↔未交(綠↔紅) | 'correction': 訂正模式(黃色)
     const toastMsg = ref('');
     const soundEnabled = ref(true);
 
@@ -2402,7 +2586,7 @@ createApp({
     const hasMissingRecordsOnDay = (iso) => {
       if (!iso || !allDaysData.value || !allDaysData.value[iso]) return false;
       const rec = allDaysData.value[iso].records;
-      return !!(rec && Object.values(rec).some(v => v === 'missing'));
+      return !!(rec && Object.values(rec).some(v => v === 'missing' || v === 'correction'));
     };
 
     // 🌟 全系統每日數據存儲中心 (Key: isoDate)
@@ -2767,11 +2951,14 @@ createApp({
       if (isAbsent(seat)) return 'absent';
       if (!currentActiveDayData.value) return 'submitted';
       const key = `${hwId}_${seat}`;
-      return currentActiveDayData.value.records[key] === 'missing' ? 'missing' : 'submitted';
+      const val = currentActiveDayData.value.records[key];
+      if (val === 'missing') return 'missing';
+      if (val === 'correction') return 'correction';
+      return 'submitted';
     };
 
-    // 切換座號已交 / 缺交 (細粒度即時同步雲端，絕不全包覆蓋)
-    const toggleStudentStatus = (hwId, seat) => {
+    // 共用單筆座號狀態更新（含鎖定防護、音效、撒花、雲端細粒度同步）
+    const applySeatRecordStatus = (hwId, seat, nextStatus) => {
       const targetIso = currentDayObject.value ? currentDayObject.value.iso : todayIso;
       if (isCurrentDayLocked.value) {
         showToast('🔒 本日看板已由導師鎖定，點選座號請先解鎖！');
@@ -2786,70 +2973,96 @@ createApp({
         return;
       }
       if (isAbsent(seat) || !currentActiveDayData.value || !currentDayObject.value) return;
-      const key = `${hwId}_${seat}`;
-      const rec = currentActiveDayData.value.records;
-      const current = rec[key] === 'missing' ? 'missing' : 'submitted';
 
-      if (current === 'submitted') {
-        rec[key] = 'missing';
+      const key = `${hwId}_${seat}`;
+      currentActiveDayData.value.records[key] = nextStatus;
+
+      if (nextStatus === 'missing') {
         playClickSound('missing');
-        syncSingleRecordToCloud(targetIso, key, 'missing');
+      } else if (nextStatus === 'correction') {
+        playClickSound('correction');
       } else {
-        rec[key] = 'submitted';
         playClickSound('click');
-        if (getMissingCount(hwId) === 0) {
+        if (getMissingCount(hwId) === 0 && getCorrectionCount(hwId) === 0) {
           triggerConfetti();
           playClickSound('complete');
         }
-        syncSingleRecordToCloud(targetIso, key, 'submitted');
       }
 
-      // 本機即刻持久化
-      localStorage.setItem('607_weekly_hw_data_v2', JSON.stringify({
-        allDaysData: allDaysData.value,
-        soundEnabled: soundEnabled.value
-      }));
+      saveAllToStorage();
+      syncSingleRecordToCloud(targetIso, key, nextStatus);
+    };
+
+    // 切換座號狀態（依 clickMode：收作業模式綠↔紅，訂正模式切換黃色需訂正）
+    const toggleStudentStatus = (hwId, seat) => {
+      const current = getStatus(hwId, seat);
+      if (current === 'absent') return;
+      if (clickMode.value === 'correction') {
+        applySeatRecordStatus(hwId, seat, current === 'correction' ? 'submitted' : 'correction');
+      } else {
+        applySeatRecordStatus(hwId, seat, current === 'submitted' ? 'missing' : 'submitted');
+      }
+    };
+
+    // 滑鼠右鍵快捷：直接切換「需訂正（黃）」與「已交（綠）」
+    const toggleCorrectionStatus = (hwId, seat) => {
+      const current = getStatus(hwId, seat);
+      if (current === 'absent') return;
+      applySeatRecordStatus(hwId, seat, current === 'correction' ? 'submitted' : 'correction');
+    };
+
+    // 點擊底部／黑板名單小標籤時，直接標記為「已交過關」
+    const markSeatSubmitted = (hwId, seat) => {
+      const current = getStatus(hwId, seat);
+      if (current === 'absent' || current === 'submitted') return;
+      applySeatRecordStatus(hwId, seat, 'submitted');
     };
 
     const getSeatButtonClass = (hwId, seat) => {
       if (isAbsent(seat)) {
-        return 'bg-[#F3EBD8] border-[#D4A64A]/60 text-[#7D5110] cursor-not-allowed opacity-75';
+        return 'bg-[#E7E5E4] border-[#A8A29E] border-dashed text-[#57534E] cursor-not-allowed opacity-75';
       }
       const st = getStatus(hwId, seat);
       if (st === 'missing') {
         return 'bg-[#B83B28] hover:bg-[#992D1D] border-[#8E2A1B] text-white ring-2 ring-[#B83B28]/35 font-black scale-[0.98] shadow-md';
       }
+      if (st === 'correction') {
+        return 'bg-[#FDE047] hover:bg-[#FACC15] border-[#CA8A04] text-[#451A03] ring-2 ring-[#EAB308]/45 font-black scale-[0.99] shadow-md';
+      }
       return 'bg-[#E5F3F0] hover:bg-[#D2EBE6] border-[#8EC8BF] text-[#0B554F] font-bold hover:shadow-md';
     };
 
-    const getMissingList = (hwId) => {
+    const getSeatListByStatus = (hwId, status) => {
       if (!currentActiveDayData.value) return [];
       const list = [];
       for (let seat = 1; seat <= 26; seat++) {
-        if (!isAbsent(seat) && getStatus(hwId, seat) === 'missing') {
+        if (!isAbsent(seat) && getStatus(hwId, seat) === status) {
           list.push(seat);
         }
       }
       return list;
     };
 
+    const getMissingList = (hwId) => getSeatListByStatus(hwId, 'missing');
     const getMissingCount = (hwId) => getMissingList(hwId).length;
-
+    const getCorrectionList = (hwId) => getSeatListByStatus(hwId, 'correction');
+    const getCorrectionCount = (hwId) => getCorrectionList(hwId).length;
     const getSubmittedCount = (hwId) => {
       if (!currentActiveDayData.value) return 26;
-      let count = 0;
-      for (let seat = 1; seat <= 26; seat++) {
-        if (!isAbsent(seat) && getStatus(hwId, seat) === 'submitted') {
-          count++;
-        }
-      }
-      return count;
+      return getSeatListByStatus(hwId, 'submitted').length;
     };
 
     const getSubmitPercentage = (hwId) => {
       const total = 26 - currentAbsentList.value.length;
       if (total <= 0) return 100;
       return Math.round((getSubmittedCount(hwId) / total) * 100);
+    };
+
+    const getCorrectionPercentage = (hwId) => {
+      const total = 26 - currentAbsentList.value.length;
+      if (total <= 0) return 0;
+      const pct = Math.round((getCorrectionCount(hwId) / total) * 100);
+      return Math.min(pct, Math.max(0, 100 - getSubmitPercentage(hwId)));
     };
 
     const markAllSubmitted = (hwId) => {
@@ -2973,15 +3186,18 @@ createApp({
       return (day && Array.isArray(day.homeworkList)) ? day.homeworkList.length : 0;
     };
 
-    const getStudentMissingTasksOnDay = (iso, seat) => {
+    const getStudentTasksByStatusOnDay = (iso, seat, targetStatus) => {
       const day = ensureDayData(iso);
       if (!day) return [];
       if (day.absentStudents && day.absentStudents.includes(seat)) return [];
       const records = day.records || {};
-      return (day.homeworkList || []).filter(hw => records[`${hw.id}_${seat}`] === 'missing');
+      return (day.homeworkList || []).filter(hw => records[`${hw.id}_${seat}`] === targetStatus);
     };
 
-    const getDayMissingCount = (iso) => {
+    const getStudentMissingTasksOnDay = (iso, seat) => getStudentTasksByStatusOnDay(iso, seat, 'missing');
+    const getStudentCorrectionTasksOnDay = (iso, seat) => getStudentTasksByStatusOnDay(iso, seat, 'correction');
+
+    const getDayStatusCount = (iso, targetStatus) => {
       const day = ensureDayData(iso);
       if (!day || !day.homeworkList || day.homeworkList.length === 0) return 0;
       let count = 0;
@@ -2989,18 +3205,19 @@ createApp({
       const records = day.records || {};
       for (let seat = 1; seat <= 26; seat++) {
         if (!absent.includes(seat)) {
-          const hasMissing = day.homeworkList.some(hw => records[`${hw.id}_${seat}`] === 'missing');
-          if (hasMissing) count++;
+          if (day.homeworkList.some(hw => records[`${hw.id}_${seat}`] === targetStatus)) count++;
         }
       }
       return count;
     };
 
-    const getStudentTotalDebt = (seat) => {
+    const getDayMissingCount = (iso) => getDayStatusCount(iso, 'missing');
+    const getDayCorrectionCount = (iso) => getDayStatusCount(iso, 'correction');
+
+    const getStudentTotalTasksByStatus = (seat, targetStatus) => {
       const list = [];
       weekDays.value.forEach(day => {
-        const missing = getStudentMissingTasksOnDay(day.iso, seat);
-        missing.forEach(hw => {
+        getStudentTasksByStatusOnDay(day.iso, seat, targetStatus).forEach(hw => {
           list.push({
             dayIso: day.iso,
             dayName: day.name,
@@ -3013,12 +3230,16 @@ createApp({
       return list;
     };
 
+    const getStudentTotalDebt = (seat) => getStudentTotalTasksByStatus(seat, 'missing');
+    const getStudentTotalCorrection = (seat) => getStudentTotalTasksByStatus(seat, 'correction');
+
     const studentsWithDebt = computed(() => {
       const list = [];
       for (let seat = 1; seat <= 26; seat++) {
         const debtList = getStudentTotalDebt(seat);
-        if (debtList.length > 0) {
-          list.push({ seat, debtList });
+        const correctionList = getStudentTotalCorrection(seat);
+        if (debtList.length > 0 || correctionList.length > 0) {
+          list.push({ seat, debtList, correctionList });
         }
       }
       return list;
@@ -3032,19 +3253,27 @@ createApp({
       return count;
     });
 
+    const totalWeeklyCorrectionCount = computed(() => {
+      let count = 0;
+      for (let seat = 1; seat <= 26; seat++) {
+        count += getStudentTotalCorrection(seat).length;
+      }
+      return count;
+    });
+
     const cleanStudentsCount = computed(() => 26 - studentsWithDebt.value.length);
 
     const hasAnyTasksThisWeek = computed(() => {
       return weekDays.value.some(day => getDayTaskCount(day.iso) > 0);
     });
 
-    const clearSpecificDebt = (dayIso, hwId, seat) => {
+    const clearSpecificDebt = (dayIso, hwId, seat, actionLabel = '補交') => {
       if (isDayLocked(dayIso)) {
-        showToast('🔒 該日看板已被導師鎖定！請先切換至該日解鎖後再補交');
+        showToast(`🔒 該日看板已被導師鎖定！請先切換至該日解鎖後再${actionLabel}`);
         return;
       }
       if (isHomeworkDirectlyLocked(hwId, dayIso)) {
-        showToast('🔒 該項作業已被導師檢核鎖定！請先切換至該日解鎖後再補交');
+        showToast(`🔒 該項作業已被導師檢核鎖定！請先切換至該日解鎖後再${actionLabel}`);
         return;
       }
       const day = ensureDayData(dayIso);
@@ -3055,7 +3284,7 @@ createApp({
         // ✅ 細粒度同步：單筆 record 更新
         syncSingleRecordToCloud(dayIso, `${hwId}_${seat}`, 'submitted');
         playClickSound('click');
-        showToast(`已為 ${seat} 號補交作業！`);
+        showToast(`已為 ${seat} 號完成${actionLabel}！`);
       }
     };
 
@@ -3143,8 +3372,10 @@ createApp({
       for (let seat = 1; seat <= 26; seat++) {
         let expectedCount = 0;
         let missingCount = 0;
+        let correctionCount = 0;
         let absentDays = 0;
         const missingItems = [];
+        const correctionItems = [];
 
         days.forEach(iso => {
           const day = allMap[iso];
@@ -3158,9 +3389,19 @@ createApp({
           const records = day.records || {};
           hwList.forEach(hw => {
             expectedCount++;
-            if (records[`${hw.id}_${seat}`] === 'missing') {
+            const val = records[`${hw.id}_${seat}`];
+            if (val === 'missing') {
               missingCount++;
               missingItems.push({
+                iso,
+                shortDate: getShortDateFromIso(iso),
+                weekdayName: getWeekdayNameFromIso(iso),
+                hwId: hw.id,
+                hwTitle: hw.title
+              });
+            } else if (val === 'correction') {
+              correctionCount++;
+              correctionItems.push({
                 iso,
                 shortDate: getShortDateFromIso(iso),
                 weekdayName: getWeekdayNameFromIso(iso),
@@ -3171,7 +3412,7 @@ createApp({
           });
         });
 
-        const submittedCount = Math.max(0, expectedCount - missingCount);
+        const submittedCount = Math.max(0, expectedCount - missingCount - correctionCount);
         const submitRate = expectedCount > 0 ? Math.round((submittedCount / expectedCount) * 100) : 100;
         const leaderHistory = leaderRecordsBySeat[seat] || [];
 
@@ -3180,9 +3421,11 @@ createApp({
           expectedCount,
           submittedCount,
           missingCount,
+          correctionCount,
           absentDays,
           submitRate,
           missingItems,
+          correctionItems,
           leaderCount: leaderHistory.length,
           leaderWeeksText: leaderHistory.join('、')
         });
@@ -3193,7 +3436,7 @@ createApp({
     const sortedStudentAnalytics = computed(() => {
       const copy = [...studentAnalyticsList.value];
       if (analyticsSortBy.value === 'missing') {
-        copy.sort((a, b) => (b.missingCount - a.missingCount) || (a.seat - b.seat));
+        copy.sort((a, b) => (b.missingCount - a.missingCount) || (b.correctionCount - a.correctionCount) || (a.seat - b.seat));
       } else {
         copy.sort((a, b) => a.seat - b.seat);
       }
@@ -3212,15 +3455,19 @@ createApp({
       let totalExpected = 0;
       let totalSubmitted = 0;
       let totalMissing = 0;
+      let totalCorrection = 0;
       let studentsWithMissing = 0;
+      let studentsWithCorrection = 0;
       let perfectStudentsCount = 0;
 
       studentAnalyticsList.value.forEach(st => {
         totalExpected += st.expectedCount;
         totalSubmitted += st.submittedCount;
         totalMissing += st.missingCount;
+        totalCorrection += st.correctionCount;
         if (st.missingCount > 0) studentsWithMissing++;
-        else perfectStudentsCount++;
+        if (st.correctionCount > 0) studentsWithCorrection++;
+        if (st.missingCount === 0 && st.correctionCount === 0) perfectStudentsCount++;
       });
 
       const avgSubmitRate = totalExpected > 0 ? Math.round((totalSubmitted / totalExpected) * 100) : 100;
@@ -3231,8 +3478,10 @@ createApp({
         totalExpected,
         totalSubmitted,
         totalMissing,
+        totalCorrection,
         avgSubmitRate,
         studentsWithMissing,
+        studentsWithCorrection,
         perfectStudentsCount
       };
     });
@@ -3248,15 +3497,19 @@ createApp({
 
         const hwSummary = hwList.map(hw => {
           const missingSeats = [];
+          const correctionSeats = [];
           for (let seat = 1; seat <= 26; seat++) {
-            if (!absentSeats.includes(seat) && records[`${hw.id}_${seat}`] === 'missing') {
-              missingSeats.push(seat);
+            if (!absentSeats.includes(seat)) {
+              const val = records[`${hw.id}_${seat}`];
+              if (val === 'missing') missingSeats.push(seat);
+              else if (val === 'correction') correctionSeats.push(seat);
             }
           }
           return {
             id: hw.id,
             title: hw.title,
-            missingSeats
+            missingSeats,
+            correctionSeats
           };
         });
 
@@ -3305,19 +3558,27 @@ createApp({
       text += `家長您好，以下為貴子弟（${profile.seat} 號同學）於「${analyticsRangeLabel.value}」之作業清點紀錄：\n`;
       text += `------------------------------------\n`;
       text += `📊 應交總數：${profile.expectedCount} 項\n`;
-      text += `✅ 已交項數：${profile.submittedCount} 項（繳交率 ${profile.submitRate}%）\n`;
+      text += `✅ 已過關項數：${profile.submittedCount} 項（過關率 ${profile.submitRate}%）\n`;
       if (profile.absentDays > 0) {
         text += `🩺 請假天數：${profile.absentDays} 天\n`;
       }
-      if (profile.missingItems.length === 0) {
-        text += `🎉 目前所有作業皆已準時繳齊，表現非常棒！感謝家長的督促與配合！\n`;
+      if (profile.missingItems.length === 0 && profile.correctionItems.length === 0) {
+        text += `🎉 目前所有作業皆已準時繳齊並完成訂正，表現非常棒！感謝家長的督促與配合！\n`;
       } else {
-        text += `⚠️ 目前尚有 ${profile.missingItems.length} 項作業待補交：\n`;
-        profile.missingItems.forEach((item, idx) => {
-          text += `  ${idx + 1}. ${item.iso} (${item.weekdayName})：【${item.hwTitle}】\n`;
-        });
+        if (profile.missingItems.length > 0) {
+          text += `⚠️ 目前尚有 ${profile.missingItems.length} 項作業待補交：\n`;
+          profile.missingItems.forEach((item, idx) => {
+            text += `  ${idx + 1}. ${item.iso} (${item.weekdayName})：【${item.hwTitle}】\n`;
+          });
+        }
+        if (profile.correctionItems.length > 0) {
+          text += `✏️ 目前尚有 ${profile.correctionItems.length} 項作業需訂正：\n`;
+          profile.correctionItems.forEach((item, idx) => {
+            text += `  ${idx + 1}. ${item.iso} (${item.weekdayName})：【${item.hwTitle}】\n`;
+          });
+        }
         text += `------------------------------------\n`;
-        text += `再請家長協助叮嚀孩子完成並帶至學校補交，謝謝您的合作！🙏`;
+        text += `再請家長協助叮嚀孩子完成並帶至學校補交／訂正，謝謝您的合作！🙏`;
       }
 
       navigator.clipboard.writeText(text).then(() => {
@@ -3348,22 +3609,25 @@ createApp({
 
     // 匯出 1：全班個人累計統計表 (適合打平時成績與組長加扣分)
     const exportStudentSummaryCsv = () => {
-      const headers = ['座號', '統計範圍', '應交總項次', '已交項次', '尚欠項次', '請假天數', '繳交率(%)', '擔任組長次數', '擔任組長週次明細', '尚未補交作業明細'];
+      const headers = ['座號', '統計範圍', '應交總項次', '過關項次', '未交項次', '待訂正項次', '請假天數', '過關率(%)', '擔任組長次數', '擔任組長週次明細', '尚未補交作業明細', '待訂正作業明細'];
       const rows = [headers.map(escapeCsvField).join(',')];
 
       studentAnalyticsList.value.forEach(st => {
         const missingDesc = st.missingItems.map(m => `${m.shortDate}(${m.weekdayName}) ${m.hwTitle}`).join('；');
+        const corrDesc = st.correctionItems.map(c => `${c.shortDate}(${c.weekdayName}) ${c.hwTitle}`).join('；');
         const row = [
           `${st.seat}號`,
           analyticsRangeLabel.value,
           st.expectedCount,
           st.submittedCount,
           st.missingCount,
+          st.correctionCount,
           st.absentDays,
           `${st.submitRate}%`,
           st.leaderCount || 0,
           st.leaderWeeksText || '無',
-          missingDesc || '全數繳齊'
+          missingDesc || '無',
+          corrDesc || '無'
         ];
         rows.push(row.map(escapeCsvField).join(','));
       });
@@ -3372,11 +3636,11 @@ createApp({
       showToast('📥 已匯出「全班個人統計表 (Excel CSV)」！');
     };
 
-    // 匯出 2：每日各科缺交明細總表 (包含 1~26 號逐日逐科狀態)
+    // 匯出 2：每日各科缺交與訂正明細總表 (包含 1~26 號逐日逐科狀態)
     const exportDailyDetailCsv = () => {
       const seatHeaders = [];
       for (let s = 1; s <= 26; s++) seatHeaders.push(`${s}號`);
-      const headers = ['日期', '星期', '作業項目', '應交人數', '已交人數', '未交人數', '請假座號', '未交座號清單', ...seatHeaders];
+      const headers = ['日期', '星期', '作業項目', '應交人數', '過關人數', '未交人數', '需訂正人數', '請假座號', '未交座號清單', '需訂正座號清單', ...seatHeaders];
       const rows = [headers.map(escapeCsvField).join(',')];
 
       const days = [...analyticsFilteredDays.value].sort();
@@ -3392,15 +3656,20 @@ createApp({
 
         hwList.forEach(hw => {
           const missingSeats = [];
+          const correctionSeats = [];
           let submitted = 0;
           const seatStatuses = [];
 
           for (let s = 1; s <= 26; s++) {
+            const val = records[`${hw.id}_${s}`];
             if (absentSeats.includes(s)) {
               seatStatuses.push('請假');
-            } else if (records[`${hw.id}_${s}`] === 'missing') {
+            } else if (val === 'missing') {
               missingSeats.push(s);
               seatStatuses.push('未交');
+            } else if (val === 'correction') {
+              correctionSeats.push(s);
+              seatStatuses.push('訂正');
             } else {
               submitted++;
               seatStatuses.push('已交');
@@ -3415,8 +3684,10 @@ createApp({
             expected,
             submitted,
             missingSeats.length,
+            correctionSeats.length,
             absentSeats.length > 0 ? absentSeats.map(x => `${x}號`).join('、') : '無',
-            missingSeats.length > 0 ? missingSeats.map(x => `${x}號`).join('、') : '全齊',
+            missingSeats.length > 0 ? missingSeats.map(x => `${x}號`).join('、') : '無',
+            correctionSeats.length > 0 ? correctionSeats.map(x => `${x}號`).join('、') : '無',
             ...seatStatuses
           ];
           rows.push(row.map(escapeCsvField).join(','));
@@ -3621,8 +3892,8 @@ createApp({
 
         const isEmptyDay = (day.homeworkList || []).length <= 1;
         const isUnmodifiedPadletDay = !day.manuallyEdited && !!day.padletSyncedSig && day.padletSyncedSig !== sig;
-        // ✅ Bug3 修復：有 missing records、整日已鎖定或已有單項作業被導師鎖定的日期，不可被 Padlet 同步覆蓋作業列表
-        const hasRecords = day.records && Object.keys(day.records).some(k => day.records[k] === 'missing');
+        // ✅ Bug3 修復：有 missing/correction records、整日已鎖定或已有單項作業被導師鎖定的日期，不可被 Padlet 同步覆蓋作業列表
+        const hasRecords = day.records && Object.keys(day.records).some(k => day.records[k] === 'missing' || day.records[k] === 'correction');
         const locked = !!day.isLocked || hasAnyLockedHomeworkOnDay(d.iso);
 
         if ((isEmptyDay || isUnmodifiedPadletDay) && !hasRecords && !locked) {
@@ -3828,39 +4099,51 @@ createApp({
 
     const copyReport = () => {
       if (activeTab.value === 'analytics') {
-        let text = `📢【607 學期作業累計缺交清算提醒】(${analyticsRangeLabel.value})\n`;
+        let text = `📢【607 學期作業累計缺交與訂正清算提醒】(${analyticsRangeLabel.value})\n`;
         text += `------------------------------------------\n`;
-        const missingStus = studentAnalyticsList.value.filter(s => s.missingCount > 0);
-        if (missingStus.length === 0) {
-          text += `🎉 太棒了！期間內全班所有作業全數繳齊，表現優良！\n`;
+        const pendingStus = studentAnalyticsList.value.filter(s => s.missingCount > 0 || s.correctionCount > 0);
+        if (pendingStus.length === 0) {
+          text += `🎉 太棒了！期間內全班所有作業全數繳齊並過關，表現優良！\n`;
         } else {
-          text += `⚠️ 尚未繳清同學名單（共 ${missingStus.length} 人，累計 ${analyticsOverview.value.totalMissing} 項未交）：\n\n`;
-          missingStus.forEach(stu => {
-            const debts = stu.missingItems.map(d => `${d.shortDate}(${d.weekdayName}) [${d.hwTitle}]`).join('、');
-            text += `• ${stu.seat} 號：${debts} (欠 ${stu.missingCount} 項 / 繳交率 ${stu.submitRate}%)\n`;
+          text += `⚠️ 尚未完成同學名單（共 ${pendingStus.length} 人，未交 ${analyticsOverview.value.totalMissing} 項 / 訂正 ${analyticsOverview.value.totalCorrection} 項）：\n\n`;
+          pendingStus.forEach(stu => {
+            const parts = [];
+            if (stu.missingItems.length > 0) {
+              parts.push('未交：' + stu.missingItems.map(d => `${d.shortDate}(${d.weekdayName})[${d.hwTitle}]`).join('、'));
+            }
+            if (stu.correctionItems.length > 0) {
+              parts.push('待訂：' + stu.correctionItems.map(d => `${d.shortDate}(${d.weekdayName})[${d.hwTitle}]`).join('、'));
+            }
+            text += `• ${stu.seat} 號：${parts.join(' ｜ ')} (過關率 ${stu.submitRate}%)\n`;
           });
           text += `------------------------------------------\n`;
-          text += `請尚未繳清的同學盡速完成補交！`;
+          text += `請以上同學盡速完成補交與訂正！`;
         }
         navigator.clipboard.writeText(text).then(() => {
-          showToast('已複製學期統計未交總清單！');
+          showToast('已複製學期統計追蹤總清單！');
         }).catch(() => alert(text));
         return;
       }
 
       if (activeTab.value === 'summary') {
-        let text = `📢【607 本週作業未繳清算提醒】(${weekLabel.value})\n`;
+        let text = `📢【607 本週作業未繳與訂正清算提醒】(${weekLabel.value})\n`;
         text += `------------------------------------------\n`;
         if (studentsWithDebt.value.length === 0) {
-          text += `🎉 太棒了！本週全班所有作業全數繳齊，表現優良！\n`;
+          text += `🎉 太棒了！本週全班所有作業全數繳齊並完成訂正，表現優良！\n`;
         } else {
-          text += `⚠️ 本週尚未繳清同學名單（共 ${studentsWithDebt.value.length} 人）：\n\n`;
+          text += `⚠️ 本週尚有未交／待訂正同學名單（共 ${studentsWithDebt.value.length} 人）：\n\n`;
           studentsWithDebt.value.forEach(stu => {
-            const debts = stu.debtList.map(d => `${d.dayName} [${d.hwTitle}]`).join('、');
-            text += `• ${stu.seat} 號：${debts} (欠 ${stu.debtList.length} 項)\n`;
+            const parts = [];
+            if (stu.debtList.length > 0) {
+              parts.push('未交：' + stu.debtList.map(d => `${d.dayName}[${d.hwTitle}]`).join('、'));
+            }
+            if (stu.correctionList.length > 0) {
+              parts.push('訂正：' + stu.correctionList.map(d => `${d.dayName}[${d.hwTitle}]`).join('、'));
+            }
+            text += `• ${stu.seat} 號：${parts.join(' ｜ ')}\n`;
           });
           text += `------------------------------------------\n`;
-          text += `其餘同學本週作業已全數繳齊！\n請尚未繳清的同學務必於放學前完成補交。`;
+          text += `其餘同學本週作業已全數過關！\n請尚未完成的同學務必於放學前完成補交或訂正。`;
         }
         const leaders = currentWeekLeaders.value;
         if (leaders.some(s => !!s)) {
@@ -3869,13 +4152,13 @@ createApp({
         }
 
         navigator.clipboard.writeText(text).then(() => {
-          showToast('已複製本週未交總清單！可直接發送');
+          showToast('已複製本週追蹤總清單！可直接發送');
         }).catch(() => alert(text));
         return;
       }
 
       const day = currentDayObject.value;
-      let text = `📢【607 今日作業缺交提醒】${day ? day.name + ' (' + day.shortDate + ')' : ''}\n`;
+      let text = `📢【607 今日作業繳交與訂正提醒】${day ? day.name + ' (' + day.shortDate + ')' : ''}\n`;
       text += `------------------------------------\n`;
       if (currentAbsentList.value.length > 0) {
         text += `🩺 今日請假：${currentAbsentList.value.join(', ')} 號\n`;
@@ -3884,23 +4167,27 @@ createApp({
       let allClean = true;
       currentHomeworkList.value.forEach(hw => {
         const missing = getMissingList(hw.id);
+        const correction = getCorrectionList(hw.id);
         const icon = hw.isFixed ? '📕' : '📘';
-        if (missing.length === 0) {
-          text += `✅ ${icon} ${hw.title}：全班到齊 🎉\n`;
+        if (missing.length === 0 && correction.length === 0) {
+          text += `✅ ${icon} ${hw.title}：全班過關 🎉\n`;
         } else {
           allClean = false;
-          text += `❌ ${icon} ${hw.title}：缺 ${missing.join(', ')} 號\n`;
+          const statusParts = [];
+          if (missing.length > 0) statusParts.push(`❌缺 ${missing.join(', ')} 號`);
+          if (correction.length > 0) statusParts.push(`✏️訂 ${correction.join(', ')} 號`);
+          text += `🔸 ${icon} ${hw.title}：${statusParts.join(' ｜ ')}\n`;
         }
       });
       text += `------------------------------------\n`;
       if (allClean) {
-        text += `🎉 太棒了！今日所有作業全數繳齊！\n`;
+        text += `🎉 太棒了！今日所有作業全數繳齊並完成訂正！\n`;
       } else {
-        text += `請以上尚未繳交的同學，盡速於午休前完成並補交！`;
+        text += `請以上未交或需訂正的同學，盡速於午休前完成並給老師／組長檢核！`;
       }
 
       navigator.clipboard.writeText(text).then(() => {
-        showToast('已複製未交名單到剪貼簿！可直接貼到 LINE');
+        showToast('已複製未交／訂正名單到剪貼簿！可直接貼到 LINE');
       }).catch(() => alert(text));
     };
 
@@ -3920,6 +4207,13 @@ createApp({
           gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
           osc.start();
           osc.stop(audioCtx.currentTime + 0.12);
+        } else if (type === 'correction') {
+          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(520, audioCtx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.14);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.14);
         } else if (type === 'complete') {
           osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
           osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
@@ -4030,6 +4324,7 @@ createApp({
       copyWeeklyLeaders,
       handleLeadersLockToggle,
       currentView,
+      clickMode,
       toastMsg,
       soundEnabled,
       showAbsentModal,
@@ -4094,21 +4389,30 @@ createApp({
       clearCurrentAbsent,
       getStatus,
       toggleStudentStatus,
+      toggleCorrectionStatus,
+      markSeatSubmitted,
       getSeatButtonClass,
       getMissingList,
       getMissingCount,
+      getCorrectionList,
+      getCorrectionCount,
       getSubmittedCount,
       getSubmitPercentage,
+      getCorrectionPercentage,
       markAllSubmitted,
       markAllMissing,
       addHomework,
       removeHomework,
       getDayTaskCount,
       getDayMissingCount,
+      getDayCorrectionCount,
       getStudentMissingTasksOnDay,
+      getStudentCorrectionTasksOnDay,
       getStudentTotalDebt,
+      getStudentTotalCorrection,
       studentsWithDebt,
       totalWeeklyMissingCount,
+      totalWeeklyCorrectionCount,
       cleanStudentsCount,
       hasAnyTasksThisWeek,
       clearSpecificDebt,
